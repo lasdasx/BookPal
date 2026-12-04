@@ -1,0 +1,369 @@
+{
+ "chapter": 1,
+ "model": "sonnet",
+ "effort": "medium",
+ "input_sha256": "bb79eb39626ff9e0b906b00fcfebe0b2777ab54ebbf9594c6868fcb48655ba23",
+ "output": {
+  "new_entities": [
+   {
+    "id": "sherlock_holmes",
+    "type": "character",
+    "name": "Sherlock Holmes",
+    "aliases": [
+     "Mr. Sherlock Holmes",
+     "Holmes",
+     "the specialist in crime"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "dr_watson",
+    "type": "character",
+    "name": "Dr. Watson",
+    "aliases": [
+     "Watson",
+     "John Watson"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "dr_mortimer",
+    "type": "character",
+    "name": "Dr. James Mortimer",
+    "aliases": [
+     "Mortimer",
+     "Mr. Mortimer",
+     "James Mortimer",
+     "our visitor"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "mortimer_stick",
+    "type": "item",
+    "name": "Mortimer's Penang lawyer stick",
+    "aliases": [
+     "the stick",
+     "the cane"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "charing_cross_hospital",
+    "type": "organisation",
+    "name": "Charing Cross Hospital",
+    "aliases": [
+     "C.C.H."
+    ],
+    "passage": "P0004"
+   },
+   {
+    "id": "mortimer_dog",
+    "type": "animal",
+    "name": "Mortimer's spaniel",
+    "aliases": [
+     "the dog",
+     "curly-haired spaniel"
+    ],
+    "passage": "P0006"
+   },
+   {
+    "id": "grimpen",
+    "type": "place",
+    "name": "Grimpen",
+    "aliases": [],
+    "passage": "P0007"
+   },
+   {
+    "id": "dartmoor",
+    "type": "place",
+    "name": "Dartmoor",
+    "aliases": [],
+    "passage": "P0007"
+   },
+   {
+    "id": "bertillon",
+    "type": "character",
+    "name": "Monsieur Bertillon",
+    "aliases": [
+     "Bertillon"
+    ],
+    "passage": "P0012"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0005",
+     "P0006",
+     "P0007",
+     "P0008",
+     "P0010",
+     "P0011",
+     "P0012",
+     "P0013"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0005",
+     "P0006",
+     "P0007",
+     "P0008",
+     "P0010"
+    ]
+   },
+   {
+    "entity": "dr_mortimer",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0005",
+     "P0007",
+     "P0008",
+     "P0009",
+     "P0010",
+     "P0011",
+     "P0012",
+     "P0013"
+    ]
+   },
+   {
+    "entity": "mortimer_stick",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0008",
+     "P0009"
+    ]
+   },
+   {
+    "entity": "charing_cross_hospital",
+    "passages": [
+     "P0001",
+     "P0004",
+     "P0005",
+     "P0007",
+     "P0010"
+    ]
+   },
+   {
+    "entity": "mortimer_dog",
+    "passages": [
+     "P0006",
+     "P0008"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0007"
+    ]
+   },
+   {
+    "entity": "dartmoor",
+    "passages": [
+     "P0007"
+    ]
+   },
+   {
+    "entity": "bertillon",
+    "passages": [
+     "P0012"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "dr_watson",
+    "to": "sherlock_holmes",
+    "type": "friend and companion of",
+    "passage": "P0010"
+   },
+   {
+    "from": "dr_mortimer",
+    "to": "mortimer_stick",
+    "type": "owns",
+    "passage": "P0009"
+   },
+   {
+    "from": "dr_mortimer",
+    "to": "mortimer_dog",
+    "type": "owner of",
+    "passage": "P0008"
+   },
+   {
+    "from": "dr_mortimer",
+    "to": "grimpen",
+    "type": "practises at",
+    "passage": "P0007"
+   },
+   {
+    "from": "dr_mortimer",
+    "to": "charing_cross_hospital",
+    "type": "former house-surgeon at",
+    "passage": "P0007"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Dr. Mortimer left his stick at Holmes's rooms the night before; Holmes and Watson missed him.",
+    "about": [
+     "dr_mortimer",
+     "mortimer_stick",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0001",
+     "P0002"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The stick is engraved 'To James Mortimer, M.R.C.S., from his friends of the C.C.H.', dated 1884.",
+    "about": [
+     "mortimer_stick",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0001"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes deduces Mortimer's character from the stick; Watson's guesses are mostly wrong, though right that he is a country doctor who walks a lot.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0004",
+     "P0006"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The Medical Directory lists Mortimer as M.R.C.S. 1882, of Grimpen, Dartmoor, Devon, former house-surgeon at Charing Cross Hospital, and medical officer for Grimpen, Thorsley and High Barrow.",
+    "about": [
+     "dr_mortimer",
+     "grimpen",
+     "dartmoor",
+     "charing_cross_hospital"
+    ],
+    "passages": [
+     "P0007"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer is young, tall, thin, stooped, beak-nosed, gold-rimmed glasses, shabbily dressed, and makes his own cigarettes.",
+    "about": [
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0009",
+     "P0011"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The stick was a presentation from Charing Cross Hospital friends on Mortimer's marriage, when he left for a country practice.",
+    "about": [
+     "dr_mortimer",
+     "mortimer_stick",
+     "charing_cross_hospital"
+    ],
+    "passages": [
+     "P0010"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes correctly deduces from tooth marks that Mortimer owns a curly-haired spaniel, which waits at the door.",
+    "about": [
+     "sherlock_holmes",
+     "mortimer_dog",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0008"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Mortimer visited Holmes the previous night and again today, saying he faces a serious, extraordinary problem and wants Holmes's help.",
+    "about": [
+     "dr_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0012"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer calls Holmes the second highest expert in Europe, rating Bertillon first scientifically but Holmes first as a practical man.",
+    "about": [
+     "dr_mortimer",
+     "sherlock_holmes",
+     "bertillon"
+    ],
+    "passages": [
+     "P0012",
+     "P0013"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Watson narrates, chronicles Holmes's cases, and shares rooms with him.",
+    "about": [
+     "dr_watson",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0001",
+     "P0003"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 15.7,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8212,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2358,
+  "thinking_tokens": 0,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.056431999999999996,
+  "model_ids": [
+   "claude-sonnet-5-5"
+  ]
+ }
+}

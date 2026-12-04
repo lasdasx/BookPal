@@ -1,0 +1,689 @@
+{
+ "chapter": 9,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "9c850e980a072e92f44aff6708f8fb57f78927a2576b88b20059dc1ec71239cf",
+ "output": {
+  "new_entities": [
+   {
+    "id": "cleft_tor",
+    "type": "place",
+    "name": "Cleft Tor",
+    "aliases": [],
+    "passage": "P0187"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "mrs_barrymore",
+    "alias": "Eliza",
+    "passage": "P0184"
+   },
+   {
+    "entity": "barrymore",
+    "alias": "John",
+    "passage": "P0184"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0161",
+     "P0164",
+     "P0166",
+     "P0178",
+     "P0189",
+     "P0197"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0172",
+     "P0187",
+     "P0189",
+     "P0190",
+     "P0191",
+     "P0192"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0164",
+     "P0166",
+     "P0170",
+     "P0171",
+     "P0172",
+     "P0174",
+     "P0176",
+     "P0177",
+     "P0181",
+     "P0182",
+     "P0187",
+     "P0189",
+     "P0190",
+     "P0191",
+     "P0192",
+     "P0198"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0161",
+     "P0162",
+     "P0163",
+     "P0164",
+     "P0181",
+     "P0182",
+     "P0183",
+     "P0184",
+     "P0185",
+     "P0186",
+     "P0187"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0183",
+     "P0184",
+     "P0185"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0184",
+     "P0185",
+     "P0186",
+     "P0195"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0170",
+     "P0171",
+     "P0173",
+     "P0175",
+     "P0176",
+     "P0177",
+     "P0178"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0165",
+     "P0168",
+     "P0174",
+     "P0177"
+    ]
+   },
+   {
+    "entity": "princetown",
+    "passages": [
+     "P0198"
+    ]
+   },
+   {
+    "entity": "grimpen_mire",
+    "passages": [
+     "P0189",
+     "P0191"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0161"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0168",
+     "P0176"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0190",
+     "P0192"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0191"
+    ]
+   },
+   {
+    "entity": "cleft_tor",
+    "passages": [
+     "P0187"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "mrs_barrymore",
+    "to": "selden",
+    "type": "sister of",
+    "passage": "P0185"
+   },
+   {
+    "from": "barrymore",
+    "to": "selden",
+    "type": "brother-in-law of",
+    "passage": "P0185"
+   },
+   {
+    "from": "mrs_barrymore",
+    "to": "selden",
+    "type": "shelters",
+    "passage": "P0186"
+   },
+   {
+    "from": "barrymore",
+    "to": "selden",
+    "type": "supplies food to",
+    "passage": "P0186"
+   },
+   {
+    "from": "henry_baskerville",
+    "to": "miss_stapleton",
+    "type": "proposed marriage to",
+    "passage": "P0175"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "henry_baskerville",
+    "type": "reconciled with",
+    "passage": "P0176"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "The western window of Baskerville Hall's second floor gives the nearest view onto the moor.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0162"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson agreed to sit up and follow Barrymore on his nightly walks.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "barrymore"
+    ],
+    "passages": [
+     "P0164"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson caught Barrymore at the western window, candle held against the glass, staring at the moor.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "barrymore"
+    ],
+    "passages": [
+     "P0180",
+     "P0181"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore said he was holding a candle to the window and refused to explain why, saying it was not his secret.",
+    "about": [
+     "barrymore",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0181",
+     "P0182"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "A tiny point of yellow light answered Barrymore's candle from the dark moor.",
+    "about": [
+     "barrymore",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0182"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville told Barrymore to leave his employment at once and go in disgrace.",
+    "about": [
+     "henry_baskerville",
+     "barrymore"
+    ],
+    "passages": [
+     "P0183"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville told the Barrymores to go to their room and talk further in the morning.",
+    "about": [
+     "henry_baskerville",
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0187"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Barrymore is the elder sister of Selden, the escaped convict.",
+    "about": [
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0185"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Selden was the curly-headed little brother Mrs. Barrymore nursed and played with as an elder sister would.",
+    "about": [
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0185"
+    ],
+    "claimed_by": "mrs_barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Selden was led into crime by wicked companions and broke his mother's heart, dragging the family name through the dirt.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0185"
+    ],
+    "claimed_by": "mrs_barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Selden broke prison because he knew Mrs. Barrymore was at the Hall and they could not refuse to help him.",
+    "about": [
+     "selden",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0185"
+    ],
+    "claimed_by": "mrs_barrymore"
+   },
+   {
+    "kind": "event",
+    "text": "Selden escaped from Princetown and dragged himself, starving, to the Barrymores' door one night with warders at his heels.",
+    "about": [
+     "selden",
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0186"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Selden hid on the moor near Baskerville Hall after Henry Baskerville's return.",
+    "about": [
+     "selden",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0186"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The Barrymores took Selden in and fed him, and Barrymore carried bread and meat out to him on the moor.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0186"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Every second night Barrymore put a candle in the window to learn whether Selden was still on the moor.",
+    "about": [
+     "barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0186"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson went out onto the moor at night to capture Selden, Watson carrying his revolver.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "selden"
+    ],
+    "passages": [
+     "P0188"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson heard a long, deep, howling cry rise from the moor toward the Grimpen Mire.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0189"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The moor cry was the cry of a hound.",
+    "about": [
+     "baskerville_hound",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0190"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Watson told Henry that the country people say the moor cry is the cry of the Hound of the Baskervilles.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0190"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The hound's footprint lay beside Sir Charles Baskerville as he lay dead.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hound",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0191"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Selden threw a rock at Henry Baskerville and Watson and then fled over the moor.",
+    "about": [
+     "selden",
+     "henry_baskerville",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0195"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson chased Selden across the moor but could not catch him.",
+    "about": [
+     "selden",
+     "henry_baskerville",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0196"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "By moonlight Watson saw a tall, thin man standing motionless on a granite tor, who then vanished from sight.",
+    "about": [
+     "dr_watson"
+    ],
+    "passages": [
+     "P0197"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The man on the tor was not the convict, being much taller and far from where Selden had disappeared.",
+    "about": [
+     "dr_watson"
+    ],
+    "passages": [
+     "P0197"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "The man on the tor was probably a warder, since the moor has been thick with warders searching for the escaped convict.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0198"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson planned to tell the Princetown authorities where to search for the missing convict.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "princetown",
+     "selden"
+    ],
+    "passages": [
+     "P0198"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The Barrymores' night movements and the candle signal were done to shelter and feed the convict Selden.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0199"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The moor, with its mysteries and strange inhabitants, remains as inscrutable as ever.",
+    "about": [
+     "dr_watson"
+    ],
+    "passages": [
+     "P0199"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Watson saw Henry Baskerville with his arm around Beryl Stapleton on the moor path while she strained away with her face averted.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0170"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton ran at Henry Baskerville and Beryl Stapleton in fury, accused Henry, and led his sister away.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0171"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville offered marriage to Beryl Stapleton on the moor and asked her to leave the place with him.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0174",
+     "P0175"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville says Beryl Stapleton was made for him and was happy when she was with him.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0174"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton apologised to Henry Baskerville that afternoon, and the breach between them was healed.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0176"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson were invited to dine at Merripit House next Friday.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "merripit_house",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0176"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville promised Stapleton to wait three months and court Beryl Stapleton only as a friend.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0177"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says his sister is everything in his life and that he has been a lonely man with only her as companion.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0177"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he would rather his sister leave him for a neighbour like Henry Baskerville than for anyone else.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0177"
+    ],
+    "claimed_by": "mr_stapleton"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 70.8,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 34068,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 16605,
+  "thinking_tokens": 12282,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.015116300000000003,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

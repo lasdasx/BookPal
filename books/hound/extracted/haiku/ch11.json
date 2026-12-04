@@ -1,0 +1,693 @@
+{
+ "chapter": 11,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "16331cc6d0a28fc8b9b20b5b3cec33cc3c24bab5d3803fd9a332f671e9fbbbd0",
+ "output": {
+  "new_entities": [
+   {
+    "id": "stone_hut",
+    "type": "place",
+    "name": "Stone hut on the hillside",
+    "aliases": [
+     "the hut",
+     "the burrow",
+     "the old stone hut",
+     "the stranger's hut"
+    ],
+    "passage": "P0241"
+   },
+   {
+    "id": "food_boy",
+    "type": "character",
+    "name": "The food-carrying boy",
+    "aliases": [
+     "the boy",
+     "the urchin",
+     "the child",
+     "the messenger"
+    ],
+    "passage": "P0237"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "laura_lyons",
+    "passages": [
+     "P0221",
+     "P0222",
+     "P0223",
+     "P0224",
+     "P0225",
+     "P0226",
+     "P0227",
+     "P0228",
+     "P0229",
+     "P0230",
+     "P0231"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0221",
+     "P0224",
+     "P0225",
+     "P0226",
+     "P0227",
+     "P0230"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0225"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0221",
+     "P0222",
+     "P0231",
+     "P0243"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0222",
+     "P0233"
+    ]
+   },
+   {
+    "entity": "perkins",
+    "passages": [
+     "P0222",
+     "P0233"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0222",
+     "P0233",
+     "P0240",
+     "P0243",
+     "P0245"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0233",
+     "P0234",
+     "P0235",
+     "P0236",
+     "P0237",
+     "P0238",
+     "P0239",
+     "P0240"
+    ]
+   },
+   {
+    "entity": "black_tor",
+    "passages": [
+     "P0232",
+     "P0238"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0232",
+     "P0237"
+    ]
+   },
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0232",
+     "P0245"
+    ]
+   },
+   {
+    "entity": "moor_stranger",
+    "passages": [
+     "P0221",
+     "P0232",
+     "P0241",
+     "P0243",
+     "P0244",
+     "P0245"
+    ]
+   },
+   {
+    "entity": "food_boy",
+    "passages": [
+     "P0237",
+     "P0238",
+     "P0239"
+    ]
+   },
+   {
+    "entity": "stone_hut",
+    "passages": [
+     "P0241",
+     "P0242",
+     "P0243",
+     "P0245"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0231",
+     "P0245"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0245"
+    ]
+   },
+   {
+    "entity": "grimpen_mire",
+    "passages": [
+     "P0245"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0245"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "laura_lyons",
+    "to": "mr_frankland",
+    "type": "estranged from",
+    "passage": "P0223"
+   },
+   {
+    "from": "laura_lyons",
+    "to": "sir_charles_baskerville",
+    "type": "wrote to",
+    "passage": "P0227"
+   },
+   {
+    "from": "moor_stranger",
+    "to": "stone_hut",
+    "type": "lives at",
+    "passage": "P0243"
+   },
+   {
+    "from": "mr_frankland",
+    "to": "food_boy",
+    "type": "watched through telescope",
+    "passage": "P0239"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Watson drove alone to Coombe Tracey on the morning after the Lyons discovery, leaving Sir Henry behind at the Hall.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0222"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Laura Lyons works at a Remington typewriter in her well-appointed rooms at Coombe Tracey.",
+    "about": [
+     "laura_lyons",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0222"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she owes her father nothing and that his friends are not hers.",
+    "about": [
+     "laura_lyons",
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0223"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says Sir Charles Baskerville and other kind people kept her from starving.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0223"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she wrote to Sir Charles once or twice to thank him and met him only once or twice.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0225"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says Mr. Stapleton was a kind neighbour and intimate friend through whom Sir Charles learned of her affairs.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0225"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles Baskerville had made Mr. Stapleton his almoner on several occasions.",
+    "about": [
+     "sir_charles_baskerville",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0225"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Laura Lyons first denied writing to Sir Charles on the day of his death, then admitted it when Watson quoted the letter's postscript.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0226",
+     "P0227"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The postscript of the letter read: 'Please, please, as you are a gentleman, burn this letter, and be at the gate by ten o'clock.'",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0226"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she asked Sir Charles to meet her because she hoped he would help her, and she never went to the gate.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0227"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says something intervened to stop her going to the gate, and refuses to say what it was.",
+    "about": [
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0227",
+     "P0228"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she is persecuted by a husband she abhors, and needed money to regain her freedom from him.",
+    "about": [
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0229"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she received help from another source in the interval before the appointment.",
+    "about": [
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0230"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons says she did not explain to Sir Charles because she saw his death in the newspaper the next morning.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0230"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson reasons that Laura Lyons could not have reached the Hall and returned without a trap being noticed, so she is probably telling at least part of the truth.",
+    "about": [
+     "laura_lyons",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0231"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson believes Laura Lyons is holding something back from him.",
+    "about": [
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0231"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "Sherlock Holmes had failed to run the stranger on the moor to earth in London.",
+    "about": [
+     "sherlock_holmes",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0232"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson resolves to search every stone hut on the moor, starting from the Black Tor, until he finds the stranger.",
+    "about": [
+     "dr_watson",
+     "moor_stranger",
+     "black_tor"
+    ],
+    "passages": [
+     "P0232"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Frankland stood at his garden gate and invited Watson in, and Watson sent Perkins and the wagonette home.",
+    "about": [
+     "dr_watson",
+     "mr_frankland",
+     "perkins"
+    ],
+    "passages": [
+     "P0233"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson sent word to Sir Henry that he would walk over to the Hall in time for dinner.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0233"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland says he established a right of way through old Middleton's park and closed a wood where Fernworthy folk picnicked.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0234"
+    ],
+    "claimed_by": "mr_frankland"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland says he won the trespass case Frankland v. Morland at a cost of £200.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0235"
+    ],
+    "claimed_by": "mr_frankland"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland says the County Constabulary has not given him the protection he is entitled to.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0235"
+    ],
+    "claimed_by": "mr_frankland"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland says he sees a child carrying food every day through his telescope, and the food goes to the convict on the moor.",
+    "about": [
+     "mr_frankland",
+     "food_boy"
+    ],
+    "passages": [
+     "P0237"
+    ],
+    "claimed_by": "mr_frankland"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson believes the boy Frankland watches is the lad Barrymore described as bringing the convict's food from Coombe Tracey.",
+    "about": [
+     "dr_watson",
+     "food_boy",
+     "barrymore"
+    ],
+    "passages": [
+     "P0237"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson suggests the boy may be a moorland shepherd's son taking his father's dinner out.",
+    "about": [
+     "dr_watson",
+     "food_boy"
+    ],
+    "passages": [
+     "P0238"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland says the stony hill beyond Black Tor is no place a shepherd would station himself, and he has seen the boy repeatedly.",
+    "about": [
+     "mr_frankland",
+     "food_boy",
+     "black_tor"
+    ],
+    "passages": [
+     "P0238"
+    ],
+    "claimed_by": "mr_frankland"
+   },
+   {
+    "kind": "event",
+    "text": "Watson saw through Frankland's telescope a small ragged boy with a bundle climb a hill and vanish over its crest.",
+    "about": [
+     "dr_watson",
+     "food_boy",
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0239"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Frankland made Watson promise secrecy and refused to help the police, then Watson left and crossed the moor toward the stony hill.",
+    "about": [
+     "mr_frankland",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0240"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "A stone hut stands in a cleft of the hills, among a circle of old stone huts, with enough roof left to screen it from weather.",
+    "about": [
+     "stone_hut"
+    ],
+    "passages": [
+     "P0241"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson reached the stone hut, found it empty, and looked inside with his hand on his revolver.",
+    "about": [
+     "dr_watson",
+     "stone_hut"
+    ],
+    "passages": [
+     "P0242"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The hut holds blankets in a waterproof, an ash-filled grate, cooking utensils, empty tins, a pannikin, and a half-full bottle of spirits.",
+    "about": [
+     "stone_hut",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0243"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "A cloth bundle in the hut holds a loaf of bread, a tinned tongue, and two tins of preserved peaches.",
+    "about": [
+     "stone_hut"
+    ],
+    "passages": [
+     "P0243"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson finds a pencilled note in the hut reading 'Dr. Watson has gone to Coombe Tracey.'",
+    "about": [
+     "dr_watson",
+     "moor_stranger",
+     "stone_hut",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0243"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Watson concludes the stranger has set an agent, perhaps the boy, to follow Watson, and that Watson, not Sir Henry, is being watched.",
+    "about": [
+     "dr_watson",
+     "moor_stranger",
+     "food_boy"
+    ],
+    "passages": [
+     "P0244"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson wonders whether the stranger is their malignant enemy or their guardian angel.",
+    "about": [
+     "dr_watson",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0244"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Watson waits in the dark recess of the hut with his pistol cocked, intending to see the stranger before revealing himself.",
+    "about": [
+     "dr_watson",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0245"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Footsteps approach the hut, a shadow falls across the doorway, and a well-known voice calls Watson 'my dear Watson'.",
+    "about": [
+     "dr_watson",
+     "sherlock_holmes",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0245"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 66.7,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 33974,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 15861,
+  "thinking_tokens": 11305,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0147255,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

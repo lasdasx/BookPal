@@ -1,0 +1,617 @@
+{
+ "chapter": 14,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "dd0d10840b2d6b1d766d95a05d016863bcc97eec56992fbb1df6401d6f42d4ee",
+ "output": {
+  "new_entities": [
+   {
+    "id": "henry_old_black_boot",
+    "type": "item",
+    "name": "Henry's old black boot",
+    "aliases": [
+     "the black boot",
+     "old black boot"
+    ],
+    "passage": "P0314"
+   },
+   {
+    "id": "mire_island_tin_mine",
+    "type": "place",
+    "name": "Old tin mine on the island in the Grimpen Mire",
+    "aliases": [
+     "the island",
+     "the old tin mine",
+     "the island refuge"
+    ],
+    "passage": "P0311"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "miss_stapleton",
+    "alias": "Mrs. Stapleton",
+    "passage": "P0309"
+   },
+   {
+    "entity": "mr_stapleton",
+    "alias": "the murderous host",
+    "passage": "P0301"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0295",
+     "P0296",
+     "P0297",
+     "P0298",
+     "P0300",
+     "P0301",
+     "P0302",
+     "P0303",
+     "P0304",
+     "P0305",
+     "P0306",
+     "P0307",
+     "P0308",
+     "P0309",
+     "P0310",
+     "P0311",
+     "P0313",
+     "P0314",
+     "P0315",
+     "P0317",
+     "P0318"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0298",
+     "P0300",
+     "P0318"
+    ]
+   },
+   {
+    "entity": "lestrade",
+    "passages": [
+     "P0296",
+     "P0303",
+     "P0305",
+     "P0308",
+     "P0312"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0298",
+     "P0299",
+     "P0301",
+     "P0302",
+     "P0310",
+     "P0315",
+     "P0317",
+     "P0318"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0309",
+     "P0310",
+     "P0311",
+     "P0313"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0298",
+     "P0299",
+     "P0304",
+     "P0305",
+     "P0306",
+     "P0307",
+     "P0312",
+     "P0315"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0303",
+     "P0304",
+     "P0305",
+     "P0306",
+     "P0317"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0312",
+     "P0317"
+    ]
+   },
+   {
+    "entity": "mortimers_spaniel",
+    "passages": [
+     "P0317"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0297",
+     "P0308"
+    ]
+   },
+   {
+    "entity": "grimpen_mire",
+    "passages": [
+     "P0297",
+     "P0300",
+     "P0311",
+     "P0314",
+     "P0315",
+     "P0316"
+    ]
+   },
+   {
+    "entity": "mire_island_tin_mine",
+    "passages": [
+     "P0311",
+     "P0315",
+     "P0316"
+    ]
+   },
+   {
+    "entity": "henry_old_black_boot",
+    "passages": [
+     "P0314",
+     "P0315"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0296",
+     "P0312"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0296"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0296"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "mr_stapleton",
+    "to": "baskerville_hound",
+    "type": "keeper of",
+    "passage": "P0311"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "mire_island_tin_mine",
+    "type": "fled to",
+    "passage": "P0311"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "henry_baskerville",
+    "type": "medical attendant of",
+    "passage": "P0312"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Holmes, Watson and Lestrade waited in a rock hollow about two hundred yards from Merripit House.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "lestrade",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0297"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson looked through the dining-room window and saw Sir Henry and Stapleton smoking and drinking at the table.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0298"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton went into a locked out-house in the orchard, where a scuffling noise came from within, and then returned to the house.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0299"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Stapleton was not in any lit room of Merripit House that night.",
+    "about": [
+     "miss_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0300"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton came out of the fog along the path, looking over his shoulder, and passed close to Holmes, Watson and Lestrade.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0302"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "A huge black hound leapt out of the fog and chased Stapleton's path, then sprang upon Sir Henry and tore at his throat.",
+    "about": [
+     "baskerville_hound",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0303",
+     "P0304",
+     "P0305"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson fired at the hound, and Holmes emptied five revolver barrels into its flank, killing it.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0304",
+     "P0305"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Henry was knocked insensible by the hound but had no wound, and he recovered after Lestrade gave him brandy.",
+    "about": [
+     "henry_baskerville",
+     "lestrade"
+    ],
+    "passages": [
+     "P0305"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The hound was not a pure bloodhound or mastiff but a mix of both, as large as a small lioness.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0306"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The hound's muzzle and jaws had been coated with a luminous phosphorus preparation.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0306",
+     "P0317"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The Baskerville hound is dead, and the family ghost has been laid once and forever.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0306"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton followed the hound to call it off, and Stapleton must have fled once he saw the game was up.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0308"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson broke open a locked upper bedroom at Merripit House and found Mrs. Stapleton tied to a pillar in a museum room.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "miss_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0308",
+     "P0309"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton had fashioned a bedroom at Merripit House into a museum of butterflies and moths, with glass-topped cases.",
+    "about": [
+     "mr_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0309"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Stapleton bore a whiplash weal across her neck and bruises on her arms, injuries her husband inflicted.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0309",
+     "P0310"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton tortured and defiled her mind and soul, and she was his dupe and tool.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0310"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton kept an old tin mine on an island in the heart of the Grimpen Mire as a refuge, where he also kept the hound.",
+    "about": [
+     "mr_stapleton",
+     "mire_island_tin_mine",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0311"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mrs. Stapleton says she and Stapleton planted guiding wands together to mark a pathway through the Grimpen Mire.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0311"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "event",
+    "text": "Lestrade was left in possession of Merripit House while Holmes and Watson took Sir Henry back to Baskerville Hall.",
+    "about": [
+     "lestrade",
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0312"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Henry learned the truth about Mrs. Stapleton and then fell into a high fever at the Hall under Dr. Mortimer's care.",
+    "about": [
+     "henry_baskerville",
+     "dr_james_mortimer",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0312"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "On the morning after the hound's death, Mrs. Stapleton guided Holmes and Watson to the path through the bog.",
+    "about": [
+     "miss_stapleton",
+     "sherlock_holmes",
+     "dr_watson",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0313"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "In the bog Holmes found Sir Henry's old black boot, marked 'Meyers, Toronto' inside, and identified it as the missing boot.",
+    "about": [
+     "sherlock_holmes",
+     "henry_old_black_boot",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0314",
+     "P0315"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton used the black boot to set the hound on the track, then fled clutching it and threw it away in the mire.",
+    "about": [
+     "mr_stapleton",
+     "henry_old_black_boot",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0315"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton sank into the Grimpen Mire while fleeing toward the island, and no sign of him was found.",
+    "about": [
+     "mr_stapleton",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0315"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The island's old mine had a driving-wheel, a shaft, miners' cottages, a staple and chain, and gnawed bones.",
+    "about": [
+     "mire_island_tin_mine"
+    ],
+    "passages": [
+     "P0316"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "A skeleton with brown hair on the island is that of a curly-haired spaniel, Dr. Mortimer's dog.",
+    "about": [
+     "mortimers_spaniel",
+     "dr_james_mortimer",
+     "mire_island_tin_mine"
+    ],
+    "passages": [
+     "P0316",
+     "P0317"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton kept the hound in the Merripit out-house on emergencies and used it only on the supreme day.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0317"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton made the luminous hound to frighten old Sir Charles to death, using the family legend as the model.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0317"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The convict Selden ran and screamed in terror at the hound on the moor, as anyone would.",
+    "about": [
+     "selden",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0317"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton is the most dangerous man Holmes and Watson have ever helped hunt down.",
+    "about": [
+     "mr_stapleton",
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0318"
+    ],
+    "claimed_by": "sherlock_holmes"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 77.4,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 53872,
+  "cache_read_input_tokens": 39169,
+  "output_tokens": 18689,
+  "thinking_tokens": 10221,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.02051099,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

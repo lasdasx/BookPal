@@ -1,0 +1,707 @@
+{
+ "chapter": 8,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "301c0de8aea668035b744fa04448634b67f18b08205c1f5c1b91625b3cdd2502",
+ "output": {
+  "new_entities": [
+   {
+    "id": "long_down",
+    "type": "place",
+    "name": "Long Down",
+    "aliases": [
+     "the barrow on Long Down"
+    ],
+    "passage": "P0153"
+   },
+   {
+    "id": "yew_alley",
+    "type": "place",
+    "name": "Yew alley",
+    "aliases": [
+     "the yew alley",
+     "the alley"
+    ],
+    "passage": "P0153"
+   },
+   {
+    "id": "moor_gate",
+    "type": "place",
+    "name": "Moor-gate",
+    "aliases": [
+     "the moor-gate",
+     "the white wooden gate"
+    ],
+    "passage": "P0153"
+   },
+   {
+    "id": "hugo_legend_stones",
+    "type": "place",
+    "name": "Hugo legend stones",
+    "aliases": [
+     "the two great stones",
+     "the stones"
+    ],
+    "passage": "P0150"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "selden",
+    "alias": "Notting Hill criminal",
+    "passage": "P0148"
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "alias": "the old gentleman",
+    "passage": "P0153"
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "alias": "the good doctor",
+    "passage": "P0153"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0145",
+     "P0147",
+     "P0152",
+     "P0156"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0147",
+     "P0148",
+     "P0149",
+     "P0150",
+     "P0151",
+     "P0152",
+     "P0153",
+     "P0156",
+     "P0157",
+     "P0160"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0148"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0148",
+     "P0149",
+     "P0150",
+     "P0151",
+     "P0152",
+     "P0153"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0148",
+     "P0149",
+     "P0151",
+     "P0152"
+    ]
+   },
+   {
+    "entity": "perkins",
+    "passages": [
+     "P0148"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0150"
+    ]
+   },
+   {
+    "entity": "hugo_legend_stones",
+    "passages": [
+     "P0150"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0151"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0153",
+     "P0155"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0153"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0153",
+     "P0156",
+     "P0157",
+     "P0158",
+     "P0160"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0157"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0154",
+     "P0155"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0154"
+    ]
+   },
+   {
+    "entity": "long_down",
+    "passages": [
+     "P0153",
+     "P0155"
+    ]
+   },
+   {
+    "entity": "yew_alley",
+    "passages": [
+     "P0153"
+    ]
+   },
+   {
+    "entity": "moor_gate",
+    "passages": [
+     "P0153"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "henry_baskerville",
+    "to": "miss_stapleton",
+    "type": "attracted to",
+    "passage": "P0151"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "long_down",
+    "type": "excavated barrow at",
+    "passage": "P0153"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "The escaped convict has not been seen or heard of for a fortnight since his flight from Princetown.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0148"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The convict has probably left the district, since there is nothing to eat on the moor but moor sheep.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0148"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "The Stapleton household has one maid, an old manservant, the sister, and the brother, who is not very strong.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0148"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Perkins was suggested to sleep at Merripit House to guard the Stapletons, but Stapleton refused the offer.",
+    "about": [
+     "perkins",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0148"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville shows considerable interest in Beryl Stapleton, a fascinating and beautiful woman.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0149"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton has a marked influence over his sister, who keeps glancing at him as she talks, seeking his approval.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0149"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton has a dry glitter in his eyes and thin lips, suggesting a positive and possibly harsh nature.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0149"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton took Henry Baskerville and Watson across the moor to the spot where the legend of Hugo is said to have begun.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "hugo_legend_stones"
+    ],
+    "passages": [
+     "P0150"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The legend site has two great stones on an open grassy space, worn and sharpened at the upper end.",
+    "about": [
+     "hugo_legend_stones"
+    ],
+    "passages": [
+     "P0150"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville asked Stapleton whether he really believed in supernatural interference in the affairs of men.",
+    "about": [
+     "henry_baskerville",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0150"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton told Henry and Watson of similar cases where families suffered from some evil influence.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0150"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville was introduced to Beryl Stapleton at lunch at Merripit House.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0151"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville is strongly attracted to Beryl Stapleton, and Watson thinks the feeling is mutual.",
+    "about": [
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0151"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton has shown strong disapproval when Henry Baskerville pays attention to his sister.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0151"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton does not wish the intimacy between Henry Baskerville and his sister to ripen into love.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0152"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton has repeatedly taken pains to prevent Henry Baskerville and Beryl Stapleton from being alone together.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0152"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer excavated a barrow at Long Down and found a prehistoric skull, which delighted him.",
+    "about": [
+     "dr_james_mortimer",
+     "long_down"
+    ],
+    "passages": [
+     "P0153",
+     "P0155"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "After lunch at Baskerville Hall, Dr. Mortimer led the party to the yew alley to show how Sir Charles died.",
+    "about": [
+     "dr_james_mortimer",
+     "yew_alley",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0153"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The moor-gate in the yew alley is a white wooden gate with a latch, beyond which lies the open moor.",
+    "about": [
+     "moor_gate",
+     "yew_alley"
+    ],
+    "passages": [
+     "P0153"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles saw something coming across the moor that terrified him, so he ran until he died of horror and exhaustion.",
+    "about": [
+     "sir_charles_baskerville",
+     "moor_gate"
+    ],
+    "passages": [
+     "P0153"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore may know more about Sir Charles's death than he cares to say.",
+    "about": [
+     "barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0153"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "Frankland of Lafter Hall is an elderly, red-faced, white-haired, and choleric man.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0154"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Frankland lives at Lafter Hall about four miles south of Baskerville Hall.",
+    "about": [
+     "mr_frankland",
+     "lafter_hall"
+    ],
+    "passages": [
+     "P0154"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Frankland has spent a large fortune on litigation, fighting for the pleasure of it on either side of a question.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0154"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Frankland is said to have about seven lawsuits on his hands at present.",
+    "about": [
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0155"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Frankland is an amateur astronomer who sweeps the moor daily with a telescope from his roof, hoping to spot the convict.",
+    "about": [
+     "mr_frankland",
+     "selden"
+    ],
+    "passages": [
+     "P0155"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Rumour holds that Frankland intends to prosecute Dr. Mortimer for opening a grave without the next of kin's consent.",
+    "about": [
+     "mr_frankland",
+     "dr_james_mortimer",
+     "long_down"
+    ],
+    "passages": [
+     "P0155"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville asked Barrymore whether he had received the test telegram himself, and Barrymore said he had.",
+    "about": [
+     "henry_baskerville",
+     "barrymore"
+    ],
+    "passages": [
+     "P0156"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore then admitted he was in the box-room and his wife brought him the telegram, not the boy.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore said he told his wife what to answer, and she went down to write the reply.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore asked Henry whether he had forfeited his confidence, and Henry gave him part of his old wardrobe.",
+    "about": [
+     "barrymore",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mrs. Barrymore is a heavy, solid, very limited, intensely respectable, and puritanical woman.",
+    "about": [
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "Watson has repeatedly seen traces of tears on Mrs. Barrymore's face since arriving at the Hall.",
+    "about": [
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore may be a domestic tyrant.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Mrs. Barrymore may have a guilty memory that haunts her.",
+    "about": [
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0157"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "At about two in the morning, Watson saw Barrymore walk furtively along the corridor with a candle, barefoot and in shirt and trousers.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0158"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson followed Barrymore to an unfurnished room at the far end of the corridor, where Barrymore's candle shone steadily.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0159"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore stood at the window holding a candle against the glass, staring out at the moor, then put out the light.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0160"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Later that night Watson heard a key turn in a lock somewhere in the house.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0160"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson and Henry Baskerville made a plan of campaign based on Watson's observations of the night.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0160"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 64.7,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 24686,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 15254,
+  "thinking_tokens": 10725,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0125644,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "chapter": 1,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "3cb600179791796bdf1e82a687809d217da759fc95c98077e0974e11202f0c10",
+ "output": {
+  "new_entities": [
+   {
+    "id": "sherlock_holmes",
+    "type": "character",
+    "name": "Sherlock Holmes",
+    "aliases": [
+     "Mr. Sherlock Holmes",
+     "Mr. Holmes",
+     "Holmes"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "dr_watson",
+    "type": "character",
+    "name": "Dr. Watson",
+    "aliases": [
+     "Watson"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "dr_james_mortimer",
+    "type": "character",
+    "name": "Dr. James Mortimer",
+    "aliases": [
+     "James Mortimer",
+     "Dr. Mortimer",
+     "Mortimer",
+     "Mister Mortimer",
+     "our visitor"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "penang_lawyer_stick",
+    "type": "item",
+    "name": "Penang lawyer stick",
+    "aliases": [
+     "the stick",
+     "the cane"
+    ],
+    "passage": "P0001"
+   },
+   {
+    "id": "charing_cross_hospital",
+    "type": "organisation",
+    "name": "Charing Cross Hospital",
+    "aliases": [
+     "Charing Cross",
+     "C.C.H."
+    ],
+    "passage": "P0005"
+   },
+   {
+    "id": "grimpen",
+    "type": "place",
+    "name": "Grimpen",
+    "aliases": [
+     "Grimpen, Dartmoor, Devon"
+    ],
+    "passage": "P0007"
+   },
+   {
+    "id": "mortimers_spaniel",
+    "type": "animal",
+    "name": "Mortimer's curly-haired spaniel",
+    "aliases": [
+     "the dog",
+     "curly-haired spaniel"
+    ],
+    "passage": "P0006"
+   },
+   {
+    "id": "monsieur_bertillon",
+    "type": "character",
+    "name": "Monsieur Bertillon",
+    "aliases": [
+     "Bertillon"
+    ],
+    "passage": "P0012"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0005",
+     "P0006",
+     "P0007",
+     "P0008",
+     "P0009",
+     "P0010",
+     "P0011",
+     "P0012",
+     "P0013"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0005",
+     "P0006",
+     "P0007",
+     "P0008",
+     "P0010"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0005",
+     "P0007",
+     "P0008",
+     "P0009",
+     "P0010",
+     "P0011",
+     "P0012",
+     "P0013"
+    ]
+   },
+   {
+    "entity": "penang_lawyer_stick",
+    "passages": [
+     "P0001",
+     "P0002",
+     "P0003",
+     "P0004",
+     "P0006",
+     "P0008",
+     "P0009"
+    ]
+   },
+   {
+    "entity": "charing_cross_hospital",
+    "passages": [
+     "P0005",
+     "P0007",
+     "P0010"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0007"
+    ]
+   },
+   {
+    "entity": "mortimers_spaniel",
+    "passages": [
+     "P0006",
+     "P0008"
+    ]
+   },
+   {
+    "entity": "monsieur_bertillon",
+    "passages": [
+     "P0012",
+     "P0013"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "dr_watson",
+    "to": "sherlock_holmes",
+    "type": "friend of",
+    "passage": "P0010"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "charing_cross_hospital",
+    "type": "former house-surgeon of",
+    "passage": "P0007"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "grimpen",
+    "type": "practises at",
+    "passage": "P0007"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "grimpen",
+    "type": "medical officer of",
+    "passage": "P0007"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "mortimers_spaniel",
+    "type": "owner of",
+    "passage": "P0008"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "penang_lawyer_stick",
+    "type": "owner of",
+    "passage": "P0009"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "sherlock_holmes",
+    "type": "seeks help from",
+    "passage": "P0012"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "The stick is a Penang lawyer engraved 'To James Mortimer, M.R.C.S., from his friends of the C.C.H.', dated 1884.",
+    "about": [
+     "penang_lawyer_stick",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0001"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. James Mortimer visited Holmes's rooms the night before and again on the day of this chapter.",
+    "about": [
+     "dr_james_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0012"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer left his stick behind at Holmes's rooms after waiting an hour the night before.",
+    "about": [
+     "dr_james_mortimer",
+     "penang_lawyer_stick"
+    ],
+    "passages": [
+     "P0001",
+     "P0007"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. James Mortimer is a country practitioner who does a great deal of walking.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0004"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The presentation on the stick was made when Dr. Mortimer left Charing Cross Hospital to start his own practice.",
+    "about": [
+     "dr_james_mortimer",
+     "charing_cross_hospital",
+     "penang_lawyer_stick"
+    ],
+    "passages": [
+     "P0005"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer was not on the staff of Charing Cross Hospital but was a house-surgeon there.",
+    "about": [
+     "dr_james_mortimer",
+     "charing_cross_hospital"
+    ],
+    "passages": [
+     "P0006"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer is an amiable, unambitious, absent-minded young man under thirty.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0006",
+     "P0007"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer's dog is a curly-haired spaniel that carries his master's stick.",
+    "about": [
+     "mortimers_spaniel",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0008"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer's curly-haired spaniel waits on the doorstep outside Holmes's rooms.",
+    "about": [
+     "mortimers_spaniel",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0008"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The Medical Directory lists James Mortimer, M.R.C.S. 1882, practising at Grimpen, Dartmoor, Devon.",
+    "about": [
+     "dr_james_mortimer",
+     "grimpen"
+    ],
+    "passages": [
+     "P0007"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "James Mortimer was house-surgeon at Charing Cross Hospital from 1882 to 1884.",
+    "about": [
+     "dr_james_mortimer",
+     "charing_cross_hospital"
+    ],
+    "passages": [
+     "P0007"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "James Mortimer is Medical Officer for the parishes of Grimpen, Thorsley, and High Barrow.",
+    "about": [
+     "dr_james_mortimer",
+     "grimpen"
+    ],
+    "passages": [
+     "P0007"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer married and therefore left Charing Cross Hospital, giving up hopes of a consulting practice.",
+    "about": [
+     "dr_james_mortimer",
+     "charing_cross_hospital"
+    ],
+    "passages": [
+     "P0010"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer is a tall, thin, young man with gold-rimmed glasses and a bowed back.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0009"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer came to Holmes because he is an unpractical man facing a serious and extraordinary problem.",
+    "about": [
+     "dr_james_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0012"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes is the second highest expert in Europe, and stands alone as a practical man of affairs.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0012",
+     "P0013"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Watson is a medical man, a fellow doctor of Dr. Mortimer.",
+    "about": [
+     "dr_watson",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0008"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 51.2,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 8233,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 8897,
+  "thinking_tokens": 5910,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0060953,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

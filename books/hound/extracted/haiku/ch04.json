@@ -1,0 +1,649 @@
+{
+ "chapter": 4,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "f66583d50b38484c18aa83fdecc754486cc5de32382f36e8e365645ea24d57b8",
+ "output": {
+  "new_entities": [
+   {
+    "id": "northumberland_hotel",
+    "type": "place",
+    "name": "Northumberland Hotel",
+    "aliases": [
+     "the Northumberland Hotel",
+     "the hotel"
+    ],
+    "passage": "P0054"
+   },
+   {
+    "id": "threatening_letter",
+    "type": "item",
+    "name": "threatening letter",
+    "aliases": [
+     "the letter",
+     "the note",
+     "the message"
+    ],
+    "passage": "P0054"
+   },
+   {
+    "id": "the_times",
+    "type": "organisation",
+    "name": "The Times",
+    "aliases": [
+     "the Times",
+     "Times"
+    ],
+    "passage": "P0056"
+   },
+   {
+    "id": "missing_tan_boot",
+    "type": "item",
+    "name": "Henry's missing tan boot",
+    "aliases": [
+     "the missing boot",
+     "one of the boots"
+    ],
+    "passage": "P0064"
+   },
+   {
+    "id": "hansom_cab_2704",
+    "type": "item",
+    "name": "Hansom cab No. 2704",
+    "aliases": [
+     "the cab",
+     "the hansom cab",
+     "cab No. 2704"
+    ],
+    "passage": "P0070"
+   },
+   {
+    "id": "district_messenger_office",
+    "type": "organisation",
+    "name": "District messenger office",
+    "aliases": [
+     "the messenger office"
+    ],
+    "passage": "P0074"
+   },
+   {
+    "id": "wilson",
+    "type": "character",
+    "name": "Wilson",
+    "aliases": [
+     "Wilson the manager"
+    ],
+    "passage": "P0074"
+   },
+   {
+    "id": "cartwright",
+    "type": "character",
+    "name": "Cartwright",
+    "aliases": [
+     "the lad",
+     "the messenger boy"
+    ],
+    "passage": "P0074"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "henry_baskerville",
+    "alias": "the baronet",
+    "passage": "P0053"
+   },
+   {
+    "entity": "henry_baskerville",
+    "alias": "the young baronet",
+    "passage": "P0053"
+   },
+   {
+    "entity": "threatening_letter",
+    "alias": "the letter",
+    "passage": "P0054"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0053",
+     "P0054",
+     "P0056",
+     "P0057",
+     "P0058",
+     "P0061",
+     "P0062",
+     "P0067",
+     "P0069",
+     "P0070",
+     "P0071",
+     "P0072",
+     "P0073",
+     "P0074",
+     "P0075",
+     "P0076"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0056",
+     "P0057",
+     "P0063",
+     "P0069",
+     "P0070",
+     "P0071",
+     "P0073",
+     "P0076"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0053",
+     "P0054",
+     "P0057",
+     "P0058",
+     "P0064",
+     "P0065",
+     "P0066",
+     "P0067",
+     "P0069",
+     "P0070",
+     "P0071"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0053",
+     "P0054",
+     "P0055",
+     "P0056",
+     "P0064",
+     "P0065",
+     "P0066",
+     "P0067",
+     "P0068",
+     "P0069",
+     "P0070"
+    ]
+   },
+   {
+    "entity": "northumberland_hotel",
+    "passages": [
+     "P0054",
+     "P0055"
+    ]
+   },
+   {
+    "entity": "threatening_letter",
+    "passages": [
+     "P0054",
+     "P0055",
+     "P0056",
+     "P0061",
+     "P0067"
+    ]
+   },
+   {
+    "entity": "the_times",
+    "passages": [
+     "P0056",
+     "P0059",
+     "P0075",
+     "P0076"
+    ]
+   },
+   {
+    "entity": "missing_tan_boot",
+    "passages": [
+     "P0064",
+     "P0065"
+    ]
+   },
+   {
+    "entity": "hansom_cab_2704",
+    "passages": [
+     "P0070",
+     "P0073",
+     "P0076"
+    ]
+   },
+   {
+    "entity": "district_messenger_office",
+    "passages": [
+     "P0074"
+    ]
+   },
+   {
+    "entity": "wilson",
+    "passages": [
+     "P0074"
+    ]
+   },
+   {
+    "entity": "cartwright",
+    "passages": [
+     "P0074",
+     "P0075",
+     "P0076"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0067"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0066",
+     "P0067"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "henry_baskerville",
+    "to": "northumberland_hotel",
+    "type": "staying at",
+    "passage": "P0068"
+   },
+   {
+    "from": "threatening_letter",
+    "to": "henry_baskerville",
+    "type": "addressed to",
+    "passage": "P0054"
+   },
+   {
+    "from": "cartwright",
+    "to": "district_messenger_office",
+    "type": "works at",
+    "passage": "P0075"
+   },
+   {
+    "from": "wilson",
+    "to": "district_messenger_office",
+    "type": "manager of",
+    "passage": "P0074"
+   },
+   {
+    "from": "sherlock_holmes",
+    "to": "wilson",
+    "type": "helped in past case of",
+    "passage": "P0074"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville is a small, alert, dark-eyed man of about thirty, sturdily built, with a pugnacious face and a weather-beaten look.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0053"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville is staying at the Northumberland Hotel.",
+    "about": [
+     "henry_baskerville",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0054"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "A threatening letter addressed to Henry Baskerville at the Northumberland Hotel reached him the morning of this chapter, posted at Charing Cross the evening before.",
+    "about": [
+     "threatening_letter",
+     "henry_baskerville",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0054"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer had been staying with a friend, not at the Northumberland Hotel.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0054"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The threatening letter reads: 'As you value your life or your reason keep away from the moor.' The word 'moor' is written in ink.",
+    "about": [
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0055"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The words of the threatening letter were cut from a leading article of The Times.",
+    "about": [
+     "threatening_letter",
+     "the_times"
+    ],
+    "passages": [
+     "P0056",
+     "P0058"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The letter's words were cut out with short-bladed nail-scissors and pasted on with gum.",
+    "about": [
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0059",
+     "P0060"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The letter was composed by an educated man who wished to pose as uneducated.",
+    "about": [
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0061"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The address on the letter was written with a hotel pen and hotel ink in a hotel.",
+    "about": [
+     "threatening_letter",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0062"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville spent nearly all his time in the United States before coming to England.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0064"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "One of Henry Baskerville's new tan boots disappeared from outside his door overnight.",
+    "about": [
+     "henry_baskerville",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0064"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville bought the tan boots the night before in the Strand and had never worn them.",
+    "about": [
+     "henry_baskerville",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0065"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Dr. Mortimer went shopping with Henry Baskerville in London the day before.",
+    "about": [
+     "dr_james_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0065"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville has known the legend of the Baskerville hound since his nursery days as a family story.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0066"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Someone who knows more than they do about the moor sent the threatening letter.",
+    "about": [
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0067"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Someone is not ill-disposed towards Henry Baskerville, since they warn him of danger.",
+    "about": [
+     "henry_baskerville",
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0067"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The letter may be meant to scare Henry Baskerville away from the moor.",
+    "about": [
+     "henry_baskerville",
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0067"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville refuses to be kept from going to Baskerville Hall.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0068"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville asked for an hour alone to decide and invited Holmes and Watson to lunch at his hotel at two.",
+    "about": [
+     "henry_baskerville",
+     "sherlock_holmes",
+     "dr_watson",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0068",
+     "P0069"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson followed Henry Baskerville and Dr. Mortimer on foot along Oxford Street and Regent Street.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0070"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "A hansom cab with a bearded man inside trailed Henry Baskerville and Dr. Mortimer, then sped off down Regent Street when spotted.",
+    "about": [
+     "hansom_cab_2704",
+     "henry_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0070"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville has been closely shadowed by someone since arriving in London.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0071"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "An agency of power and design is in touch with the people involved, though Holmes is not sure whether it is benevolent or malevolent.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0072"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "The hansom cab carrying the watcher bore the number 2704.",
+    "about": [
+     "hansom_cab_2704"
+    ],
+    "passages": [
+     "P0073"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The bushy black beard of the cab's occupant was probably false.",
+    "about": [
+     "hansom_cab_2704"
+    ],
+    "passages": [
+     "P0074"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes wires to identify the cabman of No. 2704 and arranges for Cartwright to search hotel waste-paper for the Times page.",
+    "about": [
+     "sherlock_holmes",
+     "hansom_cab_2704",
+     "cartwright",
+     "the_times"
+    ],
+    "passages": [
+     "P0076"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes once helped Wilson, manager of the district messenger office, in a past case that saved Wilson's good name.",
+    "about": [
+     "sherlock_holmes",
+     "wilson",
+     "district_messenger_office"
+    ],
+    "passages": [
+     "P0074"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Cartwright is a fourteen-year-old lad at the district messenger office.",
+    "about": [
+     "cartwright",
+     "district_messenger_office"
+    ],
+    "passages": [
+     "P0075"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes sends Cartwright to search the waste-paper of twenty-three hotels near Charing Cross for the cut-up Times page.",
+    "about": [
+     "sherlock_holmes",
+     "cartwright",
+     "the_times"
+    ],
+    "passages": [
+     "P0075",
+     "P0076"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 62.6,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 19372,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 15116,
+  "thinking_tokens": 11082,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0114326,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

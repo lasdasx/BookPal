@@ -1,0 +1,861 @@
+{
+ "chapter": 15,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "eb2b246c00b50307fd7aed1f885d08f75b5e08cd5aee1c90e8bb024d5f036ff8",
+ "output": {
+  "new_entities": [
+   {
+    "id": "anthony_manservant",
+    "type": "character",
+    "name": "Anthony",
+    "aliases": [
+     "the old manservant",
+     "Antonio"
+    ],
+    "passage": "P0333"
+   },
+   {
+    "id": "beryl_garcia",
+    "type": "character",
+    "name": "Beryl Garcia",
+    "aliases": [
+     "Stapleton's mother"
+    ],
+    "passage": "P0322"
+   },
+   {
+    "id": "fraser_tutor",
+    "type": "character",
+    "name": "Fraser",
+    "aliases": [
+     "the consumptive tutor"
+    ],
+    "passage": "P0322"
+   },
+   {
+    "id": "ross_and_mangles",
+    "type": "organisation",
+    "name": "Ross and Mangles",
+    "aliases": [
+     "the dealers in Fulham Road"
+    ],
+    "passage": "P0324"
+   },
+   {
+    "id": "mexborough_private_hotel",
+    "type": "place",
+    "name": "Mexborough Private Hotel",
+    "aliases": [
+     "the Craven Street hotel"
+    ],
+    "passage": "P0329"
+   },
+   {
+    "id": "folkestone_court",
+    "type": "place",
+    "name": "Folkestone Court",
+    "aliases": [],
+    "passage": "P0332"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0319",
+     "P0320",
+     "P0321",
+     "P0322",
+     "P0331",
+     "P0332",
+     "P0334",
+     "P0335",
+     "P0337",
+     "P0339",
+     "P0341"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0333",
+     "P0340",
+     "P0341"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0319",
+     "P0331",
+     "P0337",
+     "P0339"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0319",
+     "P0324",
+     "P0329",
+     "P0330"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0320",
+     "P0322",
+     "P0323",
+     "P0324",
+     "P0325",
+     "P0326",
+     "P0327",
+     "P0329",
+     "P0330",
+     "P0331",
+     "P0332",
+     "P0333",
+     "P0337",
+     "P0338",
+     "P0339",
+     "P0340",
+     "P0341"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0320",
+     "P0323",
+     "P0325",
+     "P0328",
+     "P0329",
+     "P0330",
+     "P0338",
+     "P0339",
+     "P0340"
+    ]
+   },
+   {
+    "entity": "rodger_baskerville",
+    "passages": [
+     "P0322"
+    ]
+   },
+   {
+    "entity": "beryl_garcia",
+    "passages": [
+     "P0322"
+    ]
+   },
+   {
+    "entity": "fraser_tutor",
+    "passages": [
+     "P0322"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0324",
+     "P0325",
+     "P0326",
+     "P0327",
+     "P0328"
+    ]
+   },
+   {
+    "entity": "laura_lyons",
+    "passages": [
+     "P0326",
+     "P0328"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0324",
+     "P0325",
+     "P0327",
+     "P0331",
+     "P0333",
+     "P0339"
+    ]
+   },
+   {
+    "entity": "ross_and_mangles",
+    "passages": [
+     "P0324"
+    ]
+   },
+   {
+    "entity": "grimpen_mire",
+    "passages": [
+     "P0324",
+     "P0333"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0326"
+    ]
+   },
+   {
+    "entity": "yew_alley",
+    "passages": [
+     "P0327"
+    ]
+   },
+   {
+    "entity": "mexborough_private_hotel",
+    "passages": [
+     "P0329"
+    ]
+   },
+   {
+    "entity": "northumberland_hotel",
+    "passages": [
+     "P0330"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0319",
+     "P0330"
+    ]
+   },
+   {
+    "entity": "folkestone_court",
+    "passages": [
+     "P0332"
+    ]
+   },
+   {
+    "entity": "anthony_manservant",
+    "passages": [
+     "P0333"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0333"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0327",
+     "P0335"
+    ]
+   },
+   {
+    "entity": "cartwright",
+    "passages": [
+     "P0335"
+    ]
+   },
+   {
+    "entity": "stone_hut",
+    "passages": [
+     "P0335"
+    ]
+   },
+   {
+    "entity": "st_olivers_school",
+    "passages": [
+     "P0322"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "mr_stapleton",
+    "to": "rodger_baskerville",
+    "type": "son of",
+    "passage": "P0322"
+   },
+   {
+    "from": "rodger_baskerville",
+    "to": "beryl_garcia",
+    "type": "husband of",
+    "passage": "P0322"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "beryl_garcia",
+    "type": "son of",
+    "passage": "P0322"
+   },
+   {
+    "from": "anthony_manservant",
+    "to": "mr_stapleton",
+    "type": "servant of",
+    "passage": "P0333"
+   },
+   {
+    "from": "anthony_manservant",
+    "to": "merripit_house",
+    "type": "servant at",
+    "passage": "P0333"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "fraser_tutor",
+    "type": "acquaintance of",
+    "passage": "P0322"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "ross_and_mangles",
+    "type": "bought hound from",
+    "passage": "P0324"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "mexborough_private_hotel",
+    "type": "lodged at",
+    "passage": "P0329"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "Stapleton is the son of Rodger Baskerville, the younger brother of Sir Charles Baskerville.",
+    "about": [
+     "mr_stapleton",
+     "rodger_baskerville"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Rodger Baskerville married Beryl Garcia, a beauty of Costa Rica, and had one child, Stapleton.",
+    "about": [
+     "rodger_baskerville",
+     "beryl_garcia",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton's real name is Rodger Baskerville, the same as his father's.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton stole a considerable sum of public money, changed his name to Vandeleur, and fled to England.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Vandeleur set up a private school in east Yorkshire, using the consumptive tutor Fraser's ability to make it succeed.",
+    "about": [
+     "mr_stapleton",
+     "fraser_tutor",
+     "st_olivers_school"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Fraser died, and the Vandeleur school sank from disrepute into infamy.",
+    "about": [
+     "fraser_tutor",
+     "st_olivers_school"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The Vandeleurs changed their name to Stapleton and moved to the south of England.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton is a recognised authority on entomology, and a moth he first described bears the name Vandeleur.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0322"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Beryl Stapleton is Stapleton's wife, whom he took to Devonshire posing as his sister.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0323"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton planned from the start to use his wife as a decoy to win the Baskerville estate.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0323"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton settled near Baskerville Hall and cultivated friendship with Sir Charles and the neighbours.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0323"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Stapleton learned from Dr. Mortimer that Sir Charles's heart was weak and that a shock would kill him.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0324"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton bought a strong, savage hound in London from Ross and Mangles, dealers in Fulham Road.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound",
+     "ross_and_mangles"
+    ],
+    "passages": [
+     "P0324"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton brought the hound down by the North Devon line and walked it over the moor to avoid notice.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0324"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton kennelled the hound in a hiding-place he had found in the Grimpen Mire.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0324"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Mrs. Stapleton refused to lure Sir Charles into a sentimental trap, despite threats and blows from her husband.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0325"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton posed as a single man to Laura Lyons and promised to marry her if she divorced her husband.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0326"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton pressed Laura Lyons to write Sir Charles a letter asking for an interview on the evening before his departure.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0326"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton persuaded Laura Lyons not to keep her appointment with Sir Charles at the gate.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0326"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton treated the hound with a luminous paint to make it look diabolical.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0327"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton let the hound over the wicket-gate, and it chased Sir Charles down the yew alley.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound",
+     "sir_charles_baskerville",
+     "yew_alley"
+    ],
+    "passages": [
+     "P0327"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles fell dead at the end of the yew alley from heart disease and terror.",
+    "about": [
+     "sir_charles_baskerville",
+     "yew_alley"
+    ],
+    "passages": [
+     "P0327"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton took his wife to London and kept her imprisoned in her room at the Mexborough Private Hotel.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton",
+     "mexborough_private_hotel"
+    ],
+    "passages": [
+     "P0329"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Disguised in a beard, Stapleton followed Dr. Mortimer to Baker Street, the station, and the Northumberland Hotel.",
+    "about": [
+     "mr_stapleton",
+     "dr_james_mortimer",
+     "northumberland_hotel",
+     "baker_street"
+    ],
+    "passages": [
+     "P0330"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Stapleton feared her husband because of his brutal ill-treatment of her.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0330"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Mrs. Stapleton cut the warning words from a newspaper and sent them to Sir Henry in a disguised hand.",
+    "about": [
+     "miss_stapleton",
+     "henry_baskerville",
+     "threatening_letter"
+    ],
+    "passages": [
+     "P0330"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton obtained one of Sir Henry's boots through a hotel servant, first getting a new one that was useless to him.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0331"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton committed several burglaries in the west country, including a pistolling at Folkestone Court in May.",
+    "about": [
+     "mr_stapleton",
+     "folkestone_court"
+    ],
+    "passages": [
+     "P0332"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton learned that Holmes had taken over the case in London, and he returned to Dartmoor to await Sir Henry.",
+    "about": [
+     "mr_stapleton",
+     "sherlock_holmes",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0332"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Anthony, the Stapletons' old manservant, had served them since their school-mastering days and knew they were husband and wife.",
+    "about": [
+     "anthony_manservant",
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0333"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Anthony has disappeared and escaped from the country.",
+    "about": [
+     "anthony_manservant"
+    ],
+    "passages": [
+     "P0333"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes saw Anthony cross the Grimpen Mire by the path Stapleton had marked out.",
+    "about": [
+     "anthony_manservant",
+     "grimpen_mire",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0333"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Anthony probably cared for the hound while Stapleton was in London, without knowing its purpose.",
+    "about": [
+     "anthony_manservant",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0333"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "The paper of the threatening letter carried a faint smell of white jessamine, suggesting a lady's involvement.",
+    "about": [
+     "threatening_letter",
+     "sherlock_holmes",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0334"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson used Sir Henry as bait to catch Stapleton red-handed.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0337"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Stapleton passed as Stapleton's sister at his command and tried to warn Sir Henry without implicating her husband.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0338"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Mrs. Stapleton learned of the convict's death and that the hound was kept ready for Sir Henry's dinner day, then confronted her husband.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0339"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton tied up his wife so she could not warn Sir Henry.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0339"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton hoped the countryside would blame Sir Henry's death on the family curse.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0339"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Stapleton heard her husband discuss three possible ways of claiming the Baskerville estate.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0341"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Henry and Dr. Mortimer were in London in late November, about to sail on a long voyage for Sir Henry's nerves.",
+    "about": [
+     "henry_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0319"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": [
+   {
+    "target": "F0177",
+    "passage": "P0322",
+    "reason": "Holmes reports that Rodger Baskerville did marry Beryl Garcia and had one child, so he did not die unmarried."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 78.0,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 40367,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 19536,
+  "thinking_tokens": 13549,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0178416,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

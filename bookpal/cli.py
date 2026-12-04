@@ -3,6 +3,7 @@
   bookpal ingest hound                    run fetch, split and embed
   bookpal ingest hound --steps split      run only some stages
   bookpal search hound "the missing boot" --bookmark 120
+  bookpal extract hound --model haiku --chapters 1-3
 """
 
 import argparse
@@ -42,6 +43,26 @@ def cmd_search(args: argparse.Namespace) -> None:
         print(f"{p['id']}  ch {p['chapter']:>2}  {score:.3f}  {snippet}…")
 
 
+def parse_chapters(spec: str) -> list[int]:
+    out = []
+    for part in spec.split(","):
+        a, _, b = part.partition("-")
+        out += list(range(int(a), int(b or a) + 1))
+    return sorted(set(out))
+
+
+def cmd_extract(args: argparse.Namespace) -> None:
+    from bookpal.extract import extract
+
+    extract.run(get_book(args.book), args.model, parse_chapters(args.chapters), effort=args.effort, force=args.force)
+
+
+def cmd_review(args: argparse.Namespace) -> None:
+    from bookpal.extract import review
+
+    review.run(get_book(args.book), args.runs)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bookpal")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -58,6 +79,19 @@ def main() -> None:
     p.add_argument("--bookmark", type=int, help="passage order the reader has reached (default: the whole book)")
     p.add_argument("-k", type=int, default=3)
     p.set_defaults(func=cmd_search)
+
+    p = sub.add_parser("extract", help="extract the graph chapter by chapter with claude -p (uses your Claude plan)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("--model", required=True, help="claude -p model alias or id, e.g. haiku, sonnet, opus")
+    p.add_argument("--chapters", required=True, help="e.g. 1-3 or 1,2,5")
+    p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
+    p.add_argument("--force", action="store_true", help="call again even when a cached output matches")
+    p.set_defaults(func=cmd_extract)
+
+    p = sub.add_parser("review", help="score extraction runs against the book's checks.json")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("runs", nargs="+", help="run folder names under books/<book>/extracted/, e.g. haiku sonnet-medium")
+    p.set_defaults(func=cmd_review)
 
     args = parser.parse_args()
     args.func(args)

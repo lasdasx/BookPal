@@ -1,0 +1,742 @@
+{
+ "chapter": 6,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "0689d5b93506a941416b7641f67f4dad5a505e8b7fc7870af734bd5dd9f8e091",
+ "output": {
+  "new_entities": [
+   {
+    "id": "selden",
+    "type": "character",
+    "name": "Selden",
+    "aliases": [
+     "the Notting Hill murderer",
+     "the escaped convict",
+     "the convict"
+    ],
+    "passage": "P0105"
+   },
+   {
+    "id": "miss_stapleton",
+    "type": "character",
+    "name": "Miss Stapleton",
+    "aliases": [
+     "Stapleton's sister"
+    ],
+    "passage": "P0098"
+   },
+   {
+    "id": "mrs_mortimer",
+    "type": "character",
+    "name": "Mrs. Mortimer",
+    "aliases": [
+     "Dr. Mortimer's wife"
+    ],
+    "passage": "P0098"
+   },
+   {
+    "id": "princetown",
+    "type": "place",
+    "name": "Princetown",
+    "aliases": [
+     "the convict prison"
+    ],
+    "passage": "P0105"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "dr_james_mortimer",
+    "alias": "the doctor",
+    "passage": "P0110"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0097",
+     "P0098",
+     "P0100",
+     "P0106"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0097",
+     "P0101"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0097",
+     "P0099",
+     "P0100",
+     "P0101",
+     "P0102",
+     "P0103",
+     "P0108",
+     "P0110",
+     "P0111",
+     "P0112",
+     "P0115"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0097",
+     "P0099",
+     "P0100",
+     "P0101",
+     "P0105",
+     "P0110"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0101",
+     "P0107",
+     "P0112",
+     "P0113"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0098"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0098"
+    ]
+   },
+   {
+    "entity": "mrs_mortimer",
+    "passages": [
+     "P0098",
+     "P0110"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0098"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0098"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0098",
+     "P0109",
+     "P0111",
+     "P0112",
+     "P0113"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0098",
+     "P0112"
+    ]
+   },
+   {
+    "entity": "perkins",
+    "passages": [
+     "P0098",
+     "P0105"
+    ]
+   },
+   {
+    "entity": "mr_james_desmond",
+    "passages": [
+     "P0097"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0101",
+     "P0107",
+     "P0108",
+     "P0109",
+     "P0110",
+     "P0111",
+     "P0114",
+     "P0116"
+    ]
+   },
+   {
+    "entity": "mortimers_spaniel",
+    "passages": [
+     "P0100"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0105",
+     "P0106"
+    ]
+   },
+   {
+    "entity": "princetown",
+    "passages": [
+     "P0105"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "mrs_mortimer",
+    "to": "dr_james_mortimer",
+    "type": "wife of",
+    "passage": "P0110"
+   },
+   {
+    "from": "selden",
+    "to": "princetown",
+    "type": "escaped from",
+    "passage": "P0105"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Henry Baskerville, Dr. Mortimer, and Watson left London for Devonshire as arranged.",
+    "about": [
+     "henry_baskerville",
+     "dr_james_mortimer",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0097"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes drove Watson to the station and gave him parting advice.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0097"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes asked Watson to report all facts about Henry's neighbours and any new details of Sir Charles's death.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0097"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says Mr. James Desmond is an elderly gentleman of very amiable disposition and can be eliminated from calculations.",
+    "about": [
+     "mr_james_desmond"
+    ],
+    "passages": [
+     "P0097"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says his own inquiries in the last few days have produced negative results.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0097"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says the Barrymore couple should stay on the list of suspects rather than be dismissed.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0098"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says Dr. Mortimer is, in his belief, entirely honest.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0098"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes wants Watson to study the groom, two moorland farmers, Stapleton, his sister, Frankland, and other neighbours closely.",
+    "about": [
+     "perkins",
+     "mr_stapleton",
+     "miss_stapleton",
+     "mr_frankland",
+     "mrs_mortimer"
+    ],
+    "passages": [
+     "P0098"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says Stapleton's sister is said to be a young lady of attractions.",
+    "about": [
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0098"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Watson brought a revolver to Devonshire, following Holmes's advice to keep arms close.",
+    "about": [
+     "dr_watson"
+    ],
+    "passages": [
+     "P0099"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer says the party has not been shadowed during the last two days.",
+    "about": [
+     "dr_james_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0099"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Dr. Mortimer spent the previous afternoon at the Museum of the College of Surgeons.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0099"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry spent the previous afternoon looking at the folk in the park.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0099"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes warns that some great misfortune will befall Henry if he goes about alone.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0100"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes advises Henry to avoid the moor in dark hours when the powers of evil are exalted.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0100"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry says his other boot is gone forever.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0100"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer's spaniel travelled with the party, and Watson played with it on the train.",
+    "about": [
+     "mortimers_spaniel",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0100"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville speaks with an American accent.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0102"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry says he was a teenager when his father died, had never seen Baskerville Hall, and his father lived on the South Coast.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0101"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Henry and Watson arrived at Baskerville Hall at dusk, driven by Perkins in a wagonette.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "baskerville_hall",
+     "perkins"
+    ],
+    "passages": [
+     "P0107",
+     "P0108",
+     "P0109"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Perkins says a convict escaped from Princetown three days earlier and the warders have not caught him.",
+    "about": [
+     "selden",
+     "princetown"
+    ],
+    "passages": [
+     "P0105"
+    ],
+    "claimed_by": "perkins"
+   },
+   {
+    "kind": "fact",
+    "text": "Princetown is the convict prison from which Selden escaped.",
+    "about": [
+     "princetown",
+     "selden"
+    ],
+    "passages": [
+     "P0105"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Perkins says Selden would stick at nothing, and farmers fear having their throats cut.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0105"
+    ],
+    "claimed_by": "perkins"
+   },
+   {
+    "kind": "claim",
+    "text": "Perkins says the escaped convict is Selden, the Notting Hill murderer.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0106"
+    ],
+    "claimed_by": "perkins"
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes took an interest in the Notting Hill murder case because of the crime's peculiar ferocity.",
+    "about": [
+     "sherlock_holmes",
+     "selden"
+    ],
+    "passages": [
+     "P0106"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Selden's death sentence was commuted because of doubts about his complete sanity.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0106"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Baskerville Hall has two high, narrow towers rising over the trees of its hollow.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0107"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The lodge gates of Baskerville Hall are surmounted by the boars' heads of the Baskervilles.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0107"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "A new building half constructed beside the lodge is paid for by Sir Charles's South African gold.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0107"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The yew alley lies on the far side of Baskerville Hall from the avenue.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0108"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry plans to install electric lamps along the avenue within six months.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0108"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "fact",
+    "text": "The central block of Baskerville Hall has a porch and is covered in ivy, with modern black granite wings.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0109"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore greeted Henry at the Hall door and had the luggage carried to the rooms.",
+    "about": [
+     "barrymore",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0109",
+     "P0111"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Dr. Mortimer drove home without staying for dinner, because his wife was expecting him.",
+    "about": [
+     "dr_james_mortimer",
+     "mrs_mortimer"
+    ],
+    "passages": [
+     "P0110"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore is tall and handsome, with pale, distinguished features.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0111"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry says his family has lived in the Hall for five hundred years.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0111"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore says the Hall will need a considerable staff under the new conditions.",
+    "about": [
+     "barrymore",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0111"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore says he and his wife were very much attached to Sir Charles.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0112"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore says he and his wife will never again be easy in their minds at Baskerville Hall.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0112"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore says Sir Charles's generosity gives him and his wife the means to set up in business.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0113"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "fact",
+    "text": "Watson's bedroom is in the same wing as Henry's, almost next door.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0113"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The dining-room of Baskerville Hall has a minstrel's gallery and portraits of Baskerville ancestors.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0114"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Late that night Watson hears a woman sobbing somewhere in the house and listens for half an hour.",
+    "about": [
+     "dr_watson",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0116"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 84.6,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 22451,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 20426,
+  "thinking_tokens": 15782,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0147034,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

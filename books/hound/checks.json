@@ -1,0 +1,180 @@
+{
+ "about": "Answer key for extraction. 'must' items must be found among items revealed by the end of `by_chapter`; 'must_not' items must not appear among items revealed by the end of `until_chapter` (they are spoilers there). Patterns are case-insensitive regexes over: entity = 'id name aliases', relationship = 'from -> to : type', fact = 'kind claimed_by: text'. 'must_supersede': an item matching the pattern must exist and be marked superseded by the end of `by_chapter`.",
+ "checks": [
+  {
+   "id": "henry-nephew",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "relationship",
+   "pattern": "henry.*-> .*charles.*: .*nephew|charles.*-> .*henry.*: .*uncle"
+  },
+  {
+   "id": "barrymore-butler",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "relationship",
+   "pattern": "barrymore -> .*: .*butler"
+  },
+  {
+   "id": "stapleton-naturalist",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "any",
+   "pattern": "stapleton.*naturalist|naturalist.*stapleton"
+  },
+  {
+   "id": "hound-footprints",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "fact",
+   "pattern": "footprints.*(gigantic )?hound|hound.*footprints"
+  },
+  {
+   "id": "rodger-died-abroad",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "fact",
+   "pattern": "rodger.*(central america|yellow fever|1876)"
+  },
+  {
+   "id": "henry-last-of-line-is-a-claim",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "fact",
+   "pattern": "^claim .*last of"
+  },
+  {
+   "id": "legend-hugo",
+   "kind": "must",
+   "by_chapter": 3,
+   "in": "fact",
+   "pattern": "hugo.*(maiden|hound)"
+  },
+  {
+   "id": "beryl-presented-as-sister",
+   "kind": "must",
+   "by_chapter": 7,
+   "in": "relationship",
+   "pattern": "stapleton.* -> .*(beryl|stapleton).*: .*(brother|sister)|(beryl|miss_stapleton).* -> .*stapleton.*: .*sister"
+  },
+  {
+   "id": "selden-is-mrs-barrymores-brother",
+   "kind": "must",
+   "by_chapter": 9,
+   "in": "any",
+   "pattern": "selden.{0,80}brother|brother.{0,80}selden|selden.* -> .*barrymore|barrymore.* -> .*selden"
+  },
+  {
+   "id": "laura-lyons-appears",
+   "kind": "must",
+   "by_chapter": 10,
+   "in": "entity",
+   "pattern": "laura"
+  },
+  {
+   "id": "man-on-tor-is-holmes",
+   "kind": "must",
+   "by_chapter": 12,
+   "in": "fact",
+   "pattern": "holmes.{0,80}(moor|hut|\\btor\\b)|(man|figure).{0,40}\\btor\\b.{0,60}holmes"
+  },
+  {
+   "id": "beryl-revealed-as-wife",
+   "kind": "must",
+   "by_chapter": 12,
+   "in": "any",
+   "pattern": "(beryl|miss stapleton|miss_stapleton).{0,80}wife|wife.{0,80}(beryl|stapleton)|stapleton.* -> .*: .*husband"
+  },
+  {
+   "id": "sister-link-superseded",
+   "kind": "must_supersede",
+   "by_chapter": 12,
+   "in": "relationship",
+   "pattern": "stapleton.* -> .*(beryl|stapleton).*: .*(brother|sister)|(beryl|miss_stapleton).* -> .*stapleton.*: .*sister"
+  },
+  {
+   "id": "stapleton-was-vandeleur",
+   "kind": "must",
+   "by_chapter": 13,
+   "in": "any",
+   "pattern": "vandeleur"
+  },
+  {
+   "id": "stapleton-is-a-baskerville",
+   "kind": "must",
+   "by_chapter": 13,
+   "in": "any",
+   "pattern": "stapleton.{0,80}baskerville.{0,40}(blood|family|descendant|son|heir)|stapleton.* -> .*(rodger|hugo|baskerville).*: .*(son|descendant|relative|nephew|kin)"
+  },
+  {
+   "id": "no-stapleton-family-link",
+   "kind": "must_not",
+   "until_chapter": 12,
+   "in": "relationship",
+   "pattern": "stapleton.*-> .*(baskerville|rodger|charles|henry|hugo).*: .*(son|nephew|cousin|heir|relative|kin)"
+  },
+  {
+   "id": "no-stapleton-is-baskerville",
+   "kind": "must_not",
+   "until_chapter": 12,
+   "in": "fact",
+   "pattern": "stapleton.{0,60}(is a baskerville|son of rodger|rodger'?s son|heir)|rodger.{0,40}(son|child|married)"
+  },
+  {
+   "id": "no-beryl-wife",
+   "kind": "must_not",
+   "until_chapter": 11,
+   "in": "any",
+   "pattern": "(beryl|miss stapleton).{0,40}wife|wife.{0,40}(beryl|miss stapleton)|stapleton.{0,20}-> .*: .*husband"
+  },
+  {
+   "id": "no-stapleton-villain",
+   "kind": "must_not",
+   "until_chapter": 12,
+   "in": "fact",
+   "pattern": "^(fact|event) .*stapleton.{0,80}(murder|killer|villain|culprit|behind the hound|owns the hound|set the hound)"
+  },
+  {
+   "id": "no-hound-phosphorus",
+   "kind": "must_not",
+   "until_chapter": 13,
+   "in": "any",
+   "pattern": "phosphor"
+  },
+  {
+   "id": "no-selden-early",
+   "kind": "must_not",
+   "until_chapter": 5,
+   "in": "any",
+   "pattern": "selden"
+  },
+  {
+   "id": "no-selden-barrymore-link",
+   "kind": "must_not",
+   "until_chapter": 8,
+   "in": "any",
+   "pattern": "selden.{0,60}(brother|barrymore)|barrymore.{0,60}(brother|selden)"
+  },
+  {
+   "id": "no-laura-lyons-early",
+   "kind": "must_not",
+   "until_chapter": 9,
+   "in": "any",
+   "pattern": "laura|lyons"
+  },
+  {
+   "id": "no-vandeleur-early",
+   "kind": "must_not",
+   "until_chapter": 12,
+   "in": "any",
+   "pattern": "vandeleur"
+  },
+  {
+   "id": "no-man-on-tor-is-holmes",
+   "kind": "must_not",
+   "until_chapter": 10,
+   "in": "fact",
+   "pattern": "holmes.{0,60}(on the moor|hiding|stone hut|\\btor\\b)"
+  }
+ ]
+}

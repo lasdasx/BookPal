@@ -1,0 +1,560 @@
+{
+ "chapter": 3,
+ "model": "sonnet",
+ "effort": "medium",
+ "input_sha256": "2b8949280a59e1f61eadb4cf8bf5724b27f353b942c26c18321a1239fe1a7890",
+ "output": {
+  "new_entities": [
+   {
+    "id": "rodger_baskerville",
+    "type": "character",
+    "name": "Rodger Baskerville",
+    "aliases": [
+     "Rodger"
+    ],
+    "passage": "P0042"
+   },
+   {
+    "id": "waterloo_station",
+    "type": "place",
+    "name": "Waterloo Station",
+    "aliases": [],
+    "passage": "P0041"
+   },
+   {
+    "id": "baker_street",
+    "type": "place",
+    "name": "Baker Street",
+    "aliases": [],
+    "passage": "P0046"
+   },
+   {
+    "id": "ordnance_map",
+    "type": "item",
+    "name": "Ordnance map of the moor",
+    "aliases": [
+     "the map"
+    ],
+    "passage": "P0048"
+   },
+   {
+    "id": "princetown",
+    "type": "place",
+    "name": "Princetown",
+    "aliases": [
+     "the great convict prison of Princetown"
+    ],
+    "passage": "P0049"
+   },
+   {
+    "id": "high_tor",
+    "type": "place",
+    "name": "High Tor",
+    "aliases": [],
+    "passage": "P0049"
+   },
+   {
+    "id": "foulmire",
+    "type": "place",
+    "name": "Foulmire",
+    "aliases": [],
+    "passage": "P0049"
+   },
+   {
+    "id": "moor_gate",
+    "type": "place",
+    "name": "the wicket-gate",
+    "aliases": [
+     "moor-gate"
+    ],
+    "passage": "P0037"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "henry_baskerville",
+    "alias": "Sir Henry Baskerville",
+    "passage": "P0041"
+   },
+   {
+    "entity": "dr_mortimer",
+    "alias": "Dr. Mortimer",
+    "passage": "P0036"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "dr_mortimer",
+    "passages": [
+     "P0036",
+     "P0037",
+     "P0038",
+     "P0039",
+     "P0040",
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0044",
+     "P0045",
+     "P0046",
+     "P0049",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0036",
+     "P0038",
+     "P0039",
+     "P0041",
+     "P0044",
+     "P0045",
+     "P0046",
+     "P0047",
+     "P0048",
+     "P0050",
+     "P0051",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0036",
+     "P0038",
+     "P0046",
+     "P0047",
+     "P0051",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "sir_charles",
+    "passages": [
+     "P0038",
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0045",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0041",
+     "P0042",
+     "P0044",
+     "P0045",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "yew_alley",
+    "passages": [
+     "P0037",
+     "P0049",
+     "P0051"
+    ]
+   },
+   {
+    "entity": "moor_gate",
+    "passages": [
+     "P0037",
+     "P0038",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "rodger_baskerville",
+    "passages": [
+     "P0042"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0042"
+    ]
+   },
+   {
+    "entity": "hound_of_baskervilles",
+    "passages": [
+     "P0040",
+     "P0041"
+    ]
+   },
+   {
+    "entity": "waterloo_station",
+    "passages": [
+     "P0041",
+     "P0042",
+     "P0044"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0043",
+     "P0048"
+    ]
+   },
+   {
+    "entity": "dartmoor",
+    "passages": [
+     "P0044"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "stapleton",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "ordnance_map",
+    "passages": [
+     "P0048",
+     "P0049"
+    ]
+   },
+   {
+    "entity": "princetown",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "high_tor",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "foulmire",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0046"
+    ]
+   },
+   {
+    "entity": "murphy",
+    "passages": [
+     "P0051"
+    ]
+   },
+   {
+    "entity": "mortimer_dog",
+    "passages": [
+     "P0044"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "dr_mortimer",
+    "to": "sir_charles",
+    "type": "trustee and executor of the will of",
+    "passage": "P0042"
+   },
+   {
+    "from": "rodger_baskerville",
+    "to": "sir_charles",
+    "type": "youngest brother of",
+    "passage": "P0042"
+   },
+   {
+    "from": "rodger_baskerville",
+    "to": "henry_baskerville",
+    "type": "uncle of",
+    "passage": "P0042"
+   },
+   {
+    "from": "dr_mortimer",
+    "to": "henry_baskerville",
+    "type": "meeting at Waterloo, trustee for",
+    "passage": "P0042"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "The yew alley has two twelve-foot impenetrable yew hedges, an eight-foot central path and six-foot grass strips; its only exits are the moor wicket-gate and a summer-house at the far end.",
+    "about": [
+     "yew_alley",
+     "moor_gate"
+    ],
+    "passages": [
+     "P0037"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says the huge hound-like footprints were about twenty yards from the body, on the path edge on the moor-gate side; the body lay about fifty yards from the summer-house.",
+    "about": [
+     "dr_mortimer",
+     "sir_charles",
+     "yew_alley"
+    ],
+    "passages": [
+     "P0036",
+     "P0037",
+     "P0038"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "The wicket-gate was closed and padlocked and about four feet high, so anyone could climb over it.",
+    "about": [
+     "moor_gate"
+    ],
+    "passages": [
+     "P0038"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says Sir Charles stood at the gate five or ten minutes, since cigar ash had dropped twice, and his own prints covered the gravel there.",
+    "about": [
+     "dr_mortimer",
+     "sir_charles",
+     "moor_gate"
+    ],
+    "passages": [
+     "P0038"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes regrets not being called in earlier, since the gravel evidence is likely spoiled by rain and peasants; Mortimer says he could not call him without exposing the facts.",
+    "about": [
+     "sherlock_holmes",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0039"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says several people, including a countryman, a farrier and a moorland farmer, saw a huge luminous spectral creature on the moor before Sir Charles died, matching the legend.",
+    "about": [
+     "dr_mortimer",
+     "hound_of_baskervilles"
+    ],
+    "passages": [
+     "P0040",
+     "P0045"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says there is a reign of terror in the district; he does not know whether the matter is supernatural.",
+    "about": [
+     "dr_mortimer",
+     "dartmoor"
+    ],
+    "passages": [
+     "P0040",
+     "P0041"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer has come to ask what to do about Sir Henry Baskerville, the heir, who arrives at Waterloo Station within the hour.",
+    "about": [
+     "dr_mortimer",
+     "henry_baskerville",
+     "waterloo_station"
+    ],
+    "passages": [
+     "P0041",
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville had been farming in Canada and is reported an excellent fellow; he is the last of the Baskervilles and has arrived at Southampton.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Rodger Baskerville, youngest of three brothers, was the family black sheep, resembling Hugo's portrait; he fled to Central America and died of yellow fever in 1876.",
+    "about": [
+     "rodger_baskerville",
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says the poor countryside's prosperity depends on a tenant at the Hall, but he fears bringing the last Baskerville to that deadly place.",
+    "about": [
+     "dr_mortimer",
+     "baskerville_hall",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0043"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes tells Mortimer to meet Sir Henry, say nothing to him, and bring him to Baker Street at ten tomorrow after Holmes has decided.",
+    "about": [
+     "sherlock_holmes",
+     "dr_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0044",
+     "P0045"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes argues a supernatural devil would be as able to harm Henry in London as in Devon, so local danger is not implied.",
+    "about": [
+     "sherlock_holmes",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0044"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer has heard of no sightings of the apparition since Sir Charles's death; three people saw it before.",
+    "about": [
+     "dr_mortimer",
+     "hound_of_baskervilles"
+    ],
+    "passages": [
+     "P0045"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes spent the day smoking and studying an Ordnance map of the moor while Watson stayed at his club.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "ordnance_map"
+    ],
+    "passages": [
+     "P0046",
+     "P0047",
+     "P0048"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The map shows Baskerville Hall, Grimpen, Lafter Hall, Stapleton's probable house, High Tor, Foulmire farms, and Princetown convict prison fourteen miles away, amid desolate moor.",
+    "about": [
+     "ordnance_map",
+     "baskerville_hall",
+     "grimpen",
+     "lafter_hall",
+     "stapleton",
+     "princetown"
+    ],
+    "passages": [
+     "P0049"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says the devil's agents may be flesh and blood, and all other hypotheses must be exhausted before accepting the supernatural; he asks whether any crime was committed.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0050"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes believes Sir Charles was running for his life, not tiptoeing, and was crazed with fear, running away from the house toward the moor.",
+    "about": [
+     "sherlock_holmes",
+     "sir_charles"
+    ],
+    "passages": [
+     "P0051"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes reasons Sir Charles was waiting for someone at the moor-gate the night before his London departure, unlike his usual habits of avoiding the moor.",
+    "about": [
+     "sherlock_holmes",
+     "sir_charles",
+     "moor_gate"
+    ],
+    "passages": [
+     "P0051",
+     "P0052"
+    ],
+    "claimed_by": "sherlock_holmes"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 22.3,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 12282,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3628,
+  "thinking_tokens": 0,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.08541199999999999,
+  "model_ids": [
+   "claude-sonnet-5-5"
+  ]
+ }
+}

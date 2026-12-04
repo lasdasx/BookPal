@@ -1,0 +1,951 @@
+{
+ "chapter": 5,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "ede97f95d8486d0d1d8c0891e548787563af9a4c9b02541e9b4510dbe3f6762b",
+ "output": {
+  "new_entities": [
+   {
+    "id": "theophilus_johnson",
+    "type": "character",
+    "name": "Theophilus Johnson",
+    "aliases": [
+     "Mr. Johnson",
+     "Johnson"
+    ],
+    "passage": "P0077"
+   },
+   {
+    "id": "mrs_oldmore",
+    "type": "character",
+    "name": "Mrs. Oldmore",
+    "aliases": [
+     "the invalid lady"
+    ],
+    "passage": "P0077"
+   },
+   {
+    "id": "high_lodge_alton",
+    "type": "place",
+    "name": "High Lodge, Alton",
+    "aliases": [
+     "High Lodge"
+    ],
+    "passage": "P0077"
+   },
+   {
+    "id": "james_desmond",
+    "type": "character",
+    "name": "James Desmond",
+    "aliases": [
+     "Mr. James Desmond",
+     "the Desmonds"
+    ],
+    "passage": "P0085"
+   },
+   {
+    "id": "paddington_station",
+    "type": "place",
+    "name": "Paddington Station",
+    "aliases": [
+     "Paddington"
+    ],
+    "passage": "P0089"
+   },
+   {
+    "id": "john_clayton",
+    "type": "character",
+    "name": "John Clayton",
+    "aliases": [
+     "Clayton",
+     "the cabman"
+    ],
+    "passage": "P0091"
+   },
+   {
+    "id": "shipleys_yard",
+    "type": "place",
+    "name": "Shipley's Yard",
+    "aliases": [],
+    "passage": "P0092"
+   },
+   {
+    "id": "trafalgar_square",
+    "type": "place",
+    "name": "Trafalgar Square",
+    "aliases": [],
+    "passage": "P0094"
+   },
+   {
+    "id": "bearded_spy",
+    "type": "character",
+    "name": "the bearded fare",
+    "aliases": [
+     "the bearded man",
+     "the spy",
+     "the fare",
+     "the black-bearded spy"
+    ],
+    "passage": "P0092"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0077",
+     "P0078",
+     "P0079",
+     "P0081",
+     "P0082",
+     "P0083",
+     "P0088",
+     "P0089",
+     "P0090",
+     "P0091",
+     "P0093",
+     "P0096"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0077",
+     "P0078",
+     "P0079",
+     "P0082",
+     "P0088",
+     "P0089",
+     "P0096"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0078",
+     "P0079",
+     "P0080",
+     "P0081",
+     "P0082",
+     "P0083",
+     "P0084",
+     "P0085",
+     "P0086",
+     "P0087",
+     "P0088",
+     "P0089",
+     "P0090"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0082",
+     "P0083",
+     "P0084",
+     "P0085",
+     "P0087",
+     "P0089",
+     "P0090"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0083",
+     "P0084",
+     "P0091"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0084"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0083",
+     "P0084",
+     "P0085",
+     "P0086"
+    ]
+   },
+   {
+    "entity": "rodger_baskerville",
+    "passages": [
+     "P0085"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0083",
+     "P0084",
+     "P0091"
+    ]
+   },
+   {
+    "entity": "northumberland_hotel",
+    "passages": [
+     "P0077",
+     "P0078",
+     "P0080",
+     "P0082",
+     "P0094"
+    ]
+   },
+   {
+    "entity": "missing_tan_boot",
+    "passages": [
+     "P0079",
+     "P0080",
+     "P0081",
+     "P0089",
+     "P0090"
+    ]
+   },
+   {
+    "entity": "hansom_cab_2704",
+    "passages": [
+     "P0091",
+     "P0092"
+    ]
+   },
+   {
+    "entity": "the_times",
+    "passages": [
+     "P0091"
+    ]
+   },
+   {
+    "entity": "cartwright",
+    "passages": [
+     "P0091"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0083"
+    ]
+   },
+   {
+    "entity": "waterloo_station",
+    "passages": [
+     "P0092",
+     "P0095"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0090",
+     "P0094"
+    ]
+   },
+   {
+    "entity": "threatening_letter",
+    "passages": [
+     "P0090"
+    ]
+   },
+   {
+    "entity": "theophilus_johnson",
+    "passages": [
+     "P0077",
+     "P0078"
+    ]
+   },
+   {
+    "entity": "mrs_oldmore",
+    "passages": [
+     "P0077",
+     "P0078"
+    ]
+   },
+   {
+    "entity": "high_lodge_alton",
+    "passages": [
+     "P0077"
+    ]
+   },
+   {
+    "entity": "james_desmond",
+    "passages": [
+     "P0085",
+     "P0086"
+    ]
+   },
+   {
+    "entity": "paddington_station",
+    "passages": [
+     "P0089"
+    ]
+   },
+   {
+    "entity": "john_clayton",
+    "passages": [
+     "P0091",
+     "P0092",
+     "P0093",
+     "P0095"
+    ]
+   },
+   {
+    "entity": "shipleys_yard",
+    "passages": [
+     "P0092"
+    ]
+   },
+   {
+    "entity": "trafalgar_square",
+    "passages": [
+     "P0094"
+    ]
+   },
+   {
+    "entity": "bearded_spy",
+    "passages": [
+     "P0092",
+     "P0093",
+     "P0094",
+     "P0095"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "theophilus_johnson",
+    "to": "northumberland_hotel",
+    "type": "staying at",
+    "passage": "P0077"
+   },
+   {
+    "from": "mrs_oldmore",
+    "to": "northumberland_hotel",
+    "type": "staying at",
+    "passage": "P0077"
+   },
+   {
+    "from": "mrs_oldmore",
+    "to": "high_lodge_alton",
+    "type": "lives at",
+    "passage": "P0077"
+   },
+   {
+    "from": "james_desmond",
+    "to": "sir_charles_baskerville",
+    "type": "distant cousin of",
+    "passage": "P0085"
+   },
+   {
+    "from": "dr_watson",
+    "to": "henry_baskerville",
+    "type": "to accompany",
+    "passage": "P0088"
+   },
+   {
+    "from": "sherlock_holmes",
+    "to": "henry_baskerville",
+    "type": "advises",
+    "passage": "P0087"
+   },
+   {
+    "from": "john_clayton",
+    "to": "hansom_cab_2704",
+    "type": "driver of",
+    "passage": "P0092"
+   },
+   {
+    "from": "john_clayton",
+    "to": "shipleys_yard",
+    "type": "based at",
+    "passage": "P0092"
+   },
+   {
+    "from": "john_clayton",
+    "to": "bearded_spy",
+    "type": "drove",
+    "passage": "P0094"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Holmes and Watson visited the Northumberland Hotel after leaving the gallery and Holmes examined the hotel register.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0077"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The hotel register lists Theophilus Johnson and family of Newcastle, and Mrs. Oldmore and maid of High Lodge, Alton.",
+    "about": [
+     "theophilus_johnson",
+     "mrs_oldmore",
+     "high_lodge_alton"
+    ],
+    "passages": [
+     "P0077"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The porter says Theophilus Johnson is a coal-owner, a very active gentleman who has long used the Northumberland Hotel.",
+    "about": [
+     "theophilus_johnson",
+     "northumberland_hotel"
+    ],
+    "passages": [
+     "P0078"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Oldmore is an invalid lady whose husband was once mayor of Gloucester.",
+    "about": [
+     "mrs_oldmore"
+    ],
+    "passages": [
+     "P0078"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The people watching Henry Baskerville have not settled into his hotel, so they are anxious he should not see them.",
+    "about": [
+     "henry_baskerville",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0078"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville met Holmes and Watson at the top of the stairs, furious and holding an old dusty boot.",
+    "about": [
+     "henry_baskerville",
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0079"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville owned three pairs of boots: a new brown pair, an old black pair, and the patent leathers he was wearing.",
+    "about": [
+     "henry_baskerville",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0080"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Someone took one of Henry Baskerville's new brown boots the night before, and that day took one of his old black boots.",
+    "about": [
+     "henry_baskerville",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0080"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville decided to go to Baskerville Hall at the end of the week.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0082"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville is being dogged in London, and the people following him may intend him harm.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0082"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer was followed that morning from Holmes's house.",
+    "about": [
+     "dr_james_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0082"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore, the butler at Baskerville Hall, has a full black beard.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0083"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes sent telegrams to Barrymore at Baskerville Hall and to the Grimpen postmaster to learn whether Barrymore was at the Hall.",
+    "about": [
+     "sherlock_holmes",
+     "barrymore",
+     "baskerville_hall",
+     "grimpen"
+    ],
+    "passages": [
+     "P0083"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore is the son of the old caretaker, who is dead, and the family has looked after the Hall for four generations.",
+    "about": [
+     "barrymore",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0083"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore and his wife are as respectable a couple as any in the county.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0083"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore and his wife each received five hundred pounds under Sir Charles Baskerville's will.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0084"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer received a thousand pounds under Sir Charles Baskerville's will.",
+    "about": [
+     "dr_james_mortimer",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0084"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The residue of Sir Charles Baskerville's will, seven hundred and forty thousand pounds, went to Henry Baskerville.",
+    "about": [
+     "henry_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0084"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles Baskerville's total estate was close to a million pounds.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Rodger Baskerville, Sir Charles's younger brother, died unmarried.",
+    "about": [
+     "rodger_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "If Henry Baskerville died, the estate would descend to the Desmonds, who are distant cousins of the family.",
+    "about": [
+     "henry_baskerville",
+     "james_desmond"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "James Desmond is an elderly clergyman in Westmoreland.",
+    "about": [
+     "james_desmond"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "James Desmond has a venerable appearance and a saintly life.",
+    "about": [
+     "james_desmond"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "James Desmond refused a settlement from Sir Charles, though Sir Charles pressed it upon him.",
+    "about": [
+     "james_desmond",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0085"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "The Baskerville estate is entailed, while the money may be left to whoever the owner chooses.",
+    "about": [
+     "baskerville_hall",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0086"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville has made no will and believes money should go with the title and estate.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0086"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville must not go to Dartmoor alone and needs a trusty companion always at his side.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0087"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes cannot go to Dartmoor because he is occupied with a blackmailer threatening a revered name.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0087"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Watson agreed to go with Henry Baskerville to Baskerville Hall.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0088"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville and Watson arranged to meet on Saturday at the ten-thirty train from Paddington.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "paddington_station"
+    ],
+    "passages": [
+     "P0089"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Henry Baskerville found his missing brown boot under a cabinet in the private sitting-room.",
+    "about": [
+     "henry_baskerville",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0089"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer had searched the sitting-room carefully before lunch and found no boot there.",
+    "about": [
+     "dr_james_mortimer",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0089"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore is at Baskerville Hall, according to a telegram from Henry Baskerville.",
+    "about": [
+     "barrymore",
+     "baskerville_hall",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0091"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Cartwright visited twenty-three hotels but could not trace the cut-up sheet of The Times.",
+    "about": [
+     "cartwright",
+     "the_times"
+    ],
+    "passages": [
+     "P0091"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes asked for the cabman's name and address from the Official Registry for No. 2704.",
+    "about": [
+     "sherlock_holmes",
+     "hansom_cab_2704"
+    ],
+    "passages": [
+     "P0091"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The cabman of No. 2704, John Clayton, came to Baker Street to ask Holmes why he had been inquired after.",
+    "about": [
+     "john_clayton",
+     "hansom_cab_2704",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0091"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "John Clayton lives at 3 Turpey Street in the Borough.",
+    "about": [
+     "john_clayton"
+    ],
+    "passages": [
+     "P0092"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Clayton's cab works out of Shipley's Yard near Waterloo Station.",
+    "about": [
+     "john_clayton",
+     "shipleys_yard",
+     "waterloo_station"
+    ],
+    "passages": [
+     "P0092"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The bearded fare said he was a detective and told Clayton to say nothing about him to anyone.",
+    "about": [
+     "bearded_spy",
+     "john_clayton"
+    ],
+    "passages": [
+     "P0092"
+    ],
+    "claimed_by": "bearded_spy"
+   },
+   {
+    "kind": "event",
+    "text": "The bearded fare hailed Clayton at Trafalgar Square and paid two guineas to have him follow the gentlemen all day.",
+    "about": [
+     "bearded_spy",
+     "john_clayton",
+     "trafalgar_square"
+    ],
+    "passages": [
+     "P0094"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The fare had Clayton wait near the Northumberland Hotel, then follow Henry Baskerville and Dr. Mortimer on foot.",
+    "about": [
+     "bearded_spy",
+     "john_clayton",
+     "northumberland_hotel",
+     "henry_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0094"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The bearded fare said his name was Mr. Sherlock Holmes.",
+    "about": [
+     "bearded_spy",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0093"
+    ],
+    "claimed_by": "bearded_spy"
+   },
+   {
+    "kind": "event",
+    "text": "At Waterloo Station the bearded fare told Clayton he had been driving Mr. Sherlock Holmes, then went into the station.",
+    "about": [
+     "bearded_spy",
+     "john_clayton",
+     "waterloo_station",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0095"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The bearded fare was about forty, of middle height, with a square-cut black beard and a pale face.",
+    "about": [
+     "bearded_spy"
+    ],
+    "passages": [
+     "P0095"
+    ],
+    "claimed_by": "john_clayton"
+   },
+   {
+    "kind": "claim",
+    "text": "The spy learned Holmes was tracking the cab and sent a misleading message to mislead him.",
+    "about": [
+     "bearded_spy",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0096"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes feels he has been checkmated in London and is not easy about sending Watson to Devonshire.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0096"
+    ],
+    "claimed_by": "sherlock_holmes"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 73.9,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 19916,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 19123,
+  "thinking_tokens": 13114,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.013544900000000002,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

@@ -1,0 +1,705 @@
+{
+ "chapter": 12,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "48d4f41009086bd000a5b24662f61201f3567c5f51820fc54af4ec5ff4a9fed9",
+ "output": {
+  "new_entities": [],
+  "new_aliases": [],
+  "same_as": [
+   {
+    "entity": "moor_stranger",
+    "same_as": "sherlock_holmes",
+    "passage": "P0248",
+    "explanation": "Holmes reveals he was the figure seen on the moor during the convict hunt and that the stone hut is his retreat, which Watson now finds to be Holmes himself."
+   }
+  ],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0246",
+     "P0247",
+     "P0248",
+     "P0249",
+     "P0250",
+     "P0251",
+     "P0252",
+     "P0253",
+     "P0254",
+     "P0255",
+     "P0256",
+     "P0257",
+     "P0258",
+     "P0259",
+     "P0261",
+     "P0262",
+     "P0264",
+     "P0265",
+     "P0266",
+     "P0267",
+     "P0268",
+     "P0269",
+     "P0270",
+     "P0271",
+     "P0272",
+     "P0273",
+     "P0274"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0247",
+     "P0248",
+     "P0249",
+     "P0251",
+     "P0258",
+     "P0260",
+     "P0267",
+     "P0269",
+     "P0272",
+     "P0274"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0253",
+     "P0260",
+     "P0261",
+     "P0262",
+     "P0264",
+     "P0265",
+     "P0267",
+     "P0268",
+     "P0274"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0253",
+     "P0254",
+     "P0256",
+     "P0262",
+     "P0263",
+     "P0267",
+     "P0268",
+     "P0269",
+     "P0270",
+     "P0271",
+     "P0272",
+     "P0274"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0253",
+     "P0254",
+     "P0255",
+     "P0256"
+    ]
+   },
+   {
+    "entity": "laura_lyons",
+    "passages": [
+     "P0248",
+     "P0249",
+     "P0252",
+     "P0253",
+     "P0256",
+     "P0273"
+    ]
+   },
+   {
+    "entity": "cartwright",
+    "passages": [
+     "P0248",
+     "P0251"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0260",
+     "P0264",
+     "P0265",
+     "P0266",
+     "P0268"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0258",
+     "P0259",
+     "P0262",
+     "P0265",
+     "P0266",
+     "P0269",
+     "P0272",
+     "P0273",
+     "P0274"
+    ]
+   },
+   {
+    "entity": "stone_hut",
+    "passages": [
+     "P0246",
+     "P0247",
+     "P0252",
+     "P0258"
+    ]
+   },
+   {
+    "entity": "moor_stranger",
+    "passages": [
+     "P0248"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0256",
+     "P0270",
+     "P0273"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0246",
+     "P0249"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0248",
+     "P0252"
+    ]
+   },
+   {
+    "entity": "princetown",
+    "passages": [
+     "P0268"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0263"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0265"
+    ]
+   },
+   {
+    "entity": "missing_tan_boot",
+    "passages": [
+     "P0265"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0248"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "sherlock_holmes",
+    "to": "stone_hut",
+    "type": "uses as retreat",
+    "passage": "P0247"
+   },
+   {
+    "from": "cartwright",
+    "to": "sherlock_holmes",
+    "type": "helper of",
+    "passage": "P0251"
+   },
+   {
+    "from": "miss_stapleton",
+    "to": "mr_stapleton",
+    "type": "wife of",
+    "passage": "P0253"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Watson found Sherlock Holmes alive on the moor, sitting outside a stone hut, after believing him to be in Baker Street.",
+    "about": [
+     "sherlock_holmes",
+     "stone_hut",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0246"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes had secretly been staying on Dartmoor while letting Watson believe he was working in Baker Street.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0249"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes used the stone hut on the moor as an occasional retreat.",
+    "about": [
+     "sherlock_holmes",
+     "stone_hut"
+    ],
+    "passages": [
+     "P0247"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes was the figure Watson saw on the moor during the convict hunt.",
+    "about": [
+     "sherlock_holmes",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0248"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Cartwright brought Holmes supplies on the moor and watched over his simple wants.",
+    "about": [
+     "cartwright",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0251"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The boy whose movements Frankland watched through his telescope was Holmes's boy, Cartwright.",
+    "about": [
+     "cartwright",
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0248"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson told Holmes about his interview with Laura Lyons at Coombe Tracey.",
+    "about": [
+     "dr_watson",
+     "laura_lyons",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0252"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons and Stapleton have a close intimacy, meeting and writing to each other.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0253"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The lady who has passed as Miss Stapleton is in reality Stapleton's wife.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0253"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton was once a schoolmaster in the north of England.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0255"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "A school run by Stapleton in the north came to grief, and its owner disappeared with his wife.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0255"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons expected to become Stapleton's wife after a divorce from her husband.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton",
+     "mr_lyons"
+    ],
+    "passages": [
+     "P0256"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton is the man who dogged Holmes and Watson in London.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0254"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The warning sent to Watson came from Stapleton's wife.",
+    "about": [
+     "miss_stapleton",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0254"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton is committing refined, cold-blooded, deliberate murder.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0257"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes believes his case against Stapleton will be complete within another day or two.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0257"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson heard a prolonged scream of agony on the moor and ran towards it.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0257",
+     "P0258",
+     "P0259"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson found a crushed, prostrate man at the foot of a cliff among rocks.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0260"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "At first Holmes and Watson believed the dead man was Sir Henry, from his ruddy tweed suit.",
+    "about": [
+     "henry_baskerville",
+     "selden"
+    ],
+    "passages": [
+     "P0260",
+     "P0261"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The dead man was Selden, the escaped convict, identified by his beard and face.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0264"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Selden died after falling from the rocks and breaking his neck.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0268"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Selden was wearing clothes from Sir Henry's old wardrobe, including boots, shirt, and cap.",
+    "about": [
+     "selden",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0265"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore passed Sir Henry's old wardrobe to Selden to help him escape.",
+    "about": [
+     "barrymore",
+     "selden",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0265"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "The hound was set on Selden's trail using an article of Sir Henry's, probably the missing boot.",
+    "about": [
+     "baskerville_hound",
+     "selden",
+     "missing_tan_boot"
+    ],
+    "passages": [
+     "P0265"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton would not have loosed the hound unless he expected Sir Henry to be on the moor.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0266"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton came out onto the moor, saw the body, and asked whether Sir Henry was hurt.",
+    "about": [
+     "mr_stapleton",
+     "selden"
+    ],
+    "passages": [
+     "P0267"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he heard a cry and went out because he was uneasy about Sir Henry.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0268"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he had suggested that Sir Henry come over to Merripit House that day.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0268"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Selden's death was caused by anxiety and exposure driving him mad so he fell over the rocks.",
+    "about": [
+     "selden"
+    ],
+    "passages": [
+     "P0269"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton learned that Sherlock Holmes was on the moor and had been expected in the district.",
+    "about": [
+     "mr_stapleton",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0269"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says he will return to London the next day.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0270"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton offered to take the body to Merripit House, but Holmes and Watson left it covered on the slope and walked back to Baskerville Hall.",
+    "about": [
+     "selden",
+     "baskerville_hall",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0270"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton cannot be arrested because nothing can be proved against him.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0272"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "No one saw the hound running on the dead man's trail, so the hound cannot be connected to the death.",
+    "about": [
+     "baskerville_hound",
+     "selden"
+    ],
+    "passages": [
+     "P0273"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes has his own plan and hopes to have the upper hand before the day is past.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0273"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes asked Watson to tell Sir Henry nothing about the hound.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0274"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson and Sir Henry were engaged to dine at Merripit House the next day.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0274"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": [
+   {
+    "target": "R0047",
+    "passage": "P0253",
+    "reason": "Holmes states the lady passing as Miss Stapleton is Stapleton's wife, not his sister."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 97.5,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 37009,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 22191,
+  "thinking_tokens": 17494,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0184975,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

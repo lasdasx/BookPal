@@ -1,0 +1,771 @@
+{
+ "chapter": 7,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "ed144e9b53c1fc93be7702360d7a7fb374e19bb5129781f8dc9c93b401382c92",
+ "output": {
+  "new_entities": [
+   {
+    "id": "merripit_house",
+    "type": "place",
+    "name": "Merripit House",
+    "aliases": [
+     "Merripit House"
+    ],
+    "passage": "P0123"
+   },
+   {
+    "id": "grimpen_mire",
+    "type": "place",
+    "name": "Great Grimpen Mire",
+    "aliases": [
+     "the Grimpen Mire",
+     "the great Grimpen Mire",
+     "the mire"
+    ],
+    "passage": "P0129"
+   },
+   {
+    "id": "james_postmaster_son",
+    "type": "character",
+    "name": "James (the postmaster's son)",
+    "aliases": [
+     "James",
+     "the postmaster's boy"
+    ],
+    "passage": "P0120"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "mr_stapleton",
+    "alias": "Jack Stapleton",
+    "passage": "P0137"
+   },
+   {
+    "entity": "miss_stapleton",
+    "alias": "Beryl Stapleton",
+    "passage": "P0137"
+   },
+   {
+    "entity": "miss_stapleton",
+    "alias": "Beryl",
+    "passage": "P0137"
+   },
+   {
+    "entity": "baskerville_hound",
+    "alias": "the fiend dog",
+    "passage": "P0124"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0122",
+     "P0126",
+     "P0128"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0123",
+     "P0126",
+     "P0137",
+     "P0142"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0120",
+     "P0123",
+     "P0124",
+     "P0125",
+     "P0140"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0118",
+     "P0119",
+     "P0120",
+     "P0122"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0119",
+     "P0120"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0117",
+     "P0118",
+     "P0120",
+     "P0124",
+     "P0127",
+     "P0136",
+     "P0137",
+     "P0140",
+     "P0142",
+     "P0144"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0122",
+     "P0124",
+     "P0125",
+     "P0140",
+     "P0143"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0123",
+     "P0124",
+     "P0125",
+     "P0126",
+     "P0127",
+     "P0128",
+     "P0129",
+     "P0130",
+     "P0131",
+     "P0132",
+     "P0134",
+     "P0137",
+     "P0139",
+     "P0140",
+     "P0144"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0135",
+     "P0136",
+     "P0137",
+     "P0141",
+     "P0142",
+     "P0143",
+     "P0144"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0117",
+     "P0120",
+     "P0140",
+     "P0144"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0124",
+     "P0125",
+     "P0131",
+     "P0143",
+     "P0144"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0123",
+     "P0128",
+     "P0138"
+    ]
+   },
+   {
+    "entity": "grimpen_mire",
+    "passages": [
+     "P0129",
+     "P0130",
+     "P0134",
+     "P0142"
+    ]
+   },
+   {
+    "entity": "james_postmaster_son",
+    "passages": [
+     "P0120"
+    ]
+   },
+   {
+    "entity": "bearded_spy",
+    "passages": [
+     "P0119"
+    ]
+   },
+   {
+    "entity": "threatening_letter",
+    "passages": [
+     "P0122"
+    ]
+   },
+   {
+    "entity": "the_times",
+    "passages": [
+     "P0122"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "miss_stapleton",
+    "to": "mr_stapleton",
+    "type": "sister of",
+    "passage": "P0128"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "merripit_house",
+    "type": "lives at",
+    "passage": "P0123"
+   },
+   {
+    "from": "miss_stapleton",
+    "to": "merripit_house",
+    "type": "lives at",
+    "passage": "P0138"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "dr_james_mortimer",
+    "type": "friend of",
+    "passage": "P0125"
+   },
+   {
+    "from": "miss_stapleton",
+    "to": "dr_watson",
+    "type": "warned",
+    "passage": "P0136"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "grimpen_mire",
+    "type": "knows paths through",
+    "passage": "P0130"
+   },
+   {
+    "from": "miss_stapleton",
+    "to": "sir_charles_baskerville",
+    "type": "friend of",
+    "passage": "P0143"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Henry said he had half heard something like a woman sobbing in the night and thought it a dream.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0118"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore said there are only two women in the house: the scullery-maid and his wife.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0118"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore said the sobbing could not have come from his wife.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0118"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore lied when he said the sobbing could not have come from his wife.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0119"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Barrymore is a large, impassive, heavy-featured woman with red, swollen eyes, showing she had been weeping.",
+    "about": [
+     "mrs_barrymore"
+    ],
+    "passages": [
+     "P0119"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Watson wonders whether Barrymore was the bearded man seen in the cab in Regent Street.",
+    "about": [
+     "barrymore",
+     "bearded_spy"
+    ],
+    "passages": [
+     "P0119"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Watson walked four miles to the village postmaster to check whether the test telegram reached Barrymore.",
+    "about": [
+     "dr_watson",
+     "barrymore"
+    ],
+    "passages": [
+     "P0120"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The postmaster said he had the telegram delivered to Barrymore exactly as directed.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0120"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "The postmaster's son James handed the telegram to Mrs. Barrymore, because Barrymore was in the loft.",
+    "about": [
+     "james_postmaster_son",
+     "mrs_barrymore",
+     "barrymore"
+    ],
+    "passages": [
+     "P0120"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Watson has no proof that Barrymore was not in London all along.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0122"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes has said that no more complex case had ever come to him than the Baskerville affair.",
+    "about": [
+     "sherlock_holmes",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0122"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton ran after Watson on the moor road and introduced himself as Stapleton of Merripit House.",
+    "about": [
+     "mr_stapleton",
+     "dr_watson",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0123"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton said Mortimer had pointed Watson out to him from the surgery window as Watson passed.",
+    "about": [
+     "mr_stapleton",
+     "dr_james_mortimer",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0124"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says the local peasants are credulous and many swear they have seen the hound on the moor.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0125"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton believes Sir Charles saw a dog in the yew alley on his last night and died of fright.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0125"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says Sir Charles's heart was weak, as Mortimer had told him.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0125"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says the records of Holmes's cases have reached the moor, so he knows Watson's identity.",
+    "about": [
+     "mr_stapleton",
+     "dr_watson",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0126"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Watson says Holmes cannot leave London at present because he has other cases.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0126"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he has lived on the moor for two years, arriving shortly after Sir Charles settled at the Hall.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0129"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "event",
+    "text": "A moor pony wandered into the Grimpen Mire and sank out of sight while Watson and Stapleton watched.",
+    "about": [
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0129",
+     "P0130"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he can find his way into the heart of the Grimpen Mire and return alive.",
+    "about": [
+     "mr_stapleton",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0130"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says the peasants believe a long moan over the moor is the Hound of the Baskervilles calling for its prey.",
+    "about": [
+     "mr_stapleton",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0131"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton suggests the moaning sound was the cry of the last bittern in England.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0132"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton rushed in pursuit of a rare moth toward the Grimpen Mire.",
+    "about": [
+     "mr_stapleton",
+     "grimpen_mire"
+    ],
+    "passages": [
+     "P0134"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Beryl Stapleton is tall, slim, and very dark, a beauty unlike her fair, neutral-tinted brother.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0135"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Beryl Stapleton urged Watson to go straight back to London and never set foot on the moor again.",
+    "about": [
+     "miss_stapleton",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0136"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Beryl Stapleton asked Watson not to repeat to her brother what she had said.",
+    "about": [
+     "miss_stapleton",
+     "dr_watson",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0136"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton took Watson for Sir Henry until Watson said he was only Dr. Watson, Henry's friend.",
+    "about": [
+     "mr_stapleton",
+     "dr_watson",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0137"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Merripit House is a modernised former grazier's farm on the moor, surrounded by a stunted orchard.",
+    "about": [
+     "merripit_house"
+    ],
+    "passages": [
+     "P0138"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he once ran a school in the north country, which failed after three boys died in an epidemic.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0139"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton proposed to call at Baskerville Hall that afternoon to meet Sir Henry.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0140"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton says he and his sister knew Sir Charles well and miss him.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0140"
+    ],
+    "claimed_by": "mr_stapleton"
+   },
+   {
+    "kind": "event",
+    "text": "Beryl Stapleton ran across the moor to intercept Watson on the road, claiming her brother might miss her.",
+    "about": [
+     "miss_stapleton",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0141",
+     "P0142"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Beryl Stapleton apologised for mistaking Watson for Sir Henry and asked him to forget her words.",
+    "about": [
+     "miss_stapleton",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0142"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says Sir Charles's favourite walk was over the moor to Merripit House.",
+    "about": [
+     "sir_charles_baskerville",
+     "miss_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0143"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says Sir Charles was deeply impressed with the curse that hangs over the Baskerville family.",
+    "about": [
+     "sir_charles_baskerville",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0143"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says she believes in the hound and that Henry should be taken away from the place fatal to his family.",
+    "about": [
+     "miss_stapleton",
+     "henry_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0144"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says she cannot give any definite information about the danger to Henry.",
+    "about": [
+     "miss_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0144"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says her brother is very anxious to have Baskerville Hall inhabited for the good of the moor folk.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0144"
+    ],
+    "claimed_by": "miss_stapleton"
+   },
+   {
+    "kind": "claim",
+    "text": "Beryl says her brother would be very angry if he knew she had said anything to induce Henry to leave.",
+    "about": [
+     "miss_stapleton",
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0144"
+    ],
+    "claimed_by": "miss_stapleton"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 75.5,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 27180,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 19300,
+  "thinking_tokens": 14332,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.015086200000000001,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

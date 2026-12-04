@@ -1,0 +1,1064 @@
+{
+ "chapter": 2,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "32c6240d67437e147c2c65dc26c6d997e6cb98e136f7efd8bc5d810621fced4f",
+ "output": {
+  "new_entities": [
+   {
+    "id": "sir_charles_baskerville",
+    "type": "character",
+    "name": "Sir Charles Baskerville",
+    "aliases": [
+     "Sir Charles"
+    ],
+    "passage": "P0014"
+   },
+   {
+    "id": "hugo_baskerville",
+    "type": "character",
+    "name": "Hugo Baskerville",
+    "aliases": [
+     "Hugo"
+    ],
+    "passage": "P0016"
+   },
+   {
+    "id": "baskerville_hall",
+    "type": "place",
+    "name": "Baskerville Hall",
+    "aliases": [
+     "the Hall",
+     "the Manor of Baskerville"
+    ],
+    "passage": "P0015"
+   },
+   {
+    "id": "baskerville_manuscript",
+    "type": "item",
+    "name": "Baskerville manuscript",
+    "aliases": [
+     "the manuscript",
+     "the statement"
+    ],
+    "passage": "P0014"
+   },
+   {
+    "id": "baskerville_hound",
+    "type": "animal",
+    "name": "the Hound of the Baskervilles",
+    "aliases": [
+     "the hound",
+     "the hound of hell"
+    ],
+    "passage": "P0016"
+   },
+   {
+    "id": "henry_baskerville",
+    "type": "character",
+    "name": "Henry Baskerville",
+    "aliases": [
+     "Mr. Henry Baskerville"
+    ],
+    "passage": "P0029"
+   },
+   {
+    "id": "barrymore",
+    "type": "character",
+    "name": "Barrymore",
+    "aliases": [
+     "the butler",
+     "Barrymore the butler"
+    ],
+    "passage": "P0026"
+   },
+   {
+    "id": "mrs_barrymore",
+    "type": "character",
+    "name": "Mrs. Barrymore",
+    "aliases": [
+     "the housekeeper"
+    ],
+    "passage": "P0026"
+   },
+   {
+    "id": "perkins",
+    "type": "character",
+    "name": "Perkins",
+    "aliases": [
+     "Perkins the groom",
+     "the groom"
+    ],
+    "passage": "P0035"
+   },
+   {
+    "id": "mr_stapleton",
+    "type": "character",
+    "name": "Mr. Stapleton",
+    "aliases": [
+     "Stapleton",
+     "the naturalist"
+    ],
+    "passage": "P0031"
+   },
+   {
+    "id": "mr_frankland",
+    "type": "character",
+    "name": "Mr. Frankland",
+    "aliases": [
+     "Frankland"
+    ],
+    "passage": "P0031"
+   },
+   {
+    "id": "lafter_hall",
+    "type": "place",
+    "name": "Lafter Hall",
+    "aliases": [],
+    "passage": "P0031"
+   },
+   {
+    "id": "murphy",
+    "type": "character",
+    "name": "Murphy",
+    "aliases": [
+     "the gipsy horse-dealer"
+    ],
+    "passage": "P0028"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0014",
+     "P0015",
+     "P0024",
+     "P0030"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0015"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0014",
+     "P0024",
+     "P0026",
+     "P0028",
+     "P0029",
+     "P0030",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0014",
+     "P0025",
+     "P0026",
+     "P0027",
+     "P0028",
+     "P0029",
+     "P0031",
+     "P0032",
+     "P0033",
+     "P0034",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0016",
+     "P0017",
+     "P0018",
+     "P0019",
+     "P0021",
+     "P0022",
+     "P0023"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0015",
+     "P0018",
+     "P0025",
+     "P0026",
+     "P0027",
+     "P0029",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "baskerville_manuscript",
+    "passages": [
+     "P0014",
+     "P0015"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0016",
+     "P0021",
+     "P0022",
+     "P0023",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0029"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0026",
+     "P0027",
+     "P0028",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0026"
+    ]
+   },
+   {
+    "entity": "perkins",
+    "passages": [
+     "P0035"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0031",
+     "P0034"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0031"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0031"
+    ]
+   },
+   {
+    "entity": "murphy",
+    "passages": [
+     "P0028"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "dr_james_mortimer",
+    "to": "sir_charles_baskerville",
+    "type": "friend of",
+    "passage": "P0014"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "sir_charles_baskerville",
+    "type": "medical attendant of",
+    "passage": "P0014"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "baskerville_manuscript",
+    "type": "custodian of",
+    "passage": "P0014"
+   },
+   {
+    "from": "sir_charles_baskerville",
+    "to": "baskerville_hall",
+    "type": "lives at",
+    "passage": "P0025"
+   },
+   {
+    "from": "hugo_baskerville",
+    "to": "baskerville_hall",
+    "type": "held manor of",
+    "passage": "P0017"
+   },
+   {
+    "from": "henry_baskerville",
+    "to": "sir_charles_baskerville",
+    "type": "nephew of",
+    "passage": "P0029"
+   },
+   {
+    "from": "barrymore",
+    "to": "baskerville_hall",
+    "type": "butler at",
+    "passage": "P0026"
+   },
+   {
+    "from": "mrs_barrymore",
+    "to": "baskerville_hall",
+    "type": "housekeeper at",
+    "passage": "P0026"
+   },
+   {
+    "from": "barrymore",
+    "to": "mrs_barrymore",
+    "type": "husband of",
+    "passage": "P0026"
+   },
+   {
+    "from": "barrymore",
+    "to": "sir_charles_baskerville",
+    "type": "butler of",
+    "passage": "P0026"
+   },
+   {
+    "from": "mrs_barrymore",
+    "to": "sir_charles_baskerville",
+    "type": "housekeeper of",
+    "passage": "P0026"
+   },
+   {
+    "from": "perkins",
+    "to": "baskerville_hall",
+    "type": "groom at",
+    "passage": "P0035"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "sir_charles_baskerville",
+    "type": "friend of",
+    "passage": "P0034"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "dr_james_mortimer",
+    "type": "neighbour of",
+    "passage": "P0031"
+   },
+   {
+    "from": "mr_frankland",
+    "to": "lafter_hall",
+    "type": "lives at",
+    "passage": "P0031"
+   },
+   {
+    "from": "mr_frankland",
+    "to": "sir_charles_baskerville",
+    "type": "neighbour of",
+    "passage": "P0031"
+   },
+   {
+    "from": "mr_frankland",
+    "to": "dr_james_mortimer",
+    "type": "neighbour of",
+    "passage": "P0031"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "The manuscript is dated 1742 and is headed 'Baskerville Hall'.",
+    "about": [
+     "baskerville_manuscript",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0014",
+     "P0015"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles Baskerville entrusted the manuscript to Dr. Mortimer's care.",
+    "about": [
+     "sir_charles_baskerville",
+     "dr_james_mortimer",
+     "baskerville_manuscript"
+    ],
+    "passages": [
+     "P0014"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles Baskerville was Dr. Mortimer's personal friend as well as his medical attendant.",
+    "about": [
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0014"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles Baskerville was a strong-minded, shrewd, practical, and unimaginative man.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0014"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles took the manuscript very seriously, his mind prepared for the kind of end that overtook him.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_manuscript"
+    ],
+    "passages": [
+     "P0014"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles Baskerville died suddenly and tragically about three months before Mortimer's visit to Holmes.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0014"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "The matter Mortimer brings to Holmes is most modern and practical and must be decided within twenty-four hours.",
+    "about": [
+     "dr_james_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0015"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The manuscript is a statement of a legend that runs in the Baskerville family.",
+    "about": [
+     "baskerville_manuscript"
+    ],
+    "passages": [
+     "P0015"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, Hugo Baskerville held the Manor of Baskerville during the Great Rebellion.",
+    "about": [
+     "hugo_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0017"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, Hugo Baskerville carried off a yeoman's daughter from her father's farm at Michaelmas.",
+    "about": [
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0017"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, the maiden escaped from the Hall by climbing down the ivy on the south wall.",
+    "about": [
+     "hugo_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0018"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, Hugo swore he would give his soul to the Powers of Evil if he could catch the maiden.",
+    "about": [
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0019"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, Hugo set his hounds on the maiden's trail and rode off after her across the moor.",
+    "about": [
+     "hugo_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0019"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, thirteen revellers rode in pursuit across the moor.",
+    "about": [
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0020"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, a night shepherd saw Hugo ride past with a hound of hell running silently behind him.",
+    "about": [
+     "hugo_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0021"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, Hugo's black mare came galloping back with an empty saddle.",
+    "about": [
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0021"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, the maiden and Hugo lay dead in a clearing while a huge black beast tore out Hugo's throat.",
+    "about": [
+     "hugo_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0022"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, one of the three men who saw the beast died that night, and the other two were broken men.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0022"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "According to the manuscript, the hound has plagued the Baskerville family ever since, and many family members died suddenly and mysteriously.",
+    "about": [
+     "baskerville_hound",
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0023"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The Devon County Chronicle of 14 May reported the facts of the inquest into Sir Charles Baskerville's death.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0024",
+     "P0025"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles made a large fortune in South African speculation and returned to England with it.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0025"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles was childless and had lived at Baskerville Hall for about two years before his death.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0025"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles was a widower.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0026"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles's health had been impaired for some time, and the evidence points to a heart affection.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0026"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore and his wife were the indoor servants at Baskerville Hall, he as butler and she as housekeeper.",
+    "about": [
+     "barrymore",
+     "mrs_barrymore",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0026"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Every night before bed Sir Charles walked down the yew alley of Baskerville Hall, usually smoking a cigar.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0027"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "On 4 May Sir Charles said he would leave for London the next day and ordered Barrymore to prepare his luggage.",
+    "about": [
+     "sir_charles_baskerville",
+     "barrymore"
+    ],
+    "passages": [
+     "P0027"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "On the night of his death, Sir Charles went out for his nightly walk and never returned.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0027"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "At midnight Barrymore found the hall door open, lit a lantern, and went to search for his master.",
+    "about": [
+     "barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0027"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles's footmarks led down the yew alley to a moor-gate, where he appeared to have stood for some time.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0027"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles's body was found at the far end of the yew alley.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles's footprints changed after the moor-gate, as if he had been walking on his toes.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "fact",
+    "text": "Murphy, a gipsy horse-dealer, admitted he had been drinking and was on the moor that night.",
+    "about": [
+     "murphy"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Murphy heard cries on the moor that night but could not say from what direction they came.",
+    "about": [
+     "murphy"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": "murphy"
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles's body showed no signs of violence, and his face was distorted in a way the doctors attributed to heart failure.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The post-mortem showed long-standing organic disease, and the coroner's jury returned a verdict matching the medical evidence.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0029"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville, son of Sir Charles's younger brother, is the next of kin and was last heard of in America.",
+    "about": [
+     "henry_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0029"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Inquiries were being made to inform Henry Baskerville of his inheritance.",
+    "about": [
+     "henry_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0029"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Dr. Mortimer withheld some of his private knowledge from the coroner's inquiry.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0030"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "A man of science shrinks from seeming to endorse a popular superstition.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0030"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes had been preoccupied with the Vatican cameos affair and had lost touch with several English cases.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0030"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland of Lafter Hall and Stapleton the naturalist are the only other educated men within many miles.",
+    "about": [
+     "mr_frankland",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0031"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles brought scientific information back from South Africa and discussed comparative anatomy with Mortimer.",
+    "about": [
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0031"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "In the last few months Sir Charles's nervous system was strained to the breaking point.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0032"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles would walk his own grounds but would not go out on the moor at night.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0032"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles was honestly convinced that a dreadful fate overhung his family.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0032"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles repeatedly asked Mortimer whether he had seen a strange creature or heard a hound baying on his night journeys.",
+    "about": [
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0032"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "About three weeks before his death, Sir Charles stared in horror at a large black animal, like a calf, at the head of the drive.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0033"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "That evening Sir Charles gave Mortimer the manuscript, explaining his alarm by the family legend.",
+    "about": [
+     "sir_charles_baskerville",
+     "dr_james_mortimer",
+     "baskerville_manuscript"
+    ],
+    "passages": [
+     "P0033"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer advised Sir Charles to go to London for a few months to improve his health.",
+    "about": [
+     "dr_james_mortimer",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0034"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mr. Stapleton, a mutual friend, agreed with Mortimer that Sir Charles should go to London.",
+    "about": [
+     "mr_stapleton",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0034"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles's heart was affected, and constant anxiety was seriously harming his health.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0034"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "On the night of the death, Barrymore sent the groom Perkins on horseback to fetch Mortimer.",
+    "about": [
+     "barrymore",
+     "perkins",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer reached Baskerville Hall within an hour and examined the body, the yew alley, and the moor-gate.",
+    "about": [
+     "dr_james_mortimer",
+     "baskerville_hall",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles's body had no physical injury, and his features were convulsed as if by strong emotion.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Barrymore's statement at the inquest that there were no traces on the ground round the body was false.",
+    "about": [
+     "barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Fresh, clear footprints lay some distance from Sir Charles's body on the soft gravel.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The footprints near Sir Charles's body were those of a gigantic hound.",
+    "about": [
+     "baskerville_hound",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 107.0,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 12470,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 26834,
+  "thinking_tokens": 19684,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0159112,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

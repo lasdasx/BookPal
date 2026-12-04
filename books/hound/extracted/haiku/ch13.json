@@ -1,0 +1,746 @@
+{
+ "chapter": 13,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "f4b0dd4b84b10794d766c8858a18032f04138c32c3bd62185fea714699ee5148",
+ "output": {
+  "new_entities": [
+   {
+    "id": "lestrade",
+    "type": "character",
+    "name": "Lestrade",
+    "aliases": [],
+    "passage": "P0287"
+   },
+   {
+    "id": "st_olivers_school",
+    "type": "organisation",
+    "name": "St. Oliver's private school",
+    "aliases": [
+     "St. Oliver's"
+    ],
+    "passage": "P0289"
+   },
+   {
+    "id": "hugo_baskerville_portrait",
+    "type": "item",
+    "name": "Portrait of Hugo Baskerville",
+    "aliases": [
+     "the portrait",
+     "the Cavalier",
+     "the picture of Hugo"
+    ],
+    "passage": "P0280"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "mr_stapleton",
+    "alias": "Mr. Vandeleur",
+    "passage": "P0289"
+   },
+   {
+    "entity": "miss_stapleton",
+    "alias": "Mrs. Vandeleur",
+    "passage": "P0289"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0275",
+     "P0276",
+     "P0277",
+     "P0278",
+     "P0281",
+     "P0282",
+     "P0283",
+     "P0284",
+     "P0285",
+     "P0287",
+     "P0288",
+     "P0289",
+     "P0291",
+     "P0293",
+     "P0294"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0275",
+     "P0281",
+     "P0285",
+     "P0287",
+     "P0288",
+     "P0293"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0275",
+     "P0276",
+     "P0279",
+     "P0281",
+     "P0284",
+     "P0285",
+     "P0286"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0275"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0275"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0276",
+     "P0283"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0276",
+     "P0281",
+     "P0282",
+     "P0284",
+     "P0286",
+     "P0287",
+     "P0288",
+     "P0289",
+     "P0290",
+     "P0291",
+     "P0292"
+    ]
+   },
+   {
+    "entity": "miss_stapleton",
+    "passages": [
+     "P0289"
+    ]
+   },
+   {
+    "entity": "laura_lyons",
+    "passages": [
+     "P0287",
+     "P0288",
+     "P0290",
+     "P0292"
+    ]
+   },
+   {
+    "entity": "lestrade",
+    "passages": [
+     "P0287",
+     "P0293",
+     "P0294"
+    ]
+   },
+   {
+    "entity": "cartwright",
+    "passages": [
+     "P0283",
+     "P0287"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0283"
+    ]
+   },
+   {
+    "entity": "princetown",
+    "passages": [
+     "P0283"
+    ]
+   },
+   {
+    "entity": "merripit_house",
+    "passages": [
+     "P0285",
+     "P0286"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0284"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0285",
+     "P0287"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0287"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0280",
+     "P0281",
+     "P0282"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville_portrait",
+    "passages": [
+     "P0280",
+     "P0281"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0277",
+     "P0280"
+    ]
+   },
+   {
+    "entity": "st_olivers_school",
+    "passages": [
+     "P0289"
+    ]
+   },
+   {
+    "entity": "stone_hut",
+    "passages": [
+     "P0283"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0288",
+     "P0290"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "lestrade",
+    "to": "sherlock_holmes",
+    "type": "former colleague of",
+    "passage": "P0293"
+   },
+   {
+    "from": "hugo_baskerville_portrait",
+    "to": "hugo_baskerville",
+    "type": "depicts",
+    "passage": "P0280"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "laura_lyons",
+    "type": "offered marriage to",
+    "passage": "P0290"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "st_olivers_school",
+    "type": "kept school as Vandeleur at",
+    "passage": "P0289"
+   },
+   {
+    "from": "miss_stapleton",
+    "to": "st_olivers_school",
+    "type": "kept school as Mrs. Vandeleur at",
+    "passage": "P0289"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Holmes returned unannounced to Baskerville Hall in the evening without luggage and explained the affair to Sir Henry over supper.",
+    "about": [
+     "sherlock_holmes",
+     "henry_baskerville",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0275"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson broke the news of Selden's death to Barrymore and his wife.",
+    "about": [
+     "dr_watson",
+     "barrymore",
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0275"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mrs. Barrymore wept bitterly for Selden, whom she still remembered as the little wilful boy she had nursed.",
+    "about": [
+     "mrs_barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0275"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Stapleton sent Sir Henry a message inviting him to Merripit House that evening.",
+    "about": [
+     "henry_baskerville",
+     "mr_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0276"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Henry is engaged to dine with the Stapletons at Merripit House that evening.",
+    "about": [
+     "henry_baskerville",
+     "mr_stapleton",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0284"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes sent a report from Grimpen to Princetown about the death of Selden.",
+    "about": [
+     "sherlock_holmes",
+     "selden",
+     "grimpen",
+     "princetown"
+    ],
+    "passages": [
+     "P0283"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes says none of the Baskerville party will be troubled over Selden's death.",
+    "about": [
+     "sherlock_holmes",
+     "henry_baskerville",
+     "barrymore"
+    ],
+    "passages": [
+     "P0283"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "The portrait of Hugo Baskerville is dated 1647, with the name and date written on the back of the canvas.",
+    "about": [
+     "hugo_baskerville_portrait",
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0280"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes stood on a chair and covered the hat and ringlets of Hugo's portrait, revealing the face of Stapleton.",
+    "about": [
+     "sherlock_holmes",
+     "hugo_baskerville_portrait",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0281"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton is a Baskerville by descent.",
+    "about": [
+     "mr_stapleton",
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0282"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton has designs upon the Baskerville succession.",
+    "about": [
+     "mr_stapleton",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0282"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes expects Stapleton to be caught in the net before the following night.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0282"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes had told Stapleton the night before that his visit would end the next day.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0286"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes told Sir Henry to stay at the Hall, drive to Merripit House, send the trap back, and walk home across the moor by the straight path.",
+    "about": [
+     "sherlock_holmes",
+     "henry_baskerville",
+     "merripit_house"
+    ],
+    "passages": [
+     "P0285",
+     "P0286"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson left Sir Henry at Baskerville Hall and travelled from Coombe Tracey toward London.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "henry_baskerville",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0285"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Watson left his luggage at Baskerville Hall as a pledge that he would return.",
+    "about": [
+     "dr_watson",
+     "baskerville_hall",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0285"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes sent Cartwright to London to wire Sir Henry, asking him to post a supposedly dropped pocketbook to Baker Street.",
+    "about": [
+     "sherlock_holmes",
+     "cartwright",
+     "henry_baskerville",
+     "baker_street"
+    ],
+    "passages": [
+     "P0287"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Watson believes Holmes is letting the Stapletons think the detectives have left, so they can return at the critical moment.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0287"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes wired Lestrade, who replied that he would come down with an unsigned warrant and arrive at five-forty.",
+    "about": [
+     "sherlock_holmes",
+     "lestrade"
+    ],
+    "passages": [
+     "P0287"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Lestrade is the best of the professional detectives.",
+    "about": [
+     "lestrade"
+    ],
+    "passages": [
+     "P0287"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes and Watson interviewed Laura Lyons at her Coombe Tracey office and told her the woman passing as Miss Stapleton is Stapleton's wife.",
+    "about": [
+     "sherlock_holmes",
+     "dr_watson",
+     "laura_lyons",
+     "mr_stapleton",
+     "miss_stapleton",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0288",
+     "P0289"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes regards the case as one of murder, and the evidence may implicate Stapleton and his wife.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0288"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes showed Laura Lyons a photograph of a couple at York, indorsed 'Mr. and Mrs. Vandeleur'.",
+    "about": [
+     "sherlock_holmes",
+     "laura_lyons",
+     "mr_stapleton",
+     "miss_stapleton"
+    ],
+    "passages": [
+     "P0289"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mr. and Mrs. Vandeleur kept St. Oliver's private school at York four years ago, according to three trustworthy written descriptions.",
+    "about": [
+     "mr_stapleton",
+     "miss_stapleton",
+     "st_olivers_school"
+    ],
+    "passages": [
+     "P0289"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton offered Laura Lyons marriage on condition that she obtain a divorce from her husband.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0290"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton lied to Laura Lyons in every way and used her as a tool.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0290"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons never dreamed of any harm to Sir Charles when she wrote the letter.",
+    "about": [
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0290"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton dictated the letter that Laura Lyons sent to Sir Charles.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0291"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton persuaded Laura Lyons to break her appointment with Sir Charles at the gate.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0291"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton made Laura Lyons swear silence about her appointment, frightening her by warning she would be suspected.",
+    "about": [
+     "mr_stapleton",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0292"
+    ],
+    "claimed_by": "laura_lyons"
+   },
+   {
+    "kind": "fact",
+    "text": "Laura Lyons admitted she had suspicions about Stapleton.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0292"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons has escaped a great danger, having been in Stapleton's power and yet remaining alive.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0292"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Lestrade arrived on the London express and shook hands with Holmes and Watson at the station.",
+    "about": [
+     "lestrade",
+     "sherlock_holmes",
+     "dr_watson",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0293"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Lestrade once scorned Holmes's theories but now regards him with reverence.",
+    "about": [
+     "lestrade",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0293"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes expects the case to be clear enough before bedtime that night.",
+    "about": [
+     "sherlock_holmes",
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0293"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes planned to give Lestrade dinner and then take him out onto Dartmoor that night.",
+    "about": [
+     "sherlock_holmes",
+     "lestrade"
+    ],
+    "passages": [
+     "P0294"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 87.6,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 35821,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 21568,
+  "thinking_tokens": 16823,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0179484,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

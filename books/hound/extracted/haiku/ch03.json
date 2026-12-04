@@ -1,0 +1,862 @@
+{
+ "chapter": 3,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "dc410b6df6e5412de428ab2e07e710c41c4d0038d6fd55d9dc08c939000837ca",
+ "output": {
+  "new_entities": [
+   {
+    "id": "rodger_baskerville",
+    "type": "character",
+    "name": "Rodger Baskerville",
+    "aliases": [
+     "Rodger"
+    ],
+    "passage": "P0042"
+   },
+   {
+    "id": "waterloo_station",
+    "type": "place",
+    "name": "Waterloo Station",
+    "aliases": [
+     "Waterloo"
+    ],
+    "passage": "P0041"
+   },
+   {
+    "id": "baker_street",
+    "type": "place",
+    "name": "Baker Street",
+    "aliases": [],
+    "passage": "P0046"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "henry_baskerville",
+    "alias": "Sir Henry Baskerville",
+    "passage": "P0041"
+   },
+   {
+    "entity": "henry_baskerville",
+    "alias": "Sir Henry",
+    "passage": "P0041"
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "alias": "the doctor",
+    "passage": "P0036"
+   },
+   {
+    "entity": "baskerville_hound",
+    "alias": "the Baskerville demon",
+    "passage": "P0040"
+   },
+   {
+    "entity": "baskerville_hound",
+    "alias": "the hell-hound",
+    "passage": "P0040"
+   },
+   {
+    "entity": "murphy",
+    "alias": "the gipsy",
+    "passage": "P0051"
+   },
+   {
+    "entity": "rodger_baskerville",
+    "alias": "Rodger",
+    "passage": "P0042"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0039",
+     "P0041",
+     "P0047",
+     "P0048"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0038",
+     "P0046",
+     "P0047",
+     "P0051"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0036",
+     "P0037",
+     "P0038",
+     "P0039",
+     "P0040",
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0044",
+     "P0045",
+     "P0049",
+     "P0050",
+     "P0051",
+     "P0052"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0037",
+     "P0038",
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0045"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0041",
+     "P0042",
+     "P0043",
+     "P0044",
+     "P0045"
+    ]
+   },
+   {
+    "entity": "rodger_baskerville",
+    "passages": [
+     "P0042"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0042"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0043",
+     "P0048"
+    ]
+   },
+   {
+    "entity": "baskerville_hound",
+    "passages": [
+     "P0040",
+     "P0041"
+    ]
+   },
+   {
+    "entity": "grimpen",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0049"
+    ]
+   },
+   {
+    "entity": "mortimers_spaniel",
+    "passages": [
+     "P0044"
+    ]
+   },
+   {
+    "entity": "murphy",
+    "passages": [
+     "P0051"
+    ]
+   },
+   {
+    "entity": "waterloo_station",
+    "passages": [
+     "P0041",
+     "P0044"
+    ]
+   },
+   {
+    "entity": "baker_street",
+    "passages": [
+     "P0046"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "rodger_baskerville",
+    "to": "sir_charles_baskerville",
+    "type": "younger brother of",
+    "passage": "P0042"
+   },
+   {
+    "from": "rodger_baskerville",
+    "to": "henry_baskerville",
+    "type": "uncle of",
+    "passage": "P0042"
+   },
+   {
+    "from": "henry_baskerville",
+    "to": "sir_charles_baskerville",
+    "type": "heir to",
+    "passage": "P0042"
+   },
+   {
+    "from": "sherlock_holmes",
+    "to": "baker_street",
+    "type": "lives at",
+    "passage": "P0046"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "sir_charles_baskerville",
+    "type": "executor of",
+    "passage": "P0042"
+   },
+   {
+    "from": "sherlock_holmes",
+    "to": "dr_james_mortimer",
+    "type": "advises",
+    "passage": "P0044"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "event",
+    "text": "Holmes asked Mortimer to call at Baker Street at ten the next morning and bring Henry Baskerville with him.",
+    "about": [
+     "sherlock_holmes",
+     "dr_james_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0045"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes told Mortimer to say nothing to Henry Baskerville until Holmes had made up his mind.",
+    "about": [
+     "sherlock_holmes",
+     "dr_james_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0045"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Holmes advised Mortimer to take a cab and go to Waterloo Station to meet Henry Baskerville.",
+    "about": [
+     "sherlock_holmes",
+     "dr_james_mortimer",
+     "henry_baskerville",
+     "waterloo_station"
+    ],
+    "passages": [
+     "P0044"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes said he needed twenty-four hours to make up his mind about the matter.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0045"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer was due to meet Henry Baskerville at Waterloo Station in about an hour.",
+    "about": [
+     "dr_james_mortimer",
+     "henry_baskerville",
+     "waterloo_station"
+    ],
+    "passages": [
+     "P0041"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville had been farming in Canada before the death of Sir Charles.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville arrived at Southampton on the morning of the day of this chapter.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville is the heir to Sir Charles Baskerville's estate.",
+    "about": [
+     "henry_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville is an excellent fellow in every way.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville is the last of the Baskervilles.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville is the only living claimant to the Baskerville inheritance.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer speaks as a trustee and executor of Sir Charles Baskerville's will.",
+    "about": [
+     "dr_james_mortimer",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Rodger Baskerville was the youngest of three Baskerville brothers.",
+    "about": [
+     "rodger_baskerville",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville's father was the second of three Baskerville brothers and died young.",
+    "about": [
+     "henry_baskerville",
+     "rodger_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Rodger Baskerville was the black sheep of the Baskerville family.",
+    "about": [
+     "rodger_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Rodger Baskerville looked exactly like the family portrait of Hugo Baskerville.",
+    "about": [
+     "rodger_baskerville",
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Rodger Baskerville fled to Central America after making England too hot to hold him.",
+    "about": [
+     "rodger_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Rodger Baskerville died of yellow fever in Central America in 1876.",
+    "about": [
+     "rodger_baskerville"
+    ],
+    "passages": [
+     "P0042"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Every Baskerville who goes to Baskerville Hall meets an evil fate.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0043"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The prosperity of the poor countryside depends on someone living as tenant at Baskerville Hall.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0043"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles's good work in the district will collapse if the Hall has no tenant.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0043"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer could not call Holmes in without disclosing the facts to the world.",
+    "about": [
+     "dr_james_mortimer",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0039"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "There is a realm in which the most acute and experienced detective is helpless.",
+    "about": [
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0039"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Several people saw a creature on the moor before Sir Charles died that resembled the Baskerville hound.",
+    "about": [
+     "baskerville_hound",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0040"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The moor creature was huge, luminous, ghastly, and spectral.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0040"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The three witnesses to the moor creature were a hard-headed countryman, a farrier, and a moorland farmer.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0040"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "A reign of terror exists in the district, and a hardy man will not cross the moor at night.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0040"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer does not know what to believe about the creature on the moor.",
+    "about": [
+     "dr_james_mortimer",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0041"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "No one has reported seeing the apparition on the moor since Sir Charles's death.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0045"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Some evidence suggests a diabolical agency makes Dartmoor unsafe for a Baskerville.",
+    "about": [
+     "baskerville_hound",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0044"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "A devil with merely local powers would be too inconceivable a thing.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0044"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Holmes sent for a large-scale Ordnance map of the moor from Stamford's and studied it all day.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0048"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Baskerville Hall is in the middle of the Ordnance map, surrounded by a wood.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0048"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Within five miles of Baskerville Hall there are only a few scattered dwellings.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0049"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "A house on the map may be the residence of the naturalist Stapleton.",
+    "about": [
+     "mr_stapleton"
+    ],
+    "passages": [
+     "P0049"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "fact",
+    "text": "Two moorland farmhouses, High Tor and Foulmire, lie within the district shown on the map.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0049"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The convict prison of Princetown lies about fourteen miles from the district around Baskerville Hall.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0049"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The yew alley at Baskerville Hall has two lines of yew hedge about twelve feet high.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0037"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The yew alley's only openings are the wicket-gate to the moor and a summer-house at its far end.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0037"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles lay about fifty yards from the summer-house at the far end of the yew alley.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0037"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The wicket-gate at the moor end of the yew alley was closed, padlocked, and about four feet high.",
+    "about": [
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0038"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles stood by the moor-gate for five or ten minutes, judging by cigar ash dropped twice.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0038"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The marks lay on the edge of the path on the same side as the moor-gate.",
+    "about": [
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0038"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "The marks lay about twenty yards from Sir Charles's body.",
+    "about": [
+     "sir_charles_baskerville",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0036"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles was running desperately for his life when he died.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0051"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles was crazed with fear before he began to run.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0051"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles ran from the house instead of towards it.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0051"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles was waiting for someone in the yew alley on the night of his death.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0051",
+     "P0052"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles usually avoided the moor and did not wait at the moor-gate on ordinary evenings.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0052"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles waited at the moor-gate on the night before he left for London.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0052"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "claim",
+    "text": "The two questions are whether any crime was committed at all, and what the crime was and how it was done.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0050"
+    ],
+    "claimed_by": "sherlock_holmes"
+   },
+   {
+    "kind": "event",
+    "text": "Watson spent the day at his club and returned to Baker Street in the evening.",
+    "about": [
+     "dr_watson",
+     "baker_street"
+    ],
+    "passages": [
+     "P0046"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sherlock Holmes lives at Baker Street.",
+    "about": [
+     "sherlock_holmes",
+     "baker_street"
+    ],
+    "passages": [
+     "P0046"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 181.7,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 14372,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 24338,
+  "thinking_tokens": 18603,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0150436,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

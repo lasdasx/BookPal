@@ -1,0 +1,659 @@
+{
+ "chapter": 10,
+ "model": "haiku",
+ "effort": null,
+ "input_sha256": "7d33783fc4a5a8c07db12aa54bf9a088c7c73f9eebdf4366cc8767fab2e4ce4c",
+ "output": {
+  "new_entities": [
+   {
+    "id": "laura_lyons",
+    "type": "character",
+    "name": "Laura Lyons",
+    "aliases": [
+     "Mrs. Laura Lyons",
+     "L. L.",
+     "Mrs. Lyons"
+    ],
+    "passage": "P0214"
+   },
+   {
+    "id": "mr_lyons",
+    "type": "character",
+    "name": "Mr. Lyons",
+    "aliases": [
+     "Lyons",
+     "the artist Lyons"
+    ],
+    "passage": "P0214"
+   },
+   {
+    "id": "coombe_tracey",
+    "type": "place",
+    "name": "Coombe Tracey",
+    "aliases": [],
+    "passage": "P0207"
+   },
+   {
+    "id": "moor_stranger",
+    "type": "character",
+    "name": "the stranger on the moor",
+    "aliases": [
+     "the other man",
+     "the man on the tor",
+     "the stranger",
+     "the unseen watcher"
+    ],
+    "passage": "P0202"
+   },
+   {
+    "id": "black_tor",
+    "type": "place",
+    "name": "the black tor",
+    "aliases": [
+     "the tor"
+    ],
+    "passage": "P0202"
+   }
+  ],
+  "new_aliases": [
+   {
+    "entity": "sir_charles_baskerville",
+    "alias": "your uncle",
+    "passage": "P0207"
+   },
+   {
+    "entity": "henry_baskerville",
+    "alias": "Sir Henry",
+    "passage": "P0204"
+   }
+  ],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0206",
+     "P0210",
+     "P0217"
+    ]
+   },
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0202",
+     "P0210",
+     "P0211"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0204",
+     "P0205",
+     "P0206",
+     "P0210",
+     "P0216",
+     "P0218"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0204",
+     "P0205",
+     "P0206",
+     "P0207",
+     "P0208",
+     "P0209",
+     "P0210",
+     "P0216",
+     "P0217",
+     "P0218",
+     "P0219"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0204",
+     "P0205",
+     "P0208",
+     "P0209"
+    ]
+   },
+   {
+    "entity": "selden",
+    "passages": [
+     "P0204",
+     "P0205",
+     "P0206",
+     "P0212",
+     "P0216",
+     "P0217",
+     "P0219"
+    ]
+   },
+   {
+    "entity": "sir_charles_baskerville",
+    "passages": [
+     "P0207",
+     "P0208",
+     "P0209",
+     "P0215"
+    ]
+   },
+   {
+    "entity": "dr_james_mortimer",
+    "passages": [
+     "P0213",
+     "P0214",
+     "P0215",
+     "P0216"
+    ]
+   },
+   {
+    "entity": "mr_frankland",
+    "passages": [
+     "P0203",
+     "P0214",
+     "P0215"
+    ]
+   },
+   {
+    "entity": "mr_stapleton",
+    "passages": [
+     "P0201",
+     "P0203",
+     "P0215"
+    ]
+   },
+   {
+    "entity": "laura_lyons",
+    "passages": [
+     "P0214",
+     "P0215"
+    ]
+   },
+   {
+    "entity": "mr_lyons",
+    "passages": [
+     "P0214"
+    ]
+   },
+   {
+    "entity": "coombe_tracey",
+    "passages": [
+     "P0207",
+     "P0214",
+     "P0219"
+    ]
+   },
+   {
+    "entity": "moor_stranger",
+    "passages": [
+     "P0202",
+     "P0203",
+     "P0212",
+     "P0217",
+     "P0218",
+     "P0219",
+     "P0220"
+    ]
+   },
+   {
+    "entity": "black_tor",
+    "passages": [
+     "P0202",
+     "P0212"
+    ]
+   },
+   {
+    "entity": "mortimers_spaniel",
+    "passages": [
+     "P0213"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0212",
+     "P0218"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "laura_lyons",
+    "to": "mr_frankland",
+    "type": "daughter of",
+    "passage": "P0214"
+   },
+   {
+    "from": "laura_lyons",
+    "to": "mr_lyons",
+    "type": "married to",
+    "passage": "P0214"
+   },
+   {
+    "from": "laura_lyons",
+    "to": "coombe_tracey",
+    "type": "lives at",
+    "passage": "P0214"
+   },
+   {
+    "from": "mr_stapleton",
+    "to": "laura_lyons",
+    "type": "helped",
+    "passage": "P0215"
+   },
+   {
+    "from": "sir_charles_baskerville",
+    "to": "laura_lyons",
+    "type": "helped",
+    "passage": "P0215"
+   },
+   {
+    "from": "dr_james_mortimer",
+    "to": "laura_lyons",
+    "type": "helped",
+    "passage": "P0215"
+   },
+   {
+    "from": "barrymore",
+    "to": "henry_baskerville",
+    "type": "confided in",
+    "passage": "P0207"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville and Watson decided not to report Selden's hiding place on the moor to the police.",
+    "about": [
+     "henry_baskerville",
+     "dr_watson",
+     "selden"
+    ],
+    "passages": [
+     "P0206"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Selden will be on his way to South America within a few days, once the arrangements are made.",
+    "about": [
+     "selden",
+     "barrymore"
+    ],
+    "passages": [
+     "P0205"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Henry Baskerville says that keeping Selden's whereabouts secret makes them aiders and abettors of a felony.",
+    "about": [
+     "henry_baskerville",
+     "selden"
+    ],
+    "passages": [
+     "P0206"
+    ],
+    "claimed_by": "henry_baskerville"
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore told Henry that Sir Charles went to the moor-gate that night to meet a woman.",
+    "about": [
+     "barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0207"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "The woman who met Sir Charles at the gate had the initials L. L.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0207"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Sir Charles received only one letter on the morning of his death, from Coombe Tracey, addressed in a woman's hand.",
+    "about": [
+     "sir_charles_baskerville",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0207"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Mrs. Barrymore found a partly burned letter in Sir Charles's study grate, with a postscript asking to be burned and to meet at the gate at ten.",
+    "about": [
+     "mrs_barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0208"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "The surviving postscript was signed with the initials L. L.",
+    "about": [
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0208"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "The burned letter slip crumbled to pieces after it was moved, so no one has it now.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0208"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore kept the letter information secret after the inquest, fearing it would harm Sir Charles's reputation.",
+    "about": [
+     "barrymore",
+     "sir_charles_baskerville"
+    ],
+    "passages": [
+     "P0209"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Watson advised Henry to tell Holmes about the letter signed L. L. at once.",
+    "about": [
+     "dr_watson",
+     "henry_baskerville",
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0210"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Holmes has been very busy lately, and his notes to Watson are few and short, probably because of his blackmailing case.",
+    "about": [
+     "sherlock_holmes"
+    ],
+    "passages": [
+     "P0211"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "event",
+    "text": "Watson climbed the black tor where he had seen the stranger and found no trace of him.",
+    "about": [
+     "dr_watson",
+     "black_tor",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0212"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Mortimer's little spaniel wandered onto the moor and never came back.",
+    "about": [
+     "mortimers_spaniel",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0213"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons, whose initials are L. L., is Frankland's daughter and lives in Coombe Tracey.",
+    "about": [
+     "laura_lyons",
+     "mr_frankland",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0214"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Laura Lyons married an artist named Lyons, who deserted her.",
+    "about": [
+     "laura_lyons",
+     "mr_lyons"
+    ],
+    "passages": [
+     "P0214"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland refused to have anything to do with his daughter after she married without his consent.",
+    "about": [
+     "mr_frankland",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0214"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Frankland allows Laura Lyons a small pittance, since his own affairs are considerably involved.",
+    "about": [
+     "mr_frankland",
+     "laura_lyons"
+    ],
+    "passages": [
+     "P0215"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Stapleton, Sir Charles, and Mortimer helped Laura Lyons earn a living, setting her up in a typewriting business.",
+    "about": [
+     "laura_lyons",
+     "mr_stapleton",
+     "sir_charles_baskerville",
+     "dr_james_mortimer"
+    ],
+    "passages": [
+     "P0215"
+    ],
+    "claimed_by": "dr_james_mortimer"
+   },
+   {
+    "kind": "event",
+    "text": "Mortimer stayed to dinner at the Hall and played écarté with Henry Baskerville that evening.",
+    "about": [
+     "dr_james_mortimer",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0216"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Barrymore last left food out for Selden three days before, and the food was gone when he next checked.",
+    "about": [
+     "barrymore",
+     "selden"
+    ],
+    "passages": [
+     "P0216"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Selden told Barrymore about another man on the moor a week ago, a man in hiding who is not a convict.",
+    "about": [
+     "barrymore",
+     "selden",
+     "moor_stranger"
+    ],
+    "passages": [
+     "P0217"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "There is foul play and black villainy brewing on the moor, Barrymore says.",
+    "about": [
+     "barrymore"
+    ],
+    "passages": [
+     "P0218"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "The stranger on the moor lives in the old stone huts on the hillside, and a lad brings him his food from Coombe Tracey.",
+    "about": [
+     "moor_stranger",
+     "coombe_tracey"
+    ],
+    "passages": [
+     "P0219"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "Selden described the stranger on the moor as a kind of gentleman whose purpose he could not make out.",
+    "about": [
+     "moor_stranger",
+     "selden"
+    ],
+    "passages": [
+     "P0219"
+    ],
+    "claimed_by": "barrymore"
+   },
+   {
+    "kind": "claim",
+    "text": "The stranger on the tor was not Barrymore, who was left behind and could not have followed them.",
+    "about": [
+     "dr_watson",
+     "moor_stranger",
+     "barrymore"
+    ],
+    "passages": [
+     "P0203"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "The figure on the tor was far taller than Stapleton and far thinner than Frankland.",
+    "about": [
+     "moor_stranger",
+     "mr_stapleton",
+     "mr_frankland"
+    ],
+    "passages": [
+     "P0203"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "claim",
+    "text": "A stranger has been dogging the party since London and has not been shaken off.",
+    "about": [
+     "moor_stranger",
+     "dr_watson"
+    ],
+    "passages": [
+     "P0203"
+    ],
+    "claimed_by": "dr_watson"
+   },
+   {
+    "kind": "fact",
+    "text": "Henry Baskerville has been silent and distracted since the sound on the moor.",
+    "about": [
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0203"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Watson has twice heard a sound resembling the distant baying of a hound on the moor.",
+    "about": [
+     "dr_watson"
+    ],
+    "passages": [
+     "P0201"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "A spectral hound leaving material footmarks is not to be believed; Watson trusts only common sense.",
+    "about": [
+     "dr_watson",
+     "baskerville_hound"
+    ],
+    "passages": [
+     "P0201"
+    ],
+    "claimed_by": "dr_watson"
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 57.5,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 30416,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 13333,
+  "thinking_tokens": 9223,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0127499,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

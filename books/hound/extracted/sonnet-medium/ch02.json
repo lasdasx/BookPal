@@ -1,0 +1,673 @@
+{
+ "chapter": 2,
+ "model": "sonnet",
+ "effort": "medium",
+ "input_sha256": "3e7bef1dc2db0d9cc094258a013d0837c6c1f4aad9546bea5df4ebe19221ada4",
+ "output": {
+  "new_entities": [
+   {
+    "id": "sir_charles",
+    "type": "character",
+    "name": "Sir Charles Baskerville",
+    "aliases": [
+     "Sir Charles",
+     "the deceased"
+    ],
+    "passage": "P0014"
+   },
+   {
+    "id": "hugo_baskerville",
+    "type": "character",
+    "name": "Hugo Baskerville",
+    "aliases": [
+     "Hugo"
+    ],
+    "passage": "P0016"
+   },
+   {
+    "id": "baskerville_hall",
+    "type": "place",
+    "name": "Baskerville Hall",
+    "aliases": [
+     "the Hall",
+     "Manor of Baskerville"
+    ],
+    "passage": "P0015"
+   },
+   {
+    "id": "hound_legend",
+    "type": "item",
+    "name": "1742 manuscript of the Baskerville legend",
+    "aliases": [
+     "the manuscript",
+     "family paper"
+    ],
+    "passage": "P0014"
+   },
+   {
+    "id": "hound_of_baskervilles",
+    "type": "animal",
+    "name": "The Hound of the Baskervilles",
+    "aliases": [
+     "the hound",
+     "great black beast"
+    ],
+    "passage": "P0016"
+   },
+   {
+    "id": "yeoman_daughter",
+    "type": "character",
+    "name": "The yeoman's daughter",
+    "aliases": [
+     "the maiden"
+    ],
+    "passage": "P0017"
+   },
+   {
+    "id": "rodger_john_baskerville",
+    "type": "character",
+    "name": "Rodger and John Baskerville",
+    "aliases": [
+     "Rodger",
+     "John",
+     "my sons"
+    ],
+    "passage": "P0023"
+   },
+   {
+    "id": "elizabeth_baskerville",
+    "type": "character",
+    "name": "Elizabeth Baskerville",
+    "aliases": [],
+    "passage": "P0023"
+   },
+   {
+    "id": "devon_county_chronicle",
+    "type": "item",
+    "name": "Devon County Chronicle",
+    "aliases": [
+     "the Chronicle"
+    ],
+    "passage": "P0024"
+   },
+   {
+    "id": "barrymore",
+    "type": "character",
+    "name": "Barrymore",
+    "aliases": [
+     "the butler"
+    ],
+    "passage": "P0026"
+   },
+   {
+    "id": "mrs_barrymore",
+    "type": "character",
+    "name": "Mrs. Barrymore",
+    "aliases": [
+     "the housekeeper"
+    ],
+    "passage": "P0026"
+   },
+   {
+    "id": "murphy",
+    "type": "character",
+    "name": "Murphy",
+    "aliases": [
+     "the gipsy horse-dealer"
+    ],
+    "passage": "P0028"
+   },
+   {
+    "id": "henry_baskerville",
+    "type": "character",
+    "name": "Henry Baskerville",
+    "aliases": [
+     "Mr. Henry Baskerville"
+    ],
+    "passage": "P0029"
+   },
+   {
+    "id": "frankland",
+    "type": "character",
+    "name": "Mr. Frankland",
+    "aliases": [
+     "Frankland"
+    ],
+    "passage": "P0031"
+   },
+   {
+    "id": "lafter_hall",
+    "type": "place",
+    "name": "Lafter Hall",
+    "aliases": [],
+    "passage": "P0031"
+   },
+   {
+    "id": "stapleton",
+    "type": "character",
+    "name": "Mr. Stapleton",
+    "aliases": [
+     "Stapleton",
+     "the naturalist"
+    ],
+    "passage": "P0031"
+   },
+   {
+    "id": "perkins",
+    "type": "character",
+    "name": "Perkins",
+    "aliases": [
+     "the groom"
+    ],
+    "passage": "P0035"
+   },
+   {
+    "id": "yew_alley",
+    "type": "place",
+    "name": "the yew alley",
+    "aliases": [
+     "yew alley"
+    ],
+    "passage": "P0027"
+   }
+  ],
+  "new_aliases": [],
+  "same_as": [],
+  "mentions": [
+   {
+    "entity": "dr_mortimer",
+    "passages": [
+     "P0014",
+     "P0024",
+     "P0030",
+     "P0035",
+     "P0028"
+    ]
+   },
+   {
+    "entity": "sherlock_holmes",
+    "passages": [
+     "P0014",
+     "P0015",
+     "P0024",
+     "P0030"
+    ]
+   },
+   {
+    "entity": "dr_watson",
+    "passages": [
+     "P0015"
+    ]
+   },
+   {
+    "entity": "sir_charles",
+    "passages": [
+     "P0014",
+     "P0025",
+     "P0026",
+     "P0027",
+     "P0028",
+     "P0029",
+     "P0031",
+     "P0032",
+     "P0033",
+     "P0034",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "hugo_baskerville",
+    "passages": [
+     "P0016",
+     "P0017",
+     "P0018",
+     "P0019",
+     "P0021",
+     "P0022",
+     "P0023"
+    ]
+   },
+   {
+    "entity": "baskerville_hall",
+    "passages": [
+     "P0015",
+     "P0018",
+     "P0025",
+     "P0026",
+     "P0027",
+     "P0029",
+     "P0030",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "hound_legend",
+    "passages": [
+     "P0014",
+     "P0015",
+     "P0023",
+     "P0032",
+     "P0033"
+    ]
+   },
+   {
+    "entity": "hound_of_baskervilles",
+    "passages": [
+     "P0016",
+     "P0022",
+     "P0023",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "yeoman_daughter",
+    "passages": [
+     "P0017",
+     "P0018",
+     "P0022"
+    ]
+   },
+   {
+    "entity": "rodger_john_baskerville",
+    "passages": [
+     "P0023"
+    ]
+   },
+   {
+    "entity": "elizabeth_baskerville",
+    "passages": [
+     "P0023"
+    ]
+   },
+   {
+    "entity": "devon_county_chronicle",
+    "passages": [
+     "P0024"
+    ]
+   },
+   {
+    "entity": "barrymore",
+    "passages": [
+     "P0026",
+     "P0027",
+     "P0028",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "mrs_barrymore",
+    "passages": [
+     "P0026"
+    ]
+   },
+   {
+    "entity": "murphy",
+    "passages": [
+     "P0028"
+    ]
+   },
+   {
+    "entity": "henry_baskerville",
+    "passages": [
+     "P0029"
+    ]
+   },
+   {
+    "entity": "frankland",
+    "passages": [
+     "P0031"
+    ]
+   },
+   {
+    "entity": "lafter_hall",
+    "passages": [
+     "P0031"
+    ]
+   },
+   {
+    "entity": "stapleton",
+    "passages": [
+     "P0031",
+     "P0034"
+    ]
+   },
+   {
+    "entity": "perkins",
+    "passages": [
+     "P0035"
+    ]
+   },
+   {
+    "entity": "yew_alley",
+    "passages": [
+     "P0027",
+     "P0035"
+    ]
+   },
+   {
+    "entity": "dartmoor",
+    "passages": [
+     "P0018",
+     "P0031"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from": "dr_mortimer",
+    "to": "sir_charles",
+    "type": "friend and medical attendant of",
+    "passage": "P0014"
+   },
+   {
+    "from": "barrymore",
+    "to": "sir_charles",
+    "type": "butler of",
+    "passage": "P0026"
+   },
+   {
+    "from": "mrs_barrymore",
+    "to": "sir_charles",
+    "type": "housekeeper of",
+    "passage": "P0026"
+   },
+   {
+    "from": "barrymore",
+    "to": "mrs_barrymore",
+    "type": "husband of",
+    "passage": "P0026"
+   },
+   {
+    "from": "henry_baskerville",
+    "to": "sir_charles",
+    "type": "nephew and heir of",
+    "passage": "P0029"
+   },
+   {
+    "from": "sir_charles",
+    "to": "baskerville_hall",
+    "type": "owned and lived at",
+    "passage": "P0025"
+   },
+   {
+    "from": "stapleton",
+    "to": "sir_charles",
+    "type": "friend of",
+    "passage": "P0034"
+   },
+   {
+    "from": "perkins",
+    "to": "barrymore",
+    "type": "groom sent by",
+    "passage": "P0035"
+   },
+   {
+    "from": "hugo_baskerville",
+    "to": "rodger_john_baskerville",
+    "type": "father of (narrator of legend)",
+    "passage": "P0023"
+   },
+   {
+    "from": "frankland",
+    "to": "lafter_hall",
+    "type": "lives at",
+    "passage": "P0031"
+   }
+  ],
+  "facts": [
+   {
+    "kind": "fact",
+    "text": "Mortimer holds a 1742 manuscript about a Baskerville family legend, entrusted to him by Sir Charles Baskerville.",
+    "about": [
+     "hound_legend",
+     "dr_mortimer",
+     "sir_charles"
+    ],
+    "passages": [
+     "P0014",
+     "P0015"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "In the legend, Hugo Baskerville abducted a yeoman's daughter during the Great Rebellion; she escaped across the moor.",
+    "about": [
+     "hugo_baskerville",
+     "yeoman_daughter"
+    ],
+    "passages": [
+     "P0017",
+     "P0018"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Enraged, Hugo vowed his soul to the Powers of Evil to catch her and set his hounds on her trail.",
+    "about": [
+     "hugo_baskerville"
+    ],
+    "passages": [
+     "P0019"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Hugo's thirteen drunken companions followed; they found the maiden dead of fear and Hugo dead, his throat torn out by a huge black hound-like beast.",
+    "about": [
+     "hugo_baskerville",
+     "hound_of_baskervilles",
+     "yeoman_daughter"
+    ],
+    "passages": [
+     "P0020",
+     "P0021",
+     "P0022"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The legend says the hound has plagued the Baskerville family since, with many sudden, bloody, mysterious deaths; descendants are warned not to cross the moor at night.",
+    "about": [
+     "hound_of_baskervilles",
+     "hound_legend"
+    ],
+    "passages": [
+     "P0023"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Holmes dismisses the legend as fit for a collector of fairy tales.",
+    "about": [
+     "sherlock_holmes",
+     "hound_legend"
+    ],
+    "passages": [
+     "P0024"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles made a fortune in South Africa and returned two years ago to Baskerville Hall; he was generous and a possible Liberal candidate.",
+    "about": [
+     "sir_charles",
+     "baskerville_hall"
+    ],
+    "passages": [
+     "P0025"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "event",
+    "text": "Sir Charles died on the night of 4 May after his usual walk in the yew alley; Barrymore found his body at the alley's far end.",
+    "about": [
+     "sir_charles",
+     "barrymore",
+     "yew_alley"
+    ],
+    "passages": [
+     "P0027",
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Barrymore said Sir Charles's footprints changed after the moor-gate, as if he walked on his toes.",
+    "about": [
+     "sir_charles",
+     "barrymore"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "The inquest found death from heart disease with no foul play; the coroner's jury accepted this.",
+    "about": [
+     "sir_charles"
+    ],
+    "passages": [
+     "P0026",
+     "P0029"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Murphy, a drunken gipsy horse-dealer on the moor, said he heard cries but not their direction.",
+    "about": [
+     "murphy"
+    ],
+    "passages": [
+     "P0028"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles was a childless widower; his heir is Henry Baskerville, son of his younger brother, last heard of in America.",
+    "about": [
+     "sir_charles",
+     "henry_baskerville"
+    ],
+    "passages": [
+     "P0025",
+     "P0026",
+     "P0029"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer withheld private facts from the inquest to avoid endorsing superstition and keep Baskerville Hall tenantable.",
+    "about": [
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0030"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says Sir Charles was convinced a dreadful fate haunted his family and refused to go on the moor at night.",
+    "about": [
+     "sir_charles",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0032"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says that three weeks before the death Sir Charles stared in horror at something Mortimer took for a large black calf.",
+    "about": [
+     "sir_charles",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0033"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says he advised Sir Charles to go to London for his heart; Stapleton agreed.",
+    "about": [
+     "sir_charles",
+     "dr_mortimer",
+     "stapleton"
+    ],
+    "passages": [
+     "P0034"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "claim",
+    "text": "Mortimer says he found fresh footprints of a gigantic hound a little way from Sir Charles's body, which Barrymore missed.",
+    "about": [
+     "dr_mortimer",
+     "sir_charles",
+     "barrymore",
+     "hound_of_baskervilles"
+    ],
+    "passages": [
+     "P0035"
+    ],
+    "claimed_by": "dr_mortimer"
+   },
+   {
+    "kind": "fact",
+    "text": "Besides Mortimer, the only educated men near the moor are Mr. Frankland of Lafter Hall and Mr. Stapleton, the naturalist.",
+    "about": [
+     "frankland",
+     "stapleton"
+    ],
+    "passages": [
+     "P0031"
+    ],
+    "claimed_by": null
+   },
+   {
+    "kind": "fact",
+    "text": "Sir Charles's face was so convulsed Mortimer could hardly identify him; there was no physical injury.",
+    "about": [
+     "sir_charles",
+     "dr_mortimer"
+    ],
+    "passages": [
+     "P0028",
+     "P0035"
+    ],
+    "claimed_by": null
+   }
+  ],
+  "supersedes": []
+ },
+ "stats": {
+  "seconds": 46.1,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 16693,
+  "cache_read_input_tokens": 12084,
+  "output_tokens": 8419,
+  "thinking_tokens": 0,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.1521784,
+  "model_ids": [
+   "claude-sonnet-5-5"
+  ]
+ }
+}
