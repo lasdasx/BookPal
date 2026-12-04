@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw Gutenberg downloads keep the Project Gutenberg header and licence; only the cleaned text is committed.
+books/*/raw/
