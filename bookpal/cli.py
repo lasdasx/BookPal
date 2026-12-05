@@ -7,9 +7,15 @@
   bookpal verify hound haiku
   bookpal review hound haiku
   bookpal load hound haiku
+  bookpal ask hound who-is Stapleton --chapter 9
+  bookpal ask hound connect Stapleton "Sir Henry" --chapter 15
+  bookpal ask hound recap --chapter 9 [--since-chapter 7]
+  bookpal ask hound map --passage 250
+  bookpal ask hound search "a light on the moor" --chapter 9
 """
 
 import argparse
+import json
 
 from bookpal.books import CATALOG, get_book
 
@@ -79,6 +85,39 @@ def cmd_review(args: argparse.Namespace) -> None:
     review.run(get_book(args.book), args.runs)
 
 
+def positive_int(text: str) -> int:
+    n = int(text)
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return n
+
+
+def cmd_ask(args: argparse.Namespace) -> None:
+    from bookpal import ask
+    from bookpal.query import Graph
+
+    g = Graph(get_book(args.book))
+    try:
+        bookmark = g.bookmark(chapter=args.chapter, passage=args.passage)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
+    if args.question == "who-is":
+        answer, render = ask.who_is(g, bookmark, args.name), lambda a: ask.render_who_is(a, show_all=args.all)
+    elif args.question == "connect":
+        answer, render = ask.connect(g, bookmark, args.a, args.b), ask.render_connect
+    elif args.question == "recap":
+        try:
+            answer = ask.recap(g, bookmark, since_chapter=args.since_chapter)
+        except ValueError as e:
+            raise SystemExit(str(e)) from None
+        render = ask.render_recap
+    elif args.question == "map":
+        answer, render = ask.character_map(g, bookmark), ask.render_map
+    else:
+        answer, render = ask.search(g, bookmark, args.query, k=args.k), ask.render_search
+    print(json.dumps(answer, ensure_ascii=False, indent=1) if args.json else render(answer))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bookpal")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -122,6 +161,28 @@ def main() -> None:
     p.add_argument("runs", nargs="+", help="run folder names under books/<book>/extracted/, e.g. haiku sonnet-medium; "
                    "add @verified to score the verified registry")
     p.set_defaults(func=cmd_review)
+
+    p = sub.add_parser("ask", help="spoiler-safe answers from the graph, up to your bookmark (no LLM)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    questions = p.add_subparsers(dest="question", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    where = common.add_mutually_exclusive_group(required=True)
+    where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
+    where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
+    common.add_argument("--json", action="store_true", help="print the answer as JSON")
+    q = questions.add_parser("who-is", parents=[common], help="who someone (or something) is, so far")
+    q.add_argument("name")
+    q.add_argument("--all", action="store_true", help="list every fact, not only the first and latest")
+    q = questions.add_parser("connect", parents=[common], help="how two people are connected, with a quote per step")
+    q.add_argument("a")
+    q.add_argument("b")
+    q = questions.add_parser("recap", parents=[common], help="what happened, chapter by chapter, up to the bookmark")
+    q.add_argument("--since-chapter", type=int, help="start of the recap (default: the bookmark's chapter)")
+    questions.add_parser("map", parents=[common], help="the characters and their relationships so far")
+    q = questions.add_parser("search", parents=[common], help="passages closest in meaning, up to the bookmark")
+    q.add_argument("query")
+    q.add_argument("-k", type=positive_int, default=3, help="how many passages (default 3)")
+    p.set_defaults(func=cmd_ask)
 
     args = parser.parse_args()
     args.func(args)
