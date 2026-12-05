@@ -1,0 +1,729 @@
+{
+ "chapter": 9,
+ "model": "haiku",
+ "input_sha256": "fb16a88bd40307f9b98a0964e9212386ae6c7e31ca12531220b9d40c990fa395",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0056",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mrs. Barrymore says Selden is her younger brother (P0185)."
+   },
+   {
+    "id": "R0057",
+    "verdict": "corrected",
+    "correction": {
+     "type": "brother-in-law of",
+     "from": null,
+     "to": null,
+     "passage": "P0186",
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0185 does not mention Barrymore. P0186 has Mrs. Barrymore call him 'my husband', so Barrymore is Selden's brother-in-law by marriage. Cited passage changed to P0186."
+   },
+   {
+    "id": "R0058",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'We took him in and fed him and cared for him' (P0186)."
+   },
+   {
+    "id": "R0059",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'my husband took out some bread and meat to him' (P0186)."
+   },
+   {
+    "id": "R0060",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'I offered in as many words to marry her' (P0175)."
+   },
+   {
+    "id": "R0061",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Stapleton's apology leaves 'the breach quite healed' (P0176)."
+   },
+   {
+    "id": "F0327",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0162 says the western window commands the nearest outlook onto the moor; P0181 places the windows on the second floor."
+   },
+   {
+    "id": "F0328",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'We'll sit up in my room tonight and wait until he passes' (P0164)."
+   },
+   {
+    "id": "F0329",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0180-P0181 describe finding Barrymore crouching at the window with candle pressed to the pane."
+   },
+   {
+    "id": "F0330",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'I was holding a candle to the window' and 'it is not my secret' (P0181-P0182)."
+   },
+   {
+    "id": "F0331",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'a tiny pinpoint of yellow light had suddenly transfixed the dark veil' (P0182)."
+   },
+   {
+    "id": "F0332",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'Then you leave my employment right away' and 'you go in disgrace' (P0183)."
+   },
+   {
+    "id": "F0333",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'Go to your room, you two, and we shall talk further about this matter in the morning' (P0187)."
+   },
+   {
+    "id": "F0334",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mrs. Barrymore says Selden is her younger brother and she was an elder sister to him (P0185); Barrymore confirms her account in P0187."
+   },
+   {
+    "id": "F0335",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mrs. Barrymore's own words: 'the little curly-headed boy that I had nursed and played with as an elder sister would' (P0185)."
+   },
+   {
+    "id": "F0336",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mrs. Barrymore's claim about wicked companions and the broken heart (P0185)."
+   },
+   {
+    "id": "F0337",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'He knew that I was here and that we could not refuse to help him' (P0185)."
+   },
+   {
+    "id": "F0338",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'dragged himself here one night, weary and starving, with the warders hard at his heels' (P0186). Princetown is the prison named in P0198."
+   },
+   {
+    "id": "F0339",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'my brother thought he would be safer on the moor ... so he lay in hiding there' (P0186)."
+   },
+   {
+    "id": "F0340",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'We took him in and fed him'; 'my husband took out some bread and meat to him' (P0186)."
+   },
+   {
+    "id": "F0341",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'every second night we made sure if he was still there by putting a light in the window' (P0186); Barrymore holds the candle per P0182."
+   },
+   {
+    "id": "F0342",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Sir Henry says 'I am going out to take that man'; Watson says 'I will come' and fetches his revolver (P0188)."
+   },
+   {
+    "id": "F0343",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The long, deep cry rises from the moor (P0189); P0191 confirms the direction is that of the Grimpen Mire."
+   },
+   {
+    "id": "F0344",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Sir Henry: 'it was the cry of a hound' (P0190)."
+   },
+   {
+    "id": "F0345",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Watson: 'They say it is the cry of the Hound of the Baskervilles' (P0190)."
+   },
+   {
+    "id": "F0346",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Sir Henry: 'There was the footprint of the hound beside him as he lay' (P0191)."
+   },
+   {
+    "id": "F0347",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'the convict screamed out a curse at us and hurled a rock' and then ran (P0195)."
+   },
+   {
+    "id": "F0348",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'We ran and ran ... but the space between us grew ever wider' (P0196)."
+   },
+   {
+    "id": "F0349",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Watson sees a tall, thin man on the tor by moonlight; the figure then vanishes (P0197)."
+   },
+   {
+    "id": "F0350",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'It was not the convict. This man was far from the place ... a much taller man' (P0197)."
+   },
+   {
+    "id": "F0351",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Sir Henry: 'A warder, no doubt ... The moor has been thick with them' (P0198)."
+   },
+   {
+    "id": "F0352",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'Today we mean to communicate to the Princetown people where they should look for their missing man' (P0198)."
+   },
+   {
+    "id": "F0353",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": [
+      "P0186",
+      "P0199"
+     ]
+    },
+    "same_as": null,
+    "note": "P0199 only says the motive has been found. The shelter and feeding of Selden with the candle signal is stated in P0186, so that passage is added."
+   },
+   {
+    "id": "F0354",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'the moor with its mysteries and its strange inhabitants remains as inscrutable as ever' (P0199)."
+   },
+   {
+    "id": "F0355",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Watson sees Henry's arm around her while she strains away with her face averted (P0170)."
+   },
+   {
+    "id": "F0356",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Stapleton runs at them in fury, abuses Henry, and beckons his sister away (P0171)."
+   },
+   {
+    "id": "F0357",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'I offered in as many words to marry her' and asked her to go away with him (P0174-P0175)."
+   },
+   {
+    "id": "F0358",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry: 'from the first I just felt that she was made for me ... she was happy when she was with me' (P0174)."
+   },
+   {
+    "id": "F0359",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Stapleton visits that afternoon to apologise and 'the breach is quite healed' (P0176)."
+   },
+   {
+    "id": "F0360",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'we are to dine at Merripit House next Friday as a sign of it' (P0176)."
+   },
+   {
+    "id": "F0361",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'if I would promise for three months ... without claiming her love. This I promised' (P0177)."
+   },
+   {
+    "id": "F0362",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'His sister is everything in his life ... a very lonely man with only her as a companion' (P0177)."
+   },
+   {
+    "id": "F0363",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'If she had to leave him he had rather it was to a neighbour like myself than to anyone else' (P0177)."
+   },
+   {
+    "id": "Ecleft_tor",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The item is a new-place identity claim with no same_as, and the text does not show Cleft Tor is the same as any existing entity. Per the E rule it is dropped, although the name does appear once at P0187 ('Out by the Cleft Tor, I think')."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 39.9,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 20914,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 10760,
+  "thinking_tokens": 5614,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.009562999999999999,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

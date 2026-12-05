@@ -4,6 +4,9 @@
   bookpal ingest hound --steps split      run only some stages
   bookpal search hound "the missing boot" --bookmark 120
   bookpal extract hound --model haiku --chapters 1-3
+  bookpal verify hound haiku
+  bookpal review hound haiku
+  bookpal load hound haiku
 """
 
 import argparse
@@ -57,6 +60,19 @@ def cmd_extract(args: argparse.Namespace) -> None:
     extract.run(get_book(args.book), args.model, parse_chapters(args.chapters), effort=args.effort, force=args.force)
 
 
+def cmd_verify(args: argparse.Namespace) -> None:
+    from bookpal.extract import verify
+
+    verify.run(get_book(args.book), args.run, force=args.force, model=args.model,
+               chapters=parse_chapters(args.chapters) if args.chapters else None)
+
+
+def cmd_load(args: argparse.Namespace) -> None:
+    from bookpal.graph import load
+
+    load.run(get_book(args.book), args.run)
+
+
 def cmd_review(args: argparse.Namespace) -> None:
     from bookpal.extract import review
 
@@ -88,9 +104,23 @@ def main() -> None:
     p.add_argument("--force", action="store_true", help="call again even when a cached output matches")
     p.set_defaults(func=cmd_extract)
 
+    p = sub.add_parser("verify", help="check every extracted item against its chapter; correct or drop it")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("run", help="run folder under books/<book>/extracted/, e.g. haiku")
+    p.add_argument("--model", help="verifier model (default: the extraction model)")
+    p.add_argument("--chapters", help="verify only these chapters and report (no verified registry is written)")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=cmd_verify)
+
+    p = sub.add_parser("load", help="build book.rl and graph.json from the verified registry")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("run", help="run folder under books/<book>/extracted/, e.g. haiku")
+    p.set_defaults(func=cmd_load)
+
     p = sub.add_parser("review", help="score extraction runs against the book's checks.json")
     p.add_argument("book", choices=sorted(CATALOG))
-    p.add_argument("runs", nargs="+", help="run folder names under books/<book>/extracted/, e.g. haiku sonnet-medium")
+    p.add_argument("runs", nargs="+", help="run folder names under books/<book>/extracted/, e.g. haiku sonnet-medium; "
+                   "add @verified to score the verified registry")
     p.set_defaults(func=cmd_review)
 
     args = parser.parse_args()

@@ -1,0 +1,1049 @@
+{
+ "chapter": 5,
+ "model": "haiku",
+ "input_sha256": "54f316a9966a931202d820ea10ad1eebc926d9417dc0b0052bb6e4706216759d",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0036",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0077: the register adds 'Theophilus Johnson and family, of Newcastle' after Baskerville's name, and the porter confirms he uses the hotel."
+   },
+   {
+    "id": "R0037",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0077: the register adds 'Mrs. Oldmore and maid, of High Lodge, Alton'. P0078 says she always comes to the hotel when in town."
+   },
+   {
+    "id": "R0038",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0077 gives her address as 'of High Lodge, Alton', which supports 'lives at' closely enough."
+   },
+   {
+    "id": "R0039",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: the estate would descend to the Desmonds, who are distant cousins of the family."
+   },
+   {
+    "id": "R0040",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0088: Watson agrees to come down to Baskerville Hall with Henry."
+   },
+   {
+    "id": "R0041",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0087: Holmes insists Henry must take a trusty companion and recommends Watson in P0088."
+   },
+   {
+    "id": "R0042",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0091 identifies the cabman of No. 2704 as John Clayton. P0092 has him say 'My cab is out of Shipley's Yard'."
+   },
+   {
+    "id": "R0043",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0092: 'My cab is out of Shipley's Yard, near Waterloo Station.'"
+   },
+   {
+    "id": "R0044",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0094 and P0095: Clayton drove the fare, who hailed him in Trafalgar Square and was driven to Waterloo."
+   },
+   {
+    "id": "F0158",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0077: Holmes examines the register at the Northumberland Hotel after the gallery."
+   },
+   {
+    "id": "F0159",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0077 register entries match exactly."
+   },
+   {
+    "id": "F0160",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0078: the porter describes Mr. Johnson as the coal-owner, a very active gentleman who has used the hotel for many years."
+   },
+   {
+    "id": "F0161",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0078: she is an invalid lady whose husband was once mayor of Gloucester."
+   },
+   {
+    "id": "F0162",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0078: Holmes states the watchers have not settled in the hotel and are anxious he should not see them."
+   },
+   {
+    "id": "F0163",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0079: Henry, furious, holding an old dusty boot, meets them at the top of the stairs."
+   },
+   {
+    "id": "F0164",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": "claim",
+     "claimed_by": "henry_baskerville",
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0080: this is Henry's own statement ('I only had three pairs in the world'), so it is a claim by him, not an established fact."
+   },
+   {
+    "id": "F0165",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0080: Henry says last night they took a new brown boot and today an old black one. This is his claim, and kind is already claim."
+   },
+   {
+    "id": "F0166",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0082: asked about his intentions, Henry says he will go to Baskerville Hall at the end of the week."
+   },
+   {
+    "id": "F0167",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0082: Holmes says he has ample evidence that Henry is being dogged in London."
+   },
+   {
+    "id": "F0168",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0082: Holmes tells Dr. Mortimer he was followed that morning from Holmes's house, and Mortimer starts violently."
+   },
+   {
+    "id": "F0169",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0083: Mortimer says Barrymore is a man with a full, black beard."
+   },
+   {
+    "id": "F0170",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0083: Holmes drafts and has sent wires to Barrymore at the Hall and to the Grimpen postmaster. P0091 shows a reply."
+   },
+   {
+    "id": "F0171",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0083: Mortimer says he is the son of the old caretaker, who is dead, and the family has looked after the Hall for four generations."
+   },
+   {
+    "id": "F0172",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0083: Mortimer says 'as respectable a couple as any in the county' (as far as he knows)."
+   },
+   {
+    "id": "F0173",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0084: Mortimer says he and his wife had five hundred pounds each."
+   },
+   {
+    "id": "F0174",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0084: Mortimer says he also had a thousand pounds left to him."
+   },
+   {
+    "id": "F0175",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0084: the residue, seven hundred and forty thousand pounds, all went to Sir Henry."
+   },
+   {
+    "id": "F0176",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: the total value of the estate was close on to a million."
+   },
+   {
+    "id": "F0177",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: Rodger Baskerville, Sir Charles's younger brother, died unmarried."
+   },
+   {
+    "id": "F0178",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: if something happened to Henry, the estate would descend to the Desmonds, distant cousins."
+   },
+   {
+    "id": "F0179",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: James Desmond is an elderly clergyman in Westmoreland."
+   },
+   {
+    "id": "F0180",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: Mortimer says Desmond is 'a man of venerable appearance and of saintly life'."
+   },
+   {
+    "id": "F0181",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0085: Mortimer says Desmond refused any settlement though Sir Charles pressed it upon him."
+   },
+   {
+    "id": "F0182",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0086: the estate is entailed, while the money may be willed otherwise by the owner."
+   },
+   {
+    "id": "F0183",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0086: Henry says he has not made his will and feels the money should go with the title and estate."
+   },
+   {
+    "id": "F0184",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0087: Holmes says Henry must not go alone and needs a trusty man always by his side."
+   },
+   {
+    "id": "F0185",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0087: Holmes says he cannot go because a blackmailer is threatening a revered name."
+   },
+   {
+    "id": "F0186",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0088: Watson says 'I will come, with pleasure.'"
+   },
+   {
+    "id": "F0187",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0089: they arrange to meet on Saturday at the ten-thirty train from Paddington."
+   },
+   {
+    "id": "F0188",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0089: Baskerville draws a brown boot from under a cabinet in the private sitting-room."
+   },
+   {
+    "id": "F0189",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0089: Mortimer says he searched the room carefully before lunch and there was no boot in it."
+   },
+   {
+    "id": "F0190",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0091: Henry's telegram says Barrymore is at the Hall."
+   },
+   {
+    "id": "F0191",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0091: Cartwright wires that he visited twenty-three hotels but could not trace the cut sheet of The Times."
+   },
+   {
+    "id": "F0192",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0091: Holmes says he has wired to get the name and address from the Official Registry for No. 2704."
+   },
+   {
+    "id": "F0193",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": [
+      "P0091",
+      "P0092"
+     ]
+    },
+    "same_as": null,
+    "note": "The visit is in P0091, but the cabman's name John Clayton is only given in P0092. The cited passages should include P0092."
+   },
+   {
+    "id": "F0194",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0092: 'John Clayton, 3 Turpey Street, the Borough.'"
+   },
+   {
+    "id": "F0195",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0092: 'My cab is out of Shipley's Yard, near Waterloo Station.'"
+   },
+   {
+    "id": "F0196",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0092: Clayton reports that the fare said he was a detective and told him to say nothing to anyone."
+   },
+   {
+    "id": "F0197",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0094: the fare hailed him in Trafalgar Square and offered two guineas to follow all day. P0095 shows the two guineas paid."
+   },
+   {
+    "id": "F0198",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "The fare had Clayton wait near the Northumberland Hotel, then follow Henry Baskerville and Dr. Mortimer, first by cab and later on foot.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0094: they followed the gentlemen's cab first, and only later the gentlemen walked and were followed on foot."
+   },
+   {
+    "id": "F0199",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0093: Clayton reports the fare gave his name as Mr. Sherlock Holmes."
+   },
+   {
+    "id": "F0200",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0095: at Waterloo the fare says 'you have been driving Mr. Sherlock Holmes' and goes into the station."
+   },
+   {
+    "id": "F0201",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0095: Clayton describes the fare as about forty, middle height, square-cut black beard, pale face."
+   },
+   {
+    "id": "F0202",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0096: Holmes reasons that the spy learned he was tracking the cab and sent back a misleading message."
+   },
+   {
+    "id": "F0203",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0096: Holmes says 'I've been checkmated in London' and is not easy about sending Watson."
+   },
+   {
+    "id": "Etheophilus_johnson",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new character, not shown to be the same as any existing entity. The porter says the Johnson in the register is a coal-owner, not the lawyer Holmes knew."
+   },
+   {
+    "id": "Emrs_oldmore",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new character, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Ehigh_lodge_alton",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new place, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Ejames_desmond",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new character, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Epaddington_station",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new place, not shown to be the same as any existing entity. Waterloo Station and Baker Street are different places."
+   },
+   {
+    "id": "Ejohn_clayton",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new character, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Eshipleys_yard",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new place, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Etrafalgar_square",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new place, not shown to be the same as any existing entity in the registry."
+   },
+   {
+    "id": "Ebearded_spy",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "This is a new character, not shown to be the same as any existing entity in the registry."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 65.7,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 29136,
+  "cache_read_input_tokens": 16689,
+  "output_tokens": 19037,
+  "thinking_tokens": 6705,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.01551299,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

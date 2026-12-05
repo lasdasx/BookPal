@@ -1,0 +1,790 @@
+{
+ "chapter": 7,
+ "model": "sonnet",
+ "input_sha256": "5e460716b55a60d1b97a8ca3c9fea89d4c4ad8698e0897ae5fbfa125e8657fce",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0047",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Stapleton offers to introduce his sister; she is later identified as Miss Stapleton."
+   },
+   {
+    "id": "R0048",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0123."
+   },
+   {
+    "id": "R0049",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0138."
+   },
+   {
+    "id": "R0050",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mutual friend Mortimer."
+   },
+   {
+    "id": "R0051",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0136."
+   },
+   {
+    "id": "R0052",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0130."
+   },
+   {
+    "id": "R0053",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0143."
+   },
+   {
+    "id": "F0247",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0118."
+   },
+   {
+    "id": "F0248",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0118."
+   },
+   {
+    "id": "F0249",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0118."
+   },
+   {
+    "id": "F0250",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Narrator states he lied."
+   },
+   {
+    "id": "F0251",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0119."
+   },
+   {
+    "id": "F0252",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0119."
+   },
+   {
+    "id": "F0253",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0120."
+   },
+   {
+    "id": "F0254",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0120."
+   },
+   {
+    "id": "F0255",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0120."
+   },
+   {
+    "id": "F0256",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0122."
+   },
+   {
+    "id": "F0257",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0122."
+   },
+   {
+    "id": "F0258",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0123."
+   },
+   {
+    "id": "F0259",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0124."
+   },
+   {
+    "id": "F0260",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0125."
+   },
+   {
+    "id": "F0261",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0125."
+   },
+   {
+    "id": "F0262",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0125."
+   },
+   {
+    "id": "F0263",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0126."
+   },
+   {
+    "id": "F0264",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0126."
+   },
+   {
+    "id": "F0265",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0129."
+   },
+   {
+    "id": "F0266",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0129-P0130."
+   },
+   {
+    "id": "F0267",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0130."
+   },
+   {
+    "id": "F0268",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0131."
+   },
+   {
+    "id": "F0269",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0132."
+   },
+   {
+    "id": "F0270",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0134."
+   },
+   {
+    "id": "F0271",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0135."
+   },
+   {
+    "id": "F0272",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0136."
+   },
+   {
+    "id": "F0273",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0136."
+   },
+   {
+    "id": "F0274",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0137."
+   },
+   {
+    "id": "F0275",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0138."
+   },
+   {
+    "id": "F0276",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0139."
+   },
+   {
+    "id": "F0277",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0140."
+   },
+   {
+    "id": "F0278",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0140."
+   },
+   {
+    "id": "F0279",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0141-P0142."
+   },
+   {
+    "id": "F0280",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0142."
+   },
+   {
+    "id": "F0281",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0143."
+   },
+   {
+    "id": "F0282",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0143."
+   },
+   {
+    "id": "F0283",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0144."
+   },
+   {
+    "id": "F0284",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0144."
+   },
+   {
+    "id": "F0285",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0144."
+   },
+   {
+    "id": "F0286",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0144."
+   },
+   {
+    "id": "Ejames_postmaster_son",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "James is a new character; the text does not identify him with any existing entity."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 39.4,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 22576,
+  "cache_read_input_tokens": 18714,
+  "output_tokens": 7161,
+  "thinking_tokens": 1006,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.1637934,
+  "model_ids": [
+   "claude-sonnet-5-5"
+  ]
+ }
+}

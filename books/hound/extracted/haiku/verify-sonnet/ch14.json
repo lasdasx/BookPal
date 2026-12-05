@@ -1,0 +1,558 @@
+{
+ "chapter": 14,
+ "model": "sonnet",
+ "input_sha256": "7b17e4f9779bd02b30d020af9aedae2b8749e107fe7dd31cc115797c2b9a7419",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0081",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mrs. Stapleton says he kept his hound there."
+   },
+   {
+    "id": "R0082",
+    "verdict": "corrected",
+    "correction": {
+     "type": "fled toward",
+     "from": "mr_stapleton",
+     "to": "mire_island_tin_mine",
+     "passage": "P0315",
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "He fled toward the island but never reached it."
+   },
+   {
+    "id": "R0083",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Sir Henry lay in a fever under Mortimer's care."
+   },
+   {
+    "id": "F0506",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0507",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0508",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0509",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0510",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "Sir Henry came out of the fog along the path, glancing over his shoulders, and passed close to Holmes, Watson and Lestrade.",
+     "kind": "event",
+     "claimed_by": null,
+     "passages": [
+      "P0302"
+     ]
+    },
+    "same_as": null,
+    "note": "The man they awaited was Sir Henry; Stapleton was in the house."
+   },
+   {
+    "id": "F0511",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "A huge black hound leapt out of the fog and chased Sir Henry along the track, then sprang upon him, hurled him down and worried at his throat.",
+     "kind": "event",
+     "claimed_by": null,
+     "passages": [
+      "P0303",
+      "P0304",
+      "P0305"
+     ]
+    },
+    "same_as": null,
+    "note": "The hound followed Sir Henry's footsteps, not Stapleton's."
+   },
+   {
+    "id": "F0512",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0513",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0514",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0515",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0516",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0517",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0518",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0519",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0520",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0521",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0522",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "Stapleton kept an old tin mine on an island in the heart of the Grimpen Mire as a refuge, where he also kept the hound.",
+     "kind": "claim",
+     "claimed_by": "miss_stapleton",
+     "passages": [
+      "P0311"
+     ]
+    },
+    "same_as": null,
+    "note": "Only Mrs. Stapleton's assertion at this point."
+   },
+   {
+    "id": "F0523",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0524",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0525",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0526",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0527",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0528",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0529",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Narrator presents it as the likely outcome."
+   },
+   {
+    "id": "F0530",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0531",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0532",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0533",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0534",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   },
+   {
+    "id": "F0535",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": ""
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 34.4,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 20382,
+  "cache_read_input_tokens": 16898,
+  "output_tokens": 5968,
+  "thinking_tokens": 1208,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.1429058,
+  "model_ids": [
+   "claude-sonnet-5-5"
+  ]
+ }
+}

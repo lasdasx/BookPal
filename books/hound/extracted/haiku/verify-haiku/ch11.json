@@ -1,0 +1,726 @@
+{
+ "chapter": 11,
+ "model": "haiku",
+ "input_sha256": "5c4f90f9102490ae1854a2cb8cb935e8ba4224d1a6c6bb09f769a15c958235df",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0069",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0223: Laura says she has nothing in common with her father and his friends are not hers."
+   },
+   {
+    "id": "R0070",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0227: 'Yes, I did write it.'"
+   },
+   {
+    "id": "R0071",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0243: 'This was certainly where the man lived.'"
+   },
+   {
+    "id": "R0072",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0239: Frankland watches the urchin through his telescope."
+   },
+   {
+    "id": "F0395",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0222: Sir Henry left behind; Watson drives off to Coombe Tracey the day after the discovery."
+   },
+   {
+    "id": "F0396",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0222: Remington typewriter; rooms well appointed."
+   },
+   {
+    "id": "F0397",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0223: 'I owe him nothing, and his friends are not mine.'"
+   },
+   {
+    "id": "F0398",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0223: Sir Charles and other kind hearts kept her from starving."
+   },
+   {
+    "id": "F0399",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0225: wrote once or twice, met him once or twice."
+   },
+   {
+    "id": "F0400",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0225: Stapleton named as kind neighbour through whom Sir Charles learned of her affairs."
+   },
+   {
+    "id": "F0401",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0225: narrator knew Sir Charles made Stapleton his almoner on several occasions."
+   },
+   {
+    "id": "F0402",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0226-P0227: she first says 'certainly not', then admits writing after the quoted passage."
+   },
+   {
+    "id": "F0403",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0226: the quoted text, which Watson later calls the postscript (P0229)."
+   },
+   {
+    "id": "F0404",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0227: 'I wished him to help me... I never went.'"
+   },
+   {
+    "id": "F0405",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0227-P0228: 'Something intervened'; 'That is a private matter.'"
+   },
+   {
+    "id": "F0406",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0229: persecution by a husband she abhors; money needed for freedom."
+   },
+   {
+    "id": "F0407",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0230: 'I received help in the interval from another source.'"
+   },
+   {
+    "id": "F0408",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0230: she saw his death in the paper next morning."
+   },
+   {
+    "id": "F0409",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0231: a trap would be needed and would be noticed; Watson thinks she is probably telling the truth."
+   },
+   {
+    "id": "F0410",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0231: 'something was being held back from me.'"
+   },
+   {
+    "id": "F0411",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0232: 'Holmes had missed him in London.'"
+   },
+   {
+    "id": "F0412",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0232: search starts from the Black Tor and explores every hut."
+   },
+   {
+    "id": "F0413",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0233: Frankland at his gate; Watson sends Perkins and the wagonette home."
+   },
+   {
+    "id": "F0414",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0233: message to Sir Henry that he would walk over in time for dinner."
+   },
+   {
+    "id": "F0415",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0234: Frankland's claimed right of way and closed wood."
+   },
+   {
+    "id": "F0416",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0235: Frankland v. Morland, cost £200, verdict won."
+   },
+   {
+    "id": "F0417",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0235: County Constabulary has not afforded him protection."
+   },
+   {
+    "id": "F0418",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0237: sees a child with food every day; food goes to the convict."
+   },
+   {
+    "id": "F0419",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "Watson believes the boy Frankland watches is the boy Barrymore said supplies the convict with food.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0237 supports the boy-to-Barrymore link, but says nothing about Coombe Tracey, so that detail is dropped."
+   },
+   {
+    "id": "F0420",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0238: 'the son of one of the moorland shepherds taking out his father's dinner.'"
+   },
+   {
+    "id": "F0421",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0238: stony hill is no shepherd's station; 'I have seen the boy again and again.'"
+   },
+   {
+    "id": "F0422",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0239: small ragged urchin with bundle vanishes over the hill."
+   },
+   {
+    "id": "F0423",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0240: secrecy bound; 'Nothing would induce me to help the police'; Watson strikes off toward the stony hill."
+   },
+   {
+    "id": "F0424",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0241: a cleft with a circle of stone huts; one retains enough roof."
+   },
+   {
+    "id": "F0425",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0242: hand on revolver; 'The place was empty.'"
+   },
+   {
+    "id": "F0426",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0243: blankets in waterproof, grate, utensils, tins, pannikin, half-full bottle."
+   },
+   {
+    "id": "F0427",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0243: loaf, tinned tongue, two tins of peaches."
+   },
+   {
+    "id": "F0428",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0243: pencilled note 'Dr. Watson has gone to Coombe Tracey.'"
+   },
+   {
+    "id": "F0429",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0244: 'he had set an agent—the boy, perhaps—upon my track.'"
+   },
+   {
+    "id": "F0430",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0244: 'Was he our malignant enemy, or was he by chance our guardian angel?'"
+   },
+   {
+    "id": "F0431",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0245: sits in the dark recess with the pistol cocked, waiting."
+   },
+   {
+    "id": "F0432",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0245: shadow across the opening; 'my dear Watson'."
+   },
+   {
+    "id": "Estone_hut",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": "stone_hut",
+    "note": "Same place as the stone hut on the hillside named in R0071 (stone_hut), where the stranger lives (P0241-P0243)."
+   },
+   {
+    "id": "Efood_boy",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": "food_boy",
+    "note": "Same character as 'The food-carrying boy' (food_boy in R0072), first appearing at P0237."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 41.2,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 18066,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 10944,
+  "thinking_tokens": 6157,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0090854,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

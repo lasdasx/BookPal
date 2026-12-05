@@ -1,0 +1,678 @@
+{
+ "chapter": 12,
+ "model": "haiku",
+ "input_sha256": "d473ffc822eb0a42ce1f472f5d0febbd655b0a659fb8a86baeca18ca41205867",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0073",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes calls the hut his 'occasional retreat' in P0247."
+   },
+   {
+    "id": "R0074",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0251: Cartwright has 'seen after my simple wants' and given Holmes extra eyes, so he is Holmes's helper."
+   },
+   {
+    "id": "R0075",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0253: Holmes states the lady passing as Miss Stapleton is Stapleton's wife."
+   },
+   {
+    "id": "F0433",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0246 shows Holmes sitting on a stone outside the hut; P0249 shows Watson had believed him in Baker Street."
+   },
+   {
+    "id": "F0434",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0249: Holmes says 'That was what I wished you to think' about Baker Street."
+   },
+   {
+    "id": "F0435",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0247: 'my occasional retreat'."
+   },
+   {
+    "id": "F0436",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0248: Watson saw Holmes on the night of the convict hunt, and Watson confirms 'Yes, I saw you then.'"
+   },
+   {
+    "id": "F0437",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0251 states Cartwright brought supplies and sees to Holmes's simple wants."
+   },
+   {
+    "id": "F0438",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0248: 'your boy had been observed' and Holmes's guess about 'the old gentleman with the telescope'; Cartwright is named as the boy's brought-up supplies. The link is implied, not stated outright."
+   },
+   {
+    "id": "F0439",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0252: Watson told Holmes of his conversation with the lady."
+   },
+   {
+    "id": "F0440",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says 'a close intimacy exists between this lady and the man Stapleton'; they meet and write."
+   },
+   {
+    "id": "F0441",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes claims the lady passing as Miss Stapleton is his wife."
+   },
+   {
+    "id": "F0442",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0255: 'He was once a schoolmaster in the north of England.'"
+   },
+   {
+    "id": "F0443",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0255: a school came to grief and its owner disappeared with his wife."
+   },
+   {
+    "id": "F0444",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0256: a projected divorce, and she 'counted no doubt upon becoming his wife'."
+   },
+   {
+    "id": "F0445",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0254: 'it is he who dogged us in London?' 'So I read the riddle.'"
+   },
+   {
+    "id": "F0446",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0254: 'the warning—it must have come from her!' 'Exactly.'"
+   },
+   {
+    "id": "F0447",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0257: 'It is murder, Watson—refined, cold-blooded, deliberate murder.'"
+   },
+   {
+    "id": "F0448",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0257: 'Another day—two at the most—and I have my case complete.'"
+   },
+   {
+    "id": "F0449",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0257-P0259 describe the scream and the two running towards it."
+   },
+   {
+    "id": "F0450",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0260: a prostrate man at a sheer cliff among rocks, with a crushed skull."
+   },
+   {
+    "id": "F0451",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0260-P0261: the body is taken for Sir Henry from the ruddy tweed suit."
+   },
+   {
+    "id": "F0452",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0264: 'It was indeed the same face... the face of Selden, the criminal.'"
+   },
+   {
+    "id": "F0453",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0268: Holmes says he 'appears to have broken his neck by falling over these rocks'; the narration of P0260 supports the fall."
+   },
+   {
+    "id": "F0454",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0265: 'Boots, shirt, cap—it was all Sir Henry's.'"
+   },
+   {
+    "id": "F0455",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0265: Watson says Barrymore 'had passed it on in order to help Selden in his escape.'"
+   },
+   {
+    "id": "F0456",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0265: Holmes says the hound 'has been laid on from some article of Sir Henry's—the boot... in all probability'."
+   },
+   {
+    "id": "F0457",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0266: Watson says 'Stapleton would not let it go unless he had reason to think that Sir Henry would be there.'"
+   },
+   {
+    "id": "F0458",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0267: Stapleton approaches, stoops over the body, and asks 'Not... our friend Sir Henry?'"
+   },
+   {
+    "id": "F0459",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0268: 'I heard a cry also. That was what brought me out. I was uneasy about Sir Henry.'"
+   },
+   {
+    "id": "F0460",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0268: 'Because I had suggested that he should come over.' The same-day timing is implied by 'When he did not come I was surprised.'"
+   },
+   {
+    "id": "F0461",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0269: Watson answers Stapleton's question: 'I have no doubt that anxiety and exposure have driven him off his head.'"
+   },
+   {
+    "id": "F0462",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0269: Stapleton tells Holmes 'We have been expecting you in these parts since Dr. Watson came down.'"
+   },
+   {
+    "id": "F0463",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0270: 'I will take an unpleasant remembrance back to London with me tomorrow.'"
+   },
+   {
+    "id": "F0464",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "Stapleton proposed carrying the body to Merripit House but then declined that, because it would frighten his sister; instead he suggested putting something over the face, and Holmes and Watson left the body covered on the slope and walked back to Baskerville Hall, resisting Stapleton's offer of hospitality.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0270: Stapleton only 'would suggest carrying this poor fellow to my house' and then withdrew it; the offer was not made. The rest of the event is supported."
+   },
+   {
+    "id": "F0465",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0272: 'We could prove nothing against him.'"
+   },
+   {
+    "id": "F0466",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0273: 'We never saw the hound... we could not prove that it was running upon this man's trail.'"
+   },
+   {
+    "id": "F0467",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0273: 'I have my own plan as well... I hope before the day is past to have the upper hand at last.'"
+   },
+   {
+    "id": "F0468",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0274: 'Say nothing of the hound to Sir Henry.'"
+   },
+   {
+    "id": "F0469",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0274: Sir Henry is 'engaged... to dine with these people' and Watson says 'And so am I.'"
+   },
+   {
+    "id": "SR0047",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0253: Holmes states 'The lady who has passed here as Miss Stapleton is in reality his wife' and 'the lady is his wife and not his sister.'"
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 35.8,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 18557,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 9718,
+  "thinking_tokens": 4876,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0085706,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

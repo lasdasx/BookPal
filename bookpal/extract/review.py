@@ -1,6 +1,7 @@
 """Score extraction runs against books/<slug>/checks.json and compare their size and token use.
 
   bookpal review hound haiku sonnet-medium
+  bookpal review hound haiku haiku@verified
 """
 
 import json
@@ -26,8 +27,10 @@ def item_texts(reg: dict) -> dict[str, list[tuple[int, str, str]]]:
 
 
 def score(book: Book, run: str) -> dict:
-    run_dir = book.dir / "extracted" / run
-    reg = json.loads((run_dir / "registry.json").read_text())
+    # "haiku" scores the raw registry; "haiku@verified" scores the verified one.
+    name, _, variant = run.partition("@")
+    run_dir = book.dir / "extracted" / name
+    reg = json.loads((run_dir / ("registry.verified.json" if variant == "verified" else "registry.json")).read_text())
     data = json.loads(book.passages_path.read_text())
     chapter_end = {c["n"]: c["last_passage"] for c in data["chapters"]}
     outputs = sorted(run_dir.glob("ch*.json"))

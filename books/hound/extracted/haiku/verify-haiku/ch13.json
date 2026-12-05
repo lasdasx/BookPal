@@ -1,0 +1,726 @@
+{
+ "chapter": 13,
+ "model": "haiku",
+ "input_sha256": "f300f70034d35d22ee036d9162a500772eaa5ee96765cd33cad7d4722b678036",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0076",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0293 says Lestrade and Holmes first worked together and Lestrade once scorned the reasoner's theories, implying former colleagues."
+   },
+   {
+    "id": "R0077",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0280 presents the Cavalier portrait as the wicked Hugo Baskerville."
+   },
+   {
+    "id": "R0078",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0290: Laura says Stapleton offered her marriage on condition of a divorce."
+   },
+   {
+    "id": "R0079",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0289: Holmes identifies the Vandeleurs, whom Stapleton is shown to be, as having kept St. Oliver's private school."
+   },
+   {
+    "id": "R0080",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0289: the Vandeleur wife, passing as Miss Stapleton, kept the school with her husband."
+   },
+   {
+    "id": "F0470",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0275: Holmes arrives without luggage and they explain the affair over a belated supper. 'Unannounced' is a slight extrapolation but the core event is shown."
+   },
+   {
+    "id": "F0471",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0275: Watson had the unpleasant duty of breaking the news to Barrymore and his wife."
+   },
+   {
+    "id": "F0472",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0275: she wept bitterly and remembered him as the little wilful boy of her girlhood who clung to her hand. 'Nursed' is an inference but close to the text."
+   },
+   {
+    "id": "F0473",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0276: Sir Henry says he had a message from Stapleton asking him over to Merripit House."
+   },
+   {
+    "id": "F0474",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0284: Holmes understands Sir Henry is engaged to dine with the Stapletons tonight."
+   },
+   {
+    "id": "F0475",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0283: Holmes says he sent a report from Grimpen to Princetown about Selden's death."
+   },
+   {
+    "id": "F0476",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0283: Holmes promises none of them will be troubled in the matter."
+   },
+   {
+    "id": "F0477",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0280: the name and the date 1647 are on the back of the canvas."
+   },
+   {
+    "id": "F0478",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0281: Holmes stands on a chair, arms curved over the hat and ringlets, and the face of Stapleton appears."
+   },
+   {
+    "id": "F0479",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0282: Holmes says 'The fellow is a Baskerville—that is evident.'"
+   },
+   {
+    "id": "F0480",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0282: 'With designs upon the succession.' 'Exactly.'"
+   },
+   {
+    "id": "F0481",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0282: 'before tomorrow night he will be fluttering in our net'."
+   },
+   {
+    "id": "F0482",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0286: Watson recalls Holmes told Stapleton the night before that his visit would terminate next day."
+   },
+   {
+    "id": "F0483",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0285-P0286: stay at the Hall, drive to Merripit House, send the trap back, walk home by the straight path."
+   },
+   {
+    "id": "F0484",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "Holmes and Watson left Sir Henry at Baskerville Hall and drove in to Coombe Tracey, where they dispatched the trap.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The text shows them driving to Coombe Tracey and dispatching the trap there; it does not show them travelling toward London, and they went to Mrs. Lyons's office instead."
+   },
+   {
+    "id": "F0485",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0285: Watson will leave his things as a pledge that he will come back."
+   },
+   {
+    "id": "F0486",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0287: Cartwright is told to take the train to town and wire Sir Henry to send the pocketbook by registered post to Baker Street."
+   },
+   {
+    "id": "F0487",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0287: Watson narrates that Holmes's plan is to make the Stapletons think they are gone while returning at the critical moment."
+   },
+   {
+    "id": "F0488",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0287: Lestrade's telegram says he is coming down with an unsigned warrant and will arrive at five-forty, in answer to Holmes's wire."
+   },
+   {
+    "id": "F0489",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0287: 'He is the best of the professionals, I think.'"
+   },
+   {
+    "id": "F0490",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0288-P0289: Holmes interviews Mrs. Laura Lyons in her office and tells her the woman passing as Miss Stapleton is his wife."
+   },
+   {
+    "id": "F0491",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0288: 'We regard this case as one of murder, and the evidence may implicate... Stapleton... as well' his wife."
+   },
+   {
+    "id": "F0492",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0289: Holmes presents a photograph indorsed 'Mr. and Mrs. Vandeleur'."
+   },
+   {
+    "id": "F0493",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0289: three written descriptions by trustworthy witnesses say the Vandeleurs kept St. Oliver's school four years ago, in York."
+   },
+   {
+    "id": "F0494",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0290: Laura says he offered marriage on condition she get a divorce; this is her claim."
+   },
+   {
+    "id": "F0495",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0290: Laura says 'He has lied to me, the villain, in every conceivable way' and she was a tool."
+   },
+   {
+    "id": "F0496",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0290: 'I never dreamed of any harm to the old gentleman'."
+   },
+   {
+    "id": "F0497",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0291: 'He dictated it.'"
+   },
+   {
+    "id": "F0498",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0291: Stapleton dissuaded her from keeping the appointment, and she confirms it."
+   },
+   {
+    "id": "F0499",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0292: 'He made me swear...' He frightened her into silence by saying she would be suspected."
+   },
+   {
+    "id": "F0500",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0292: asked 'But you had your suspicions?', she answers 'I knew him'."
+   },
+   {
+    "id": "F0501",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0292: Holmes says 'You have had him in your power and he knew it, and yet you are alive.'"
+   },
+   {
+    "id": "F0502",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0293: the express comes in, and the three shake hands at the station."
+   },
+   {
+    "id": "F0503",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0293: Lestrade's reverential gaze, and the narrator recalls his earlier scorn for the reasoner's theories."
+   },
+   {
+    "id": "F0504",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0293: 'I shall be very much surprised if it is not clear enough before we go to bed this night.'"
+   },
+   {
+    "id": "F0505",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0294: Holmes proposes dinner, then taking Lestrade out onto Dartmoor that night."
+   },
+   {
+    "id": "Elestrade",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Lestrade is not in the existing entity registry, so this is not a duplicate of an existing entity under another name. Dropped under the E-item rule."
+   },
+   {
+    "id": "Est_olivers_school",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "St. Oliver's private school is not in the existing registry and the text does not identify it with any listed entity. Dropped under the E-item rule."
+   },
+   {
+    "id": "Ehugo_baskerville_portrait",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The portrait is not in the existing registry and is not identified with any listed entity. Dropped under the E-item rule."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 38.5,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16079,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 10609,
+  "thinking_tokens": 5389,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0085205,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

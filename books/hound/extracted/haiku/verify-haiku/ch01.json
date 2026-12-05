@@ -1,0 +1,406 @@
+{
+ "chapter": 1,
+ "model": "haiku",
+ "input_sha256": "36ede970bb62ffc0e8afd161d274970f7977ec493b7757001510a69065f55636",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0001",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0010: Holmes says 'this is my friend Dr. Watson.'"
+   },
+   {
+    "id": "R0002",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007 Medical Directory: house-surgeon at Charing Cross Hospital 1882-1884."
+   },
+   {
+    "id": "R0003",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007: 'Mortimer, James, M.R.C.S., 1882, Grimpen, Dartmoor, Devon.'"
+   },
+   {
+    "id": "R0004",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007: Medical Officer for the parishes of Grimpen, Thorsley, and High Barrow."
+   },
+   {
+    "id": "R0005",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0008: the dog is found at the door with 'the ring of its owner', and it carries Mortimer's stick behind his master."
+   },
+   {
+    "id": "R0006",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0009: Mortimer runs to the stick with joy and says he would not lose it for the world; P0001 engraves it to him."
+   },
+   {
+    "id": "R0007",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0012: 'I came to you, Mr. Holmes'; P0013 asks Holmes for help with the problem."
+   },
+   {
+    "id": "F0001",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0001 gives the engraving and the 1884 date."
+   },
+   {
+    "id": "F0002",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0012: 'called here last night and again today'."
+   },
+   {
+    "id": "F0003",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0001: stick left behind the night before; P0007: 'after waiting an hour in your room'."
+   },
+   {
+    "id": "F0004",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says 'The man is certainly a country practitioner. And he walks a good deal.' (P0004)."
+   },
+   {
+    "id": "F0005",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes's inference in P0005 that the presentation came when Mortimer withdrew from the hospital to start a practice."
+   },
+   {
+    "id": "F0006",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes's reasoning in P0006: he could not have been on the staff, so he was a house-surgeon or house-physician."
+   },
+   {
+    "id": "F0007",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes describes him in P0006 as 'a young fellow under thirty, amiable, unambitious, absent-minded'."
+   },
+   {
+    "id": "F0008",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0008: Holmes says the dog has carried the stick behind its master and is a curly-haired spaniel."
+   },
+   {
+    "id": "F0009",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0008: 'I see the dog himself on our very door-step'."
+   },
+   {
+    "id": "F0010",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007: Medical Directory entry 'Mortimer, James, M.R.C.S., 1882, Grimpen, Dartmoor, Devon.'"
+   },
+   {
+    "id": "F0011",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007: 'House-surgeon, from 1882 to 1884, at Charing Cross Hospital.'"
+   },
+   {
+    "id": "F0012",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0007: 'Medical Officer for the parishes of Grimpen, Thorsley, and High Barrow.'"
+   },
+   {
+    "id": "F0013",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0010: Mortimer says 'I married, and so left the hospital, and with it all hopes of a consulting practice.'"
+   },
+   {
+    "id": "F0014",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0009: very tall, thin, gold-rimmed glasses, long back already bowed, young."
+   },
+   {
+    "id": "F0015",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0012: 'I came to you, Mr. Holmes, because I recognized that I am myself an unpractical man ... serious and extraordinary problem.'"
+   },
+   {
+    "id": "F0016",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0012: 'the second highest expert in Europe'; P0013: 'it is acknowledged that you stand alone' as a practical man of affairs."
+   },
+   {
+    "id": "F0017",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0008: Holmes tells Watson 'He is a professional brother of yours'."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 17.9,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 11164,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4744,
+  "thinking_tokens": 1906,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.004605,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

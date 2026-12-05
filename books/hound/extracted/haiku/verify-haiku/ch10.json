@@ -1,0 +1,710 @@
+{
+ "chapter": 10,
+ "model": "haiku",
+ "input_sha256": "9f459a80c120328ae5eed72eb018747c21f32d3c61d9489d09d7440a96f5aabf",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0062",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: Mortimer says Laura is Frankland's daughter."
+   },
+   {
+    "id": "R0063",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: she married an artist named Lyons."
+   },
+   {
+    "id": "R0064",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: 'she lives in Coombe Tracey'."
+   },
+   {
+    "id": "R0065",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0215: 'Stapleton did for one' (helped her earn a living)."
+   },
+   {
+    "id": "R0066",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0215: 'Sir Charles for another'."
+   },
+   {
+    "id": "R0067",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0215: 'I gave a trifle myself'."
+   },
+   {
+    "id": "R0068",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0207: Barrymore confides the secret about Sir Charles's letter to Henry."
+   },
+   {
+    "id": "F0364",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0206: Henry says he cannot give the man up; the matter is ended."
+   },
+   {
+    "id": "F0365",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0205: Barrymore says Selden will be on his way to South America in a few days."
+   },
+   {
+    "id": "F0366",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0206: Henry says 'we are aiding and abetting a felony'."
+   },
+   {
+    "id": "F0367",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": "claim",
+     "claimed_by": "barrymore",
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0207 is Barrymore's own assertion ('It was to meet a woman'), so it should be a claim, not an event."
+   },
+   {
+    "id": "F0368",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0207: 'Her initials were L. L.'"
+   },
+   {
+    "id": "F0369",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0207: only one letter that morning, from Coombe Tracey, in a woman's hand."
+   },
+   {
+    "id": "F0370",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0208: Mrs. Barrymore found the burned letter with the postscript about the gate at ten."
+   },
+   {
+    "id": "F0371",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0208: postscript 'signed the initials L. L.'"
+   },
+   {
+    "id": "F0372",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0208: 'it crumbled all to bits after we moved it'."
+   },
+   {
+    "id": "F0373",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0207, P0209: Barrymore kept it quiet; 'you thought it might injure his reputation?'"
+   },
+   {
+    "id": "F0374",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0210: Watson says 'Let Holmes know all about it at once'."
+   },
+   {
+    "id": "F0375",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0211: Holmes is busy; 'his blackmailing case is absorbing all his faculties'."
+   },
+   {
+    "id": "F0376",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0212: Watson climbed the black tor and found no trace of the watcher."
+   },
+   {
+    "id": "F0377",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0213: the spaniel wandered onto the moor and never came back."
+   },
+   {
+    "id": "F0378",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: Mortimer's statement about Laura Lyons."
+   },
+   {
+    "id": "F0379",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: married an artist named Lyons who deserted her."
+   },
+   {
+    "id": "F0380",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0214: Frankland refused to have anything to do with her after she married without consent."
+   },
+   {
+    "id": "F0381",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0215: Frankland allows a pittance; his affairs are considerably involved."
+   },
+   {
+    "id": "F0382",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0215: Stapleton, Sir Charles and Mortimer helped; typewriting business."
+   },
+   {
+    "id": "F0383",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0216: Mortimer stayed to dinner and played écarté with the baronet."
+   },
+   {
+    "id": "F0384",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": "claim",
+     "claimed_by": "barrymore",
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0216 supports the food-left-out account, but it is Barrymore's own report, so it should be a claim."
+   },
+   {
+    "id": "F0385",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0217: Selden told Barrymore of another man, in hiding, not a convict."
+   },
+   {
+    "id": "F0386",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0218: 'There's foul play somewhere, and there's black villainy brewing'."
+   },
+   {
+    "id": "F0387",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "The stranger on the moor lives in the old stone huts on the hillside, and a lad who works for him brings him his food; Barrymore guesses the lad fetches it from Coombe Tracey.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0219: the lad brings food is stated, but Coombe Tracey is only Barrymore's guess ('I dare say')."
+   },
+   {
+    "id": "F0388",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0219: 'A kind of gentleman he was... what he was doing he could not make out'."
+   },
+   {
+    "id": "F0389",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0203: Barrymore was left behind and could not have followed."
+   },
+   {
+    "id": "F0390",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0203: far taller than Stapleton, far thinner than Frankland."
+   },
+   {
+    "id": "F0391",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0203: 'A stranger then is still dogging us... We have never shaken him off.'"
+   },
+   {
+    "id": "F0392",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0203: 'He is silent and distrait' since the sound upon the moor."
+   },
+   {
+    "id": "F0393",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0201: 'Twice I have with my own ears heard the sound'."
+   },
+   {
+    "id": "F0394",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0201: a spectral hound is not to be believed; Watson trusts common sense."
+   },
+   {
+    "id": "Elaura_lyons",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity named Laura Lyons, Mrs. Lyons, or L. L. in the registry, so there is no duplicate to merge with."
+   },
+   {
+    "id": "Emr_lyons",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity matches Mr. Lyons in the registry."
+   },
+   {
+    "id": "Ecoombe_tracey",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing place matches Coombe Tracey in the registry."
+   },
+   {
+    "id": "Emoor_stranger",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity matches the stranger on the moor in the registry."
+   },
+   {
+    "id": "Eblack_tor",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing place matches the black tor in the registry."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 36.7,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 15962,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 9936,
+  "thinking_tokens": 5236,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.0081606,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

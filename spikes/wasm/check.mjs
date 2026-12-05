@@ -110,6 +110,23 @@ if (args[0] === "--scale") {
   process.exit(0);
 }
 
+if (args[0] === "--time") {
+  const t0 = performance.now();
+  const snap = JSON.parse(readFileSync(args[1], "utf8"));
+  const t1 = performance.now();
+  const db = new RelateDb();
+  load(db, snap);
+  const t2 = performance.now();
+  const n = run(db, "MATCH (n) RETURN count(n) AS n")[0].n, m = run(db, "MATCH ()-[r]->() RETURN count(r) AS n")[0].n;
+  const t3 = performance.now();
+  const rels = run(db, `MATCH (a:Entity)-[r:RELATED_TO]-(o:Entity) WHERE a.name CONTAINS 'Stapleton' AND ${GATE}
+                        RETURN a.name AS a, r.type AS t, o.name AS o`, { b: 200 });
+  const t4 = performance.now();
+  console.log(`real snapshot: parse ${(t1 - t0).toFixed(0)} ms, load ${(t2 - t1).toFixed(0)} ms -> ${n} nodes, ${m} rels; ` +
+              `gated query ${(t4 - t3).toFixed(0)} ms, ${rels.length} rows; rss ${(process.memoryUsage().rss / 2 ** 20).toFixed(0)} MB`);
+  process.exit(0);
+}
+
 const snap = JSON.parse(readFileSync(args[0], "utf8"));
 const db = new RelateDb();
 check("W1. load snapshot into in-memory RelateDb", () => {

@@ -1,0 +1,694 @@
+{
+ "chapter": 4,
+ "model": "haiku",
+ "input_sha256": "45c5f2ae27c7e6d85bb57142aaffdb578f314eb494f86d89b882f32bf3bf17ed",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0031",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": "P0054",
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The address 'Sir Henry Baskerville, Northumberland Hotel' is in P0054. P0068 only mentions 'my hotel' and does not name it."
+   },
+   {
+    "id": "R0032",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The letter is addressed to Sir Henry Baskerville (P0054)."
+   },
+   {
+    "id": "R0033",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Wilson says Cartwright is still with the messenger office (P0075)."
+   },
+   {
+    "id": "R0034",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Wilson is the manager of the district messenger office (P0074)."
+   },
+   {
+    "id": "R0035",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says he helped Wilson in a little case (P0074)."
+   },
+   {
+    "id": "F0129",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Described in P0053."
+   },
+   {
+    "id": "F0130",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The letter is addressed to him at the Northumberland Hotel (P0054), and he refers to 'my hotel' (P0068)."
+   },
+   {
+    "id": "F0131",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0054 gives the Charing Cross post-mark, the preceding evening's posting date, and the letter reaching him that morning."
+   },
+   {
+    "id": "F0132",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mortimer says 'No, I had been staying with a friend' (P0054)."
+   },
+   {
+    "id": "F0133",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The sentence and the inked word 'moor' are shown in P0055."
+   },
+   {
+    "id": "F0134",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes identifies the Times leader, and the 'keep away' and 'from the' pieces are confirmed in one piece (P0056, P0058)."
+   },
+   {
+    "id": "F0135",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes asserts nail-scissors and gum (P0059, P0060)."
+   },
+   {
+    "id": "F0136",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes's deduction in P0061."
+   },
+   {
+    "id": "F0137",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes's deduction in P0062."
+   },
+   {
+    "id": "F0138",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": "claim",
+     "claimed_by": "henry_baskerville",
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Only Henry's own statement that he spent nearly all his time in the States and Canada (P0064). It is his assertion, not an established fact."
+   },
+   {
+    "id": "F0139",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry says one of his boots was taken from outside his door (P0064)."
+   },
+   {
+    "id": "F0140",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry says he bought the boots the night before in the Strand and never wore them (P0064, P0065)."
+   },
+   {
+    "id": "F0141",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry says 'Dr. Mortimer here went round with me' on the shopping day before (P0065)."
+   },
+   {
+    "id": "F0142",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": "claim",
+     "claimed_by": "henry_baskerville",
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry's own statement ('I've heard of the hound ever since I was in the nursery', P0066), so it is his assertion rather than a fact."
+   },
+   {
+    "id": "F0143",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Mortimer says the letter shows someone knows more than they do about the moor (P0067)."
+   },
+   {
+    "id": "F0144",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says the sender is not ill-disposed since they warn of danger (P0067)."
+   },
+   {
+    "id": "F0145",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry says the letter may aim to scare him away (P0067)."
+   },
+   {
+    "id": "F0146",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry says 'my answer is fixed' and that nothing will stop him going (P0068)."
+   },
+   {
+    "id": "F0147",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Henry asks for a quiet hour and invites them to lunch at two (P0068, P0069)."
+   },
+   {
+    "id": "F0148",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes and Watson follow along Oxford Street and down Regent Street (P0070)."
+   },
+   {
+    "id": "F0149",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The cab with a bearded man halts, follows, then speeds off down Regent Street (P0070)."
+   },
+   {
+    "id": "F0150",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says Baskerville has been closely shadowed since he came to town (P0071)."
+   },
+   {
+    "id": "F0151",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says he is conscious of power and design, unsure if benevolent or malevolent (P0072)."
+   },
+   {
+    "id": "F0152",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'No. 2704 is our man' (P0073)."
+   },
+   {
+    "id": "F0153",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes says the beard was probably false (P0074)."
+   },
+   {
+    "id": "F0154",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes plans to find the cabman's identity by wire and sends Cartwright to the hotels (P0075, P0076)."
+   },
+   {
+    "id": "F0155",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Wilson says 'You saved my good name' (P0074)."
+   },
+   {
+    "id": "F0156",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "'A lad of fourteen' (P0075)."
+   },
+   {
+    "id": "F0157",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Holmes gives Cartwright the list of twenty-three hotels near Charing Cross (P0075, P0076)."
+   },
+   {
+    "id": "Enorthumberland_hotel",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "Not shown to be the same as any existing entity in the registry; no existing entity matches it."
+   },
+   {
+    "id": "Ethreatening_letter",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as the letter."
+   },
+   {
+    "id": "Ethe_times",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as The Times."
+   },
+   {
+    "id": "Emissing_tan_boot",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as the missing boot."
+   },
+   {
+    "id": "Ehansom_cab_2704",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as the cab."
+   },
+   {
+    "id": "Edistrict_messenger_office",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as the messenger office."
+   },
+   {
+    "id": "Ewilson",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as Wilson."
+   },
+   {
+    "id": "Ecartwright",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is shown to be the same as Cartwright."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 34.8,
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 16197,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 9099,
+  "thinking_tokens": 4467,
+  "num_turns": 2,
+  "equivalent_api_usd": 0.007789099999999999,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}

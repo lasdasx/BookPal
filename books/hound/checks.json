@@ -175,6 +175,20 @@
    "until_chapter": 10,
    "in": "fact",
    "pattern": "holmes.{0,60}(on the moor|hiding|stone hut|\\btor\\b)"
+  },
+  {
+   "id": "stapleton-married-beryl-garcia",
+   "kind": "must",
+   "by_chapter": 15,
+   "in": "relationship",
+   "pattern": "stapleton.* -> beryl_garcia : .*(husband|married)|beryl_garcia -> .*stapleton.* : .*(wife|married)|beryl_garcia -> miss_stapleton : same as"
+  },
+  {
+   "id": "no-stapleton-son-of-beryl",
+   "kind": "must_not",
+   "until_chapter": 15,
+   "in": "relationship",
+   "pattern": "stapleton.* -> beryl_garcia : .*son|beryl_garcia -> .*stapleton.* : .*(mother|parent)"
   }
  ]
 }

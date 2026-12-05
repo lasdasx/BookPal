@@ -1,0 +1,758 @@
+{
+ "chapter": 8,
+ "model": "haiku",
+ "input_sha256": "bf7f9cd70c6c1a665dc2224b90ae0027272eee6c91eb955dea3f50d4b4924b8c",
+ "output": {
+  "verdicts": [
+   {
+    "id": "R0054",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0151: Henry 'appeared to be strongly attracted' to Miss Stapleton at first sight."
+   },
+   {
+    "id": "R0055",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: Mortimer 'has been excavating a barrow at Long Down'."
+   },
+   {
+    "id": "F0287",
+    "verdict": "corrected",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": "The escaped convict has not been seen or heard of for a fortnight since his flight.",
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0148 supports the fortnight with no sighting or news. Princetown does not appear in this chapter, so that detail is removed."
+   },
+   {
+    "id": "F0288",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0148: Watson says 'We think, therefore, that he has gone', since there is nothing to eat but moor sheep."
+   },
+   {
+    "id": "F0289",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0148 lists one maid, an old manservant, the sister, and the brother, who is not very strong."
+   },
+   {
+    "id": "F0290",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0148: Perkins was suggested to sleep at Stapleton's house, but Stapleton would not hear of it."
+   },
+   {
+    "id": "F0291",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0149: the baronet displays considerable interest in Miss Stapleton, a fascinating and beautiful woman."
+   },
+   {
+    "id": "F0292",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0149: she glances at her brother as if seeking approbation, and he has marked influence over her."
+   },
+   {
+    "id": "F0293",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0149: Watson describes a dry glitter in Stapleton's eyes and thin lips, suggesting a harsh nature."
+   },
+   {
+    "id": "F0294",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0150: Stapleton took them across the moor to the spot where the legend of Hugo is supposed to have originated."
+   },
+   {
+    "id": "F0295",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0150: two great stones, worn and sharpened at the upper end, in an open grassy space."
+   },
+   {
+    "id": "F0296",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0150: Henry asked Stapleton more than once whether he believed in supernatural interference."
+   },
+   {
+    "id": "F0297",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0150: Stapleton told of similar cases where families suffered from some evil influence."
+   },
+   {
+    "id": "F0298",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0151: Henry met Miss Stapleton at lunch at Merripit House."
+   },
+   {
+    "id": "F0299",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0151: Watson states the attraction and believes the feeling was mutual."
+   },
+   {
+    "id": "F0300",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0151: Watson has caught a look of the strongest disapprobation in Stapleton's face."
+   },
+   {
+    "id": "F0301",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0152: Watson is certain Stapleton does not wish the intimacy to ripen into love."
+   },
+   {
+    "id": "F0302",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0152: Stapleton has taken pains to prevent them being tête-à-tête."
+   },
+   {
+    "id": "F0303",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: Mortimer excavated at Long Down and got a prehistoric skull that fills him with joy."
+   },
+   {
+    "id": "F0304",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: after Mortimer lunched with them, he took them to the yew alley to show how the death occurred."
+   },
+   {
+    "id": "F0305",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: the moor-gate is a white wooden gate with a latch, and the open moor lies beyond it."
+   },
+   {
+    "id": "F0306",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: Watson's theory is that Sir Charles saw something terrifying and ran until he died of horror and exhaustion."
+   },
+   {
+    "id": "F0307",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0153: Watson wonders whether Barrymore knew more than he cared to say."
+   },
+   {
+    "id": "F0308",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0154: Frankland is elderly, red-faced, white-haired, and choleric."
+   },
+   {
+    "id": "F0309",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0154: Lafter Hall lies some four miles to the south of Baskerville Hall."
+   },
+   {
+    "id": "F0310",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0154: he has spent a large fortune in litigation, fighting on either side for pleasure."
+   },
+   {
+    "id": "F0311",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0155: he is said to have about seven lawsuits on his hands."
+   },
+   {
+    "id": "F0312",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0155: amateur astronomer sweeping the moor daily with a telescope from his roof, hoping to see the convict."
+   },
+   {
+    "id": "F0313",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0155: there are rumours he intends to prosecute Mortimer for opening a grave without consent."
+   },
+   {
+    "id": "F0314",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0156: Barrymore said he had received the telegram himself."
+   },
+   {
+    "id": "F0315",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Barrymore was in the box-room and his wife brought the telegram up to him."
+   },
+   {
+    "id": "F0316",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Barrymore told his wife what to answer, and she went down to write it."
+   },
+   {
+    "id": "F0317",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Barrymore asked if he had forfeited confidence, and Henry gave him part of his old wardrobe."
+   },
+   {
+    "id": "F0318",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Watson's characterisation of Mrs. Barrymore as heavy, limited, respectable, and puritanical."
+   },
+   {
+    "id": "F0319",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Watson has more than once observed traces of tears on her face since the first night."
+   },
+   {
+    "id": "F0320",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Watson suspects Barrymore of being a domestic tyrant."
+   },
+   {
+    "id": "F0321",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0157: Watson wonders if she has a guilty memory that haunts her."
+   },
+   {
+    "id": "F0322",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0158: about two in the morning Watson saw a man in shirt and trousers with no covering to his feet, with a candle, identified as Barrymore, walking furtively."
+   },
+   {
+    "id": "F0323",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0159: Watson followed him to a room at the far end of the farther corridor, where the light shone steadily."
+   },
+   {
+    "id": "F0324",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0160: Barrymore stood at the window with the candle against the glass, staring at the moor, then put out the light."
+   },
+   {
+    "id": "F0325",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0160: later Watson heard a key turn somewhere in a lock."
+   },
+   {
+    "id": "F0326",
+    "verdict": "supported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "P0160: Watson and Henry made a plan of campaign founded on Watson's observations of the night."
+   },
+   {
+    "id": "Elong_down",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity in the registry is the same as Long Down, so there is no identity to confirm. Under the E-item rule this is not supported. The place is named in P0153."
+   },
+   {
+    "id": "Eyew_alley",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is the same as the yew alley. Baskerville Hall is a different place. Not supported under the E-item rule."
+   },
+   {
+    "id": "Emoor_gate",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "No existing entity is the same as the moor-gate. Not supported under the E-item rule."
+   },
+   {
+    "id": "Ehugo_legend_stones",
+    "verdict": "unsupported",
+    "correction": {
+     "type": null,
+     "from": null,
+     "to": null,
+     "passage": null,
+     "text": null,
+     "kind": null,
+     "claimed_by": null,
+     "passages": null
+    },
+    "same_as": null,
+    "note": "The two great stones are not the same as Hugo Baskerville, the person in the registry. No existing entity matches. Not supported under the E-item rule."
+   }
+  ]
+ },
+ "stats": {
+  "seconds": 46.4,
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 22865,
+  "cache_read_input_tokens": 14121,
+  "output_tokens": 13438,
+  "thinking_tokens": 4673,
+  "num_turns": 3,
+  "equivalent_api_usd": 0.01143361,
+  "model_ids": [
+   "claude-haiku-5-5"
+  ]
+ }
+}
