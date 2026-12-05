@@ -1296,7 +1296,8 @@
    "revealed_at": 85,
    "mentions": [
     85,
-    86
+    86,
+    97
    ],
    "alias_revealed_at": {}
   },
@@ -6117,7 +6118,9 @@
    "id": "F0207",
    "kind": "claim",
    "text": "Holmes says Mr. James Desmond is an elderly gentleman of very amiable disposition and can be eliminated from calculations.",
-   "about": [],
+   "about": [
+    "james_desmond"
+   ],
    "passages": [
     "P0097"
    ],
@@ -12137,14 +12140,19 @@
    "source": "verifier"
   }
  ],
- "problems": [
+ "problems": [],
+ "resolved": [
   {
    "chapter": 6,
-   "problem": "mention refers to unknown entity 'mr_james_desmond'"
+   "id": "mr_james_desmond",
+   "resolved_to": "james_desmond",
+   "in": "mention"
   },
   {
    "chapter": 6,
-   "problem": "fact refers to unknown entity 'mr_james_desmond'"
+   "id": "mr_james_desmond",
+   "resolved_to": "james_desmond",
+   "in": "fact"
   }
  ],
  "verification": [

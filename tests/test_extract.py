@@ -58,6 +58,30 @@ def test_unknown_entities_are_dropped_and_logged():
     assert any("moriarty" in p["problem"] for p in reg["problems"])
 
 
+def test_unknown_id_resolves_to_the_one_entity_with_that_name():
+    reg = extract.merge(extract.empty_registry(), chapter_out(
+        new_entities=[ent("desmond", "P0001", aliases=["Mr. James Desmond"]), ent("holmes", "P0001")],
+    ), chapter=1, order=ORDER)
+    later = extract.merge(reg, chapter_out(
+        mentions=[{"entity": "mr_james_desmond", "passages": ["P0005"]}],
+        facts=[{"kind": "claim", "text": "Holmes rules him out.", "about": ["mr_james_desmond", "desmond"],
+                "passages": ["P0005"], "claimed_by": "holmes"}],
+    ), chapter=2, order=ORDER)
+    assert later["entities"]["desmond"]["mentions"] == [5]
+    assert later["facts"][0]["about"] == ["desmond"]
+    assert later["problems"] == []
+    assert later["resolved"][0] == {"chapter": 2, "id": "mr_james_desmond", "resolved_to": "desmond", "in": "mention"}
+
+
+def test_ambiguous_unknown_id_stays_a_problem():
+    reg = extract.merge(extract.empty_registry(), chapter_out(
+        new_entities=[ent("henry", "P0001", aliases=["the baronet"]), ent("charles", "P0001", aliases=["the baronet"])],
+        relationships=[{"from": "the_baronet", "to": "henry", "type": "met", "passage": "P0002"}],
+    ), chapter=1, order=ORDER)
+    assert reg["relationships"] == []
+    assert any("matches several" in p["problem"] for p in reg["problems"])
+
+
 def test_registry_text_hides_superseded_items():
     reg = extract.merge(extract.empty_registry(), chapter_out(
         new_entities=[ent("stapleton", "P0010"), ent("beryl", "P0012")],

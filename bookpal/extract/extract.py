@@ -53,7 +53,12 @@ def chapter_schema(passage_ids: list[str]) -> dict:
 # ---------------------------------------------------------------- registry
 
 def empty_registry() -> dict:
-    return {"entities": {}, "relationships": [], "facts": [], "identities": [], "problems": []}
+    return {"entities": {}, "relationships": [], "facts": [], "identities": [], "problems": [], "resolved": []}
+
+
+def normalise(name: str) -> str:
+    """'Mr. James Desmond' and 'mr_james_desmond' both become 'mr james desmond'."""
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", name.lower()).split())
 
 
 def registry_text(reg: dict) -> str:
@@ -92,33 +97,47 @@ def merge(reg: dict, out: dict, chapter: int, order: dict[str, int]) -> dict:
                              "revealed_at": order[e["passage"]], "mentions": [], "alias_revealed_at": {}}
 
     def known(eid, what):
+        """The entity id `eid` stands for, or None. An id the registry lacks is matched against every
+        entity's name and aliases ('mr_james_desmond' -> the entity with alias 'Mr. James Desmond');
+        it resolves only when exactly one entity matches."""
         if eid in ents:
-            return True
-        problem(f"{what} refers to unknown entity {eid!r}")
-        return False
+            return eid
+        matches = {e["id"] for e in ents.values()
+                   if normalise(eid) in {normalise(n) for n in [e["name"], *e["aliases"]]}}
+        if len(matches) == 1:
+            (match,) = matches
+            reg["resolved"].append({"chapter": chapter, "id": eid, "resolved_to": match, "in": what})
+            return match
+        problem(f"{what} refers to unknown entity {eid!r}"
+                + (f" (matches several: {', '.join(sorted(matches))})" if matches else ""))
+        return None
 
     for a in out["new_aliases"]:
-        if known(a["entity"], "alias") and a["alias"] not in ents[a["entity"]]["aliases"]:
-            ents[a["entity"]]["aliases"].append(a["alias"])
-            ents[a["entity"]]["alias_revealed_at"][a["alias"]] = order[a["passage"]]
+        eid = known(a["entity"], "alias")
+        if eid and a["alias"] not in ents[eid]["aliases"]:
+            ents[eid]["aliases"].append(a["alias"])
+            ents[eid]["alias_revealed_at"][a["alias"]] = order[a["passage"]]
 
     for m in out["mentions"]:
-        if known(m["entity"], "mention"):
-            ents[m["entity"]]["mentions"] = sorted(set(ents[m["entity"]]["mentions"]) | {order[p] for p in m["passages"]})
+        if eid := known(m["entity"], "mention"):
+            ents[eid]["mentions"] = sorted(set(ents[eid]["mentions"]) | {order[p] for p in m["passages"]})
 
     for s in out["same_as"]:
-        if known(s["entity"], "same_as") and known(s["same_as"], "same_as"):
-            reg["identities"].append({**s, "revealed_at": order[s["passage"]], "chapter": chapter})
+        a, b = known(s["entity"], "same_as"), known(s["same_as"], "same_as")
+        if a and b and a != b:
+            reg["identities"].append({**s, "entity": a, "same_as": b, "revealed_at": order[s["passage"]],
+                                      "chapter": chapter})
 
     for r in out["relationships"]:
-        if known(r["from"], "relationship") and known(r["to"], "relationship"):
-            reg["relationships"].append({"id": f"R{len(reg['relationships']) + 1:04d}", "from": r["from"], "to": r["to"],
+        a, b = known(r["from"], "relationship"), known(r["to"], "relationship")
+        if a and b:
+            reg["relationships"].append({"id": f"R{len(reg['relationships']) + 1:04d}", "from": a, "to": b,
                                          "type": r["type"], "passage": r["passage"], "revealed_at": order[r["passage"]],
                                          "superseded_at": None, "chapter": chapter})
 
     for f in out["facts"]:
-        about = [a for a in f["about"] if known(a, "fact")]
-        claimed_by = f["claimed_by"] if f["claimed_by"] and known(f["claimed_by"], "claimed_by") else None
+        about = list(dict.fromkeys(eid for a in f["about"] if (eid := known(a, "fact"))))
+        claimed_by = known(f["claimed_by"], "claimed_by") if f["claimed_by"] else None
         if f["kind"] == "claim" and not claimed_by:
             problem(f"claim without a known claimant: {f['text'][:60]!r}")
         reg["facts"].append({"id": f"F{len(reg['facts']) + 1:04d}", "kind": f["kind"], "text": f["text"], "about": about,
