@@ -371,10 +371,11 @@ def render_map(a: dict) -> str:
 
 # ---------------------------------------------------------------- search
 
-def search(g: Graph, bookmark: int, query: str, k: int = 3) -> dict:
+def search(g: Graph, bookmark: int, query: str, k: int = 3, model=None) -> dict:
+    """`model`: a loaded embedding model to reuse (the MCP server keeps one); loaded here if not given."""
     from bookpal.ingest import embed
 
-    vector = embed.embed_query(embed.model(), query).tolist()
+    vector = embed.embed_query(model or embed.model(), query).tolist()
     rows = g.run("search", bookmark, vector=vector, k=k)
     answer = {"command": "search", **header(g, bookmark), "query": query,
               "passages": [{"score": round(r["score"], 3), "text": r["text"], "revealed_at": r["revealed_at"],

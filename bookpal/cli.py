@@ -12,6 +12,7 @@
   bookpal ask hound recap --chapter 9 [--since-chapter 7]
   bookpal ask hound map --passage 250
   bookpal ask hound search "a light on the moor" --chapter 9
+  bookpal mcp hound --chapter 9           spoiler-free MCP server (stdio), bookmark fixed at start
 """
 
 import argparse
@@ -118,6 +119,12 @@ def cmd_ask(args: argparse.Namespace) -> None:
     print(json.dumps(answer, ensure_ascii=False, indent=1) if args.json else render(answer))
 
 
+def cmd_mcp(args: argparse.Namespace) -> None:
+    from bookpal import mcp_server
+
+    mcp_server.run(get_book(args.book), chapter=args.chapter, passage=args.passage)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bookpal")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -183,6 +190,13 @@ def main() -> None:
     q.add_argument("query")
     q.add_argument("-k", type=positive_int, default=3, help="how many passages (default 3)")
     p.set_defaults(func=cmd_ask)
+
+    p = sub.add_parser("mcp", help="bookmark-gated MCP server over stdio: an agent that cannot spoil the book")
+    p.add_argument("book", choices=sorted(CATALOG))
+    where = p.add_mutually_exclusive_group(required=True)
+    where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
+    where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
+    p.set_defaults(func=cmd_mcp)
 
     args = parser.parse_args()
     args.func(args)
