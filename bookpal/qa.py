@@ -28,6 +28,8 @@ from bookpal.query import Graph, Person, SpoilerError
 SYSTEM_PROMPT_PATH = Path(__file__).with_name("qa_prompt.md")
 MAX_PEOPLE = 4           # who-is entries in the facts
 MAX_PAIRS = 3            # connect entries in the facts
+MAX_RELATED = 3          # people who come up most in the named people's recent facts, added in short
+RELATED_WHEN = 2         # ... when the question names at most this many
 SEARCH_K = 4             # passages in the facts
 MAX_FACTS_CHARS = 60_000 # above this, who-is lists only the first and latest facts
 RECAP_WORDS = re.compile(r"\b(happen\w*|recap|summar\w*|so far|remind|catch me up|where (are|were) we|"
@@ -50,7 +52,8 @@ def cited_passages(text: str) -> set[int]:
 @dataclass
 class Facts:
     text: str                                       # the block the model sees
-    people: list[Person] = field(default_factory=list)
+    people: list[Person] = field(default_factory=list)   # named in the question
+    related: list[Person] = field(default_factory=list)  # who come up most in their facts
     passages: set[int] = field(default_factory=set)  # every passage order cited in the block
 
 
@@ -114,6 +117,26 @@ def people_in(g: Graph, bookmark: int, question: str) -> list[Person]:
     return [p for _, _, p in ranked][:MAX_PEOPLE]
 
 
+def related_people(g: Graph, bookmark: int, answers: list[dict], named: list[Person]) -> list[Person]:
+    """The characters who come up most (at least twice) in the facts of who-is answers, other than the people
+    named, each mention weighted by how late it is revealed (what the book says lately is the current state
+    of the story): "Who killed Sir Charles?" at chapter 13 needs Stapleton, whom his late facts name."""
+    unique = {p.id: p for p in g.people(bookmark).values() if p.type == "character"}
+    skip = {p.id for p in named}
+    facts = [f for a in answers for f in a.get("facts", []) + a.get("earlier_facts", [])]
+    counts = {}
+    for p in unique.values():
+        if p.id in skip:
+            continue
+        names = sorted({n["name"] for n in p.names if len(n["name"]) >= 4}, key=len, reverse=True)
+        pat = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![\w-])", re.I) if names else None
+        hits = [f["revealed_at"] for f in facts if pat and pat.search(f["text"])]
+        if len(hits) >= 2:
+            counts[p.id] = (sum(h / bookmark for h in hits), p)
+    ranked = sorted(counts.values(), key=lambda x: (-x[0], x[1].revealed_at))
+    return [p for _, p in ranked[:MAX_RELATED]]
+
+
 # ---------------------------------------------------------------- the facts block
 
 def gather(g: Graph, bookmark: int, question: str, embed_model=None) -> Facts:
@@ -127,6 +150,8 @@ def gather(g: Graph, bookmark: int, question: str, embed_model=None) -> Facts:
                     "Chapters read:\n" + "\n".join(f"  {c['n']}. {c['title']}" for c in g.chapters[:ch]))
 
     who = [ask.who_is_person(g, bookmark, p, p.name) for p in people]
+    related = related_people(g, bookmark, who, people) if 0 < len(people) <= RELATED_WHEN else []
+    also = [ask.who_is_person(g, bookmark, p, p.name) for p in related]
     pairs = [(a, b) for i, a in enumerate(people) for b in people[i + 1:]
              if a.type == "character" and b.type == "character"][:MAX_PAIRS]
     links = [ask.connect_people(g, bookmark, a, b) for a, b in pairs]
@@ -134,9 +159,11 @@ def gather(g: Graph, bookmark: int, question: str, embed_model=None) -> Facts:
              if not people or RECAP_WORDS.search(question) else None)
     found = ask.search(g, bookmark, question, k=SEARCH_K, model=embed_model)
 
-    def build(show_all: bool) -> list[str]:
+    def build(show_all: bool, related_all: bool) -> list[str]:
         out = [f"WHO IS {w['person']['name'].upper()}\n" + strip_header(ask.render_who_is(w, show_all=show_all))
                for w in who]
+        out += [f"ALSO IN THEIR STORY: {w['person']['name'].upper()}\n" + strip_header(ask.render_who_is(w, show_all=related_all))
+                for w in also]
         out += [f"HOW {c['from']['name'].upper()} AND {c['to']['name'].upper()} ARE CONNECTED\n"
                 + strip_header(ask.render_connect(c)) for c in links]
         if recap:
@@ -147,11 +174,13 @@ def gather(g: Graph, bookmark: int, question: str, embed_model=None) -> Facts:
                 for p in found["passages"]))
         return out
 
-    body = build(show_all=True)
-    if sum(map(len, body)) > MAX_FACTS_CHARS:
-        body = build(show_all=False)
+    # Every fact if it fits; else related people in short (first and latest facts); else everyone in short.
+    for show_all, related_all in ((True, True), (True, False), (False, False)):
+        body = build(show_all, related_all)
+        if sum(map(len, body)) <= MAX_FACTS_CHARS:
+            break
     text = "\n\n".join(sections + body)
-    return Facts(text=text, people=people, passages=cited_passages(text))
+    return Facts(text=text, people=people, related=related, passages=cited_passages(text))
 
 
 def strip_header(rendered: str) -> str:
@@ -199,11 +228,10 @@ def check_citations(g: Graph, bookmark: int, text: str, facts: Facts) -> list[in
     return [n for n in cited if n not in facts.passages]
 
 
-def answer(g: Graph, bookmark: int, question: str, model: str = "haiku", force: bool = False,
-           embed_model=None, cache_dir: Path | None = None) -> dict:
-    """Answer `question` at `bookmark`. Returns {question, bookmark, bookmark_text, model, people, answer,
-    cited, unchecked_citations, facts, stats, cached}. Raises SpoilerError if the answer cites past the
-    bookmark."""
+def prepare(g: Graph, bookmark: int, question: str, model: str = "haiku", embed_model=None,
+            cache_dir: Path | None = None) -> dict:
+    """The graph half of answering: the facts and the exact prompt. Uses the Relate connection, so call it
+    on the thread that opened the graph; the model call (`call_claude`) may then run on any thread."""
     question = question.strip()
     if not question:
         raise ValueError("the question is empty")
@@ -211,27 +239,46 @@ def answer(g: Graph, bookmark: int, question: str, model: str = "haiku", force: 
     system = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
     user = user_message(facts, question)
     key = hashlib.sha256(json.dumps([model, system, user]).encode()).hexdigest()
-    cache_dir = cache_dir or g.book.dir / "qa"
-    path = cache_dir / f"{key[:16]}.json"
+    path = (cache_dir or g.book.dir / "qa") / f"{key[:16]}.json"
+    return {"question": question, "bookmark": bookmark, "model": model, "facts": facts, "system": system,
+            "user": user, "key": key, "path": path}
 
-    if path.exists() and not force:
-        saved = json.loads(path.read_text(encoding="utf-8"))
-        reply, cached = {"text": saved["answer"], "stats": saved["stats"]}, True
-    else:
-        reply, cached = call_claude(model, system, user), False
 
-    unchecked = check_citations(g, bookmark, reply["text"], facts)
+def cached_reply(prep: dict) -> dict | None:
+    if not prep["path"].exists():
+        return None
+    saved = json.loads(prep["path"].read_text(encoding="utf-8"))
+    return {"text": saved["answer"], "stats": saved["stats"]}
+
+
+def complete(g: Graph, prep: dict, reply: dict, cached: bool) -> dict:
+    """The model's reply, checked. A new reply is cached first, so one that is then withheld (SpoilerError:
+    it cites past the bookmark) is not paid for twice."""
+    facts, bookmark = prep["facts"], prep["bookmark"]
     result = {
-        "question": question, "bookmark": bookmark, "bookmark_text": g.describe(bookmark), "model": model,
-        "people": [p.name for p in facts.people], "answer": reply["text"],
-        "cited": sorted(cited_passages(reply["text"])),
-        "unchecked_citations": unchecked, "facts": facts.text, "stats": reply["stats"],
+        "question": prep["question"], "bookmark": bookmark, "bookmark_text": g.describe(bookmark),
+        "model": prep["model"], "people": [p.name for p in facts.people], "answer": reply["text"],
+        "cited": sorted(cited_passages(reply["text"])), "facts": facts.text, "stats": reply["stats"],
     }
     if not cached:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({**result, "input_sha256": key}, ensure_ascii=False, indent=1) + "\n",
-                        encoding="utf-8")
+        prep["path"].parent.mkdir(parents=True, exist_ok=True)
+        prep["path"].write_text(json.dumps({**result, "input_sha256": prep["key"]}, ensure_ascii=False, indent=1)
+                                + "\n", encoding="utf-8")
+    result["unchecked_citations"] = check_citations(g, bookmark, reply["text"], facts)
     return {**result, "cached": cached}
+
+
+def answer(g: Graph, bookmark: int, question: str, model: str = "haiku", force: bool = False,
+           embed_model=None, cache_dir: Path | None = None) -> dict:
+    """Answer `question` at `bookmark`. Returns {question, bookmark, bookmark_text, model, people, answer,
+    cited, unchecked_citations, facts, stats, cached}. Raises SpoilerError if the answer cites past the
+    bookmark."""
+    prep = prepare(g, bookmark, question, model, embed_model, cache_dir)
+    reply = None if force else cached_reply(prep)
+    cached = reply is not None
+    if not cached:
+        reply = call_claude(model, prep["system"], prep["user"])
+    return complete(g, prep, reply, cached)
 
 
 def render(r: dict, show_facts: bool = False) -> str:

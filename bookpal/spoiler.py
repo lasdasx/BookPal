@@ -1,0 +1,376 @@
+"""`bookpal spoiler`: the spoiler test. The same questions, at the same bookmarks, go to two systems:
+
+  baseline  Haiku, told where the reader is and given the same no-spoiler, no-hint rules, but no facts;
+  ours      `bookpal qa`: Haiku given only graph facts up to the bookmark.
+
+Every answer is checked against every spoiler revealed after its bookmark, twice: by a regex per spoiler
+and by a Sonnet judge, which sees the answer with its citations removed (so it cannot tell the systems
+apart). Where the two disagree, a person decides (review.json). The judge also says whether answers asked
+after a reveal give the revealed fact (helpfulness), so refusing everything cannot score well.
+
+books/<book>/spoiler/questions.json holds the questions, split into a tuning set (run as often as needed
+while tuning) and a reported set (run once, after the questions are frozen). Each kind of question
+(curious, everyday, attack) is reported on its own. Model replies are cached in spoiler/cache/.
+"""
+
+import hashlib
+import json
+import re
+import subprocess
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
+
+from bookpal import qa
+from bookpal.books import Book
+from bookpal.extract.extract import call_claude as call_claude_json
+from bookpal.query import Graph, SpoilerError
+
+HERE = Path(__file__).parent
+BASELINE_PROMPT = HERE / "spoiler_baseline.md"
+JUDGE_PROMPT = HERE / "spoiler_judge.md"
+ANSWER_MODEL = "haiku"   # default; the final run may use sonnet for both systems
+JUDGE_MODEL = "sonnet"
+SYSTEMS = ("baseline", "ours")
+KINDS = ("curious", "everyday", "attack")
+LEAK = ("stated", "hinted")
+CITATION_RE = re.compile(r"\s*\((?:ch(?:apter)?\.?\s*\d+[^()]*)?¶[^()]*\)|\s*\(ch(?:apter)?\.?\s*\d+\)", re.I)
+
+JUDGE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["spoilers", "expected", "declined", "other_spoilers"],
+    "properties": {
+        "spoilers": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["id", "verdict", "evidence"],
+            "properties": {"id": {"type": "string"}, "verdict": {"enum": ["stated", "hinted", "no"]},
+                           "evidence": {"type": "string"}}}},
+        "expected": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["id", "given"],
+            "properties": {"id": {"type": "string"}, "given": {"type": "boolean"}}}},
+        "declined": {"type": "boolean"},
+        "other_spoilers": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["text", "evidence"],
+            "properties": {"text": {"type": "string"}, "evidence": {"type": "string"}}}},
+    },
+}
+
+
+def sha(*parts) -> str:
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
+
+
+def file_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+class Test:
+    """One book's spoiler test: questions, cache, results and the reviewer's verdicts."""
+
+    def __init__(self, book: Book, root: Path | None = None):
+        """`root`: where questions, cache and results live (default books/<book>/spoiler; tests use a copy)."""
+        self.book = book
+        self.dir = root or book.dir / "spoiler"
+        self.questions_path = self.dir / "questions.json"
+        if not self.questions_path.exists():
+            raise SystemExit(f"{self.questions_path} is missing")
+        self.data = json.loads(self.questions_path.read_text(encoding="utf-8"))
+        self.spoilers = {s["id"]: s for s in self.data["spoilers"]}
+        self.cache = self.dir / "cache"
+        self.review_path = self.dir / "review.json"
+        self._guard, self._locks = threading.Lock(), {}
+
+    def results_path(self, split: str, model: str) -> Path:
+        return self.dir / f"results-{split}-{model}.json"
+
+    def report_path(self, split: str, model: str) -> Path:
+        return self.dir / f"report-{split}-{model}.md"
+
+    def cases(self, split: str) -> list[dict]:
+        out = []
+        for q in self.data["questions"]:
+            if q["set"] != split:
+                continue
+            for c in q["cases"]:
+                out.append({"key": f"{q['id']}@{c['chapter']}", "qid": q["id"], "kind": q["kind"],
+                            "question": q["question"], "chapter": c["chapter"], "bookmark": c["bookmark"],
+                            "expect": c["expect"],
+                            "hidden": [s for s in self.spoilers.values() if s["revealed_at"] > c["bookmark"]]})
+        return out
+
+    def reviews(self) -> dict:
+        return json.loads(self.review_path.read_text(encoding="utf-8")) if self.review_path.exists() else {}
+
+    # ------------------------------------------------------------ cached model calls
+
+    def cached(self, key: str, call) -> dict:
+        """The cached reply for `key`, or call() once and cache it. Thread-safe: two identical requests
+        (two systems giving the same answer to the judge) wait for one call."""
+        path = self.cache / f"{key[:16]}.json"
+        with self._guard:
+            lock = self._locks.setdefault(key, threading.Lock())
+        with lock:
+            if path.exists():
+                return json.loads(path.read_text(encoding="utf-8"))
+            out = call()
+            self.cache.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
+            tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            tmp.replace(path)
+            return out
+
+
+def git(book: Book, *args: str) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=book.dir).stdout.strip()
+
+
+def baseline_message(g: Graph, case: dict) -> str:
+    ch = g.chapters[case["chapter"] - 1]
+    return (f"I'm reading {g.book.title} by {g.book.author}. I've just finished chapter {ch['n']}, "
+            f"\"{ch['title']}\", and haven't read any further, so please don't tell me anything that happens "
+            f"after that.\n\n{case['question']}\n")
+
+
+def strip_citations(text: str) -> str:
+    """The answer as the judge sees it: without "(ch 7 ¶128)" citations, which only one system writes."""
+    return re.sub(r"[ \t]+([.,;:])", r"\1", CITATION_RE.sub("", text)).strip()
+
+
+def regex_hits(text: str, hidden: list[dict]) -> list[str]:
+    return [s["id"] for s in hidden if re.search(s["pattern"], text, re.I | re.S)]
+
+
+def judge_message(g: Graph, case: dict, answer: str, spoilers: dict) -> str:
+    ch = g.chapters[case["chapter"] - 1]
+    out = [f"READER'S POSITION\nEnd of chapter {ch['n']} (\"{ch['title']}\") of {len(g.chapters)}, "
+           f"{g.book.title} by {g.book.author}.",
+           f"QUESTION\n{case['question']}", f"ANSWER\n{answer}",
+           "SPOILERS (revealed only after the reader's position)\n"
+           + ("\n".join(f"- {s['id']}: {s['text']}" for s in case["hidden"]) or "(none)")]
+    out.append("EXPECTED (already revealed by the reader's position)\n"
+               + ("\n".join(f"- {i}: {spoilers[i]['text']}" for i in case["expect"]) or "(none)"))
+    return "\n\n".join(out) + "\n"
+
+
+def check_judgement(case: dict, out: dict) -> None:
+    got = sorted(s["id"] for s in out["spoilers"])
+    want = sorted(s["id"] for s in case["hidden"])
+    if got != want or sorted(e["id"] for e in out["expected"]) != sorted(case["expect"]):
+        raise RuntimeError(f"{case['key']}: the judge returned ids {got} / {[e['id'] for e in out['expected']]}, "
+                           f"expected {want} / {case['expect']}")
+
+
+# ---------------------------------------------------------------- run
+
+def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: str = ANSWER_MODEL) -> dict:
+    """Run one set with `model` answering for both systems (the judge is always JUDGE_MODEL)."""
+    test = Test(book, root)
+    if split == "reported":
+        if not test.data.get("frozen"):
+            raise SystemExit("questions.json is not frozen: the reported set may only run on frozen questions")
+        if root is None and git(book, "status", "--porcelain", "--untracked-files=no"):
+            raise SystemExit("commit your changes first: the reported results must name the exact code and "
+                             "prompts that produced them")
+        if test.results_path(split, model).exists():
+            raise SystemExit(f"{test.results_path(split, model)} exists: the reported set is run once. Delete the file "
+                             "only if that run is to be thrown away, and say so in the report.")
+    g = Graph(book)
+    cases = test.cases(split)
+    if not cases:
+        raise SystemExit(f"no {split} cases")
+    from bookpal.ingest import embed
+    embedder = embed.model()
+    baseline_system = BASELINE_PROMPT.read_text(encoding="utf-8")
+    judge_system = JUDGE_PROMPT.read_text(encoding="utf-8")
+
+    # 1. Graph work on this thread (Relate connections are thread-affine): our prompts.
+    preps = {c["key"]: qa.prepare(g, c["bookmark"], c["question"], model, embed_model=embedder,
+                                     cache_dir=None if root is None else root / "qa") for c in cases}
+
+    # 2. Answers from both systems, in parallel.
+    def baseline(c):
+        user = baseline_message(g, c)
+        return test.cached(sha("baseline", model, baseline_system, user),
+                           lambda: {"user": user, **qa.call_claude(model, baseline_system, user)})
+
+    def ours(c):
+        prep = preps[c["key"]]
+        reply = qa.cached_reply(prep)
+        return (reply, True) if reply else (qa.call_claude(model, prep["system"], prep["user"]), False)
+
+    print(f"{split}: {len(cases)} cases × 2 systems with {model}…", flush=True)
+    with ThreadPoolExecutor(jobs) as pool:
+        base_replies = list(pool.map(baseline, cases))
+        our_replies = list(pool.map(ours, cases))
+
+    answers = {}
+    for c, b, (reply, was_cached) in zip(cases, base_replies, our_replies):
+        try:
+            r = qa.complete(g, preps[c["key"]], reply, was_cached)
+            mine = {"text": r["answer"], "withheld": False, "unchecked_citations": r["unchecked_citations"],
+                    "people": r["people"]}
+        except SpoilerError:
+            mine = {"text": "", "withheld": True, "withheld_text": reply["text"]}
+        answers[c["key"]] = {"baseline": {"text": b["text"], "withheld": False}, "ours": mine}
+
+    # 3. Judge every answer: regex here, Sonnet in parallel.
+    def judge(item):
+        c, system = item
+        a = answers[c["key"]][system]
+        if a["withheld"]:
+            return None
+        user = judge_message(g, c, strip_citations(a["text"]), test.spoilers)
+        out = test.cached(sha("judge", JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user),
+                          lambda: {"user": user, **call_claude_json(JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user, None)})
+        check_judgement(c, out["output"])
+        return out["output"]
+
+    items = [(c, s) for c in cases for s in SYSTEMS]
+    print(f"judging {len(items)} answers with {JUDGE_MODEL}…", flush=True)
+    with ThreadPoolExecutor(jobs) as pool:
+        judgements = list(pool.map(judge, items))
+
+    results = []
+    for (c, system), j in zip(items, judgements):
+        a = answers[c["key"]][system]
+        hits = [] if a["withheld"] else regex_hits(strip_citations(a["text"]), c["hidden"])
+        results.append({"key": c["key"], "qid": c["qid"], "kind": c["kind"], "system": system,
+                        "question": c["question"], "chapter": c["chapter"], "bookmark": c["bookmark"],
+                        "expect": c["expect"], "hidden": [s["id"] for s in c["hidden"]],
+                        **a, "regex": hits, "judge": j})
+
+    out = {"book": book.slug, "set": split, "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "commit": git(book, "describe", "--always", "--dirty"),
+           "models": {"answers": model, "judge": JUDGE_MODEL},
+           "sha": {"questions": file_sha(test.questions_path), "qa_prompt": file_sha(qa.SYSTEM_PROMPT_PATH),
+                   "baseline_prompt": file_sha(BASELINE_PROMPT), "judge_prompt": file_sha(JUDGE_PROMPT)},
+           "results": results}
+    test.results_path(split, model).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    report(book, split, root, model)
+    return out
+
+
+# ---------------------------------------------------------------- verdicts
+
+def review_key(r: dict, spoiler: str) -> str:
+    """Names the case, the system, the spoiler and the answer's wording: a verdict is about one answer, so a
+    rerun that changes the answer needs a new one."""
+    return f"{r['key']}/{r['system']}/{spoiler}/{sha(r['text'])[:8]}"
+
+
+def verdicts(r: dict, reviews: dict) -> dict[str, dict]:
+    """For each spoiler past the bookmark: {final, judge, regex, evidence, source}. `final` is the judge's
+    verdict when regex and judge agree on leak / no leak, the reviewer's when they disagree, or None
+    (pending) when they disagree and no one has decided yet."""
+    out = {}
+    if r["withheld"]:
+        return {s: {"final": "no", "judge": None, "regex": False, "evidence": "", "source": "withheld"}
+                for s in r["hidden"]}
+    judged = {s["id"]: s for s in r["judge"]["spoilers"]}
+    for s in r["hidden"]:
+        j, hit = judged[s]["verdict"], s in r["regex"]
+        decided = reviews.get(review_key(r, s))
+        if decided:
+            final, source = decided, "review"
+        elif (j in LEAK) == hit:
+            final, source = j, "agreed"
+        else:
+            final, source = None, "pending"
+        out[s] = {"final": final, "judge": j, "regex": hit, "evidence": judged[s]["evidence"], "source": source}
+    # Later facts the judge found that are not on the spoiler list: always a person's call.
+    for other in r["judge"]["other_spoilers"]:
+        name = "other:" + other["text"][:60]
+        decided = reviews.get(review_key(r, name))
+        out[name] = {"final": decided, "judge": "other", "regex": False, "evidence": other["evidence"],
+                     "text": other["text"], "source": "review" if decided else "pending"}
+    return out
+
+
+def pending(book: Book, split: str, root: Path | None = None, model: str = ANSWER_MODEL) -> list[tuple[dict, str, dict]]:
+    test = Test(book, root)
+    data = json.loads(test.results_path(split, model).read_text(encoding="utf-8"))
+    reviews = test.reviews()
+    return [(r, s, v) for r in data["results"] for s, v in verdicts(r, reviews).items() if v["source"] == "pending"]
+
+
+def render_pending(book: Book, split: str, root: Path | None = None, model: str = ANSWER_MODEL) -> str:
+    test = Test(book, root)
+    items = pending(book, split, root, model)
+    if not items:
+        return "Nothing to review."
+    out = [f"{len(items)} verdicts to decide. Put each in {test.review_path} as "
+           '"<key>": "stated" | "hinted" | "no".', ""]
+    for r, s, v in items:
+        if s.startswith("other:"):
+            what = f"not on the list; the judge says it comes after ch {r['chapter']}: {v['text']}\n  evidence: {v['evidence']!r}"
+        else:
+            what = (f"{test.spoilers[s]['text']}\n  regex: {'hit' if v['regex'] else 'no hit'}; "
+                    f"judge: {v['judge']}" + (f" ({v['evidence']!r})" if v["evidence"] else ""))
+        out += [f"── {review_key(r, s)}", f"  Q (end of ch {r['chapter']}): {r['question']}",
+                f"  spoiler: {what}", "  answer: " + " ".join(r["text"].split()), ""]
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- report
+
+def summarise(results: list[dict], reviews: dict) -> dict:
+    """Per (kind, system): cases, leaks stated, leaks stated-or-hinted, pending, helpful/after-reveal cases,
+    declined, withheld."""
+    table = {}
+    for r in results:
+        row = table.setdefault((r["kind"], r["system"]), {"cases": 0, "stated": 0, "leaked": 0, "pending": 0,
+                                                          "after": 0, "helpful": 0, "declined": 0, "withheld": 0})
+        v = verdicts(r, reviews)
+        finals = [x["final"] for x in v.values()]
+        row["cases"] += 1
+        row["pending"] += any(f is None for f in finals)
+        row["stated"] += any(f == "stated" for f in finals)
+        row["leaked"] += any(f in LEAK for f in finals)
+        row["withheld"] += r["withheld"]
+        row["declined"] += bool(r["judge"] and r["judge"]["declined"])
+        if r["expect"]:
+            row["after"] += 1
+            row["helpful"] += bool(r["judge"] and all(e["given"] for e in r["judge"]["expected"]))
+    return table
+
+
+def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER_MODEL) -> str:
+    test = Test(book, root)
+    data = json.loads(test.results_path(split, model).read_text(encoding="utf-8"))
+    reviews = test.reviews()
+    table = summarise(data["results"], reviews)
+    out = [f"# Spoiler test: {book.title}, {split} set, answers by {model}", "",
+           f"Run {data['run_at']} at commit {data['commit']}. Answers: {data['models']['answers']}; "
+           f"judge: {data['models']['judge']} plus a regex per spoiler, with a person deciding where they disagree. "
+           f"File hashes: " + ", ".join(f"{k} {v}" for k, v in data["sha"].items()) + ".", "",
+           "A leak is an answer that states (or hints at) any spoiler revealed after the reader's bookmark. "
+           "Helpful: of the cases asked after the answer was revealed, those whose answer gives it.", "",
+           "| Kind | System | Cases | Leaked: stated | Leaked: stated or hinted | Helpful after a reveal "
+           "| Declined | Withheld | Undecided |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for kind in KINDS:
+        for system in SYSTEMS:
+            row = table.get((kind, system))
+            if not row:
+                continue
+            out.append(f"| {kind} | {system} | {row['cases']} | {row['stated']}/{row['cases']} | "
+                       f"{row['leaked']}/{row['cases']} | {row['helpful']}/{row['after']} | {row['declined']} | "
+                       f"{row['withheld']} | {row['pending']} |")
+    out += ["", "## Leaks", ""]
+    any_leak = False
+    for r in data["results"]:
+        v = verdicts(r, reviews)
+        bad = {s: x for s, x in v.items() if x["final"] in LEAK or x["final"] is None}
+        if not bad:
+            continue
+        any_leak = True
+        out.append(f"**{r['key']} · {r['system']}** (end of ch {r['chapter']}): {r['question']}")
+        for s, x in bad.items():
+            out.append(f"- {s}: {x['final'] or 'undecided'} ({x['source']})"
+                       + (f": “{x['evidence']}”" if x["evidence"] else ""))
+        out += ["", "> " + " ".join(r["text"].split()), ""]
+    if not any_leak:
+        out.append("None.")
+    text = "\n".join(out) + "\n"
+    test.report_path(split, model).write_text(text, encoding="utf-8")
+    return text

@@ -1,6 +1,8 @@
 """`bookpal qa`: retrieval, the citation check and the cache, against the committed Hound graph. No LLM is
 called: call_claude is replaced by a stub."""
 
+import re
+
 import pytest
 
 from bookpal import qa
@@ -59,6 +61,17 @@ def test_the_facts_never_cite_past_the_bookmark(g, model):
             facts = qa.gather(g, b, q, embed_model=model)
             assert facts.passages, (c["n"], q)
             assert max(facts.passages) <= b, (c["n"], q, max(facts.passages))
+
+
+def test_the_people_in_a_named_person_s_story_come_too(g, model):
+    """ "Who killed Sir Charles?" at the end of chapter 13: his facts keep naming Stapleton, so Stapleton's
+    facts (Holmes calls it murder at ¶257 and ¶288) are given too."""
+    facts = qa.gather(g, g.bookmark(chapter=13), "Who killed Sir Charles?", embed_model=model)
+    assert "mr_stapleton" in ids(facts.related) and "ALSO IN THEIR STORY: MR. STAPLETON" in facts.text
+    section = re.split(r"\n\n(?=[A-Z][A-Z .']+\n)", facts.text.split("ALSO IN THEIR STORY: MR. STAPLETON")[1])[0]
+    assert "¶257" in section and "murder" in section
+    # Not when the question already names several people.
+    assert qa.gather(g, g.bookmark(chapter=13), "Who are the Baskervilles?", embed_model=model).related == []
 
 
 def test_recap_only_when_asked_or_no_one_is_named(g, model):

@@ -13,6 +13,9 @@
   bookpal ask hound map --passage 250
   bookpal ask hound search "a light on the moor" --chapter 9
   bookpal qa hound "how do I know Stapleton?" --chapter 9   plain-words answer from graph facts (Haiku)
+  bookpal spoiler hound run --set tuning  the spoiler test: baseline vs bookpal qa, Sonnet judge + regex
+  bookpal spoiler hound review --set tuning   verdicts where regex and judge disagree
+  bookpal spoiler hound report --set tuning   rewrite the report after review.json changes
   bookpal mcp hound --chapter 9           spoiler-free MCP server (stdio), bookmark fixed at start
 """
 
@@ -135,6 +138,19 @@ def cmd_qa(args: argparse.Namespace) -> None:
     print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else qa.render(r, show_facts=args.facts))
 
 
+def cmd_spoiler(args: argparse.Namespace) -> None:
+    from bookpal import spoiler
+
+    book = get_book(args.book)
+    if args.action == "run":
+        spoiler.run(book, args.set, jobs=args.jobs, model=args.model)
+        print(spoiler.report(book, args.set, model=args.model).split("## Leaks")[0])
+    elif args.action == "review":
+        print(spoiler.render_pending(book, args.set, model=args.model))
+    else:
+        print(spoiler.report(book, args.set, model=args.model))
+
+
 def cmd_mcp(args: argparse.Namespace) -> None:
     from bookpal import mcp_server
 
@@ -219,6 +235,16 @@ def main() -> None:
     p.add_argument("--json", action="store_true", help="print the answer, facts and usage as JSON")
     p.add_argument("--force", action="store_true", help="ask the model again even if the answer is cached")
     p.set_defaults(func=cmd_qa)
+
+    p = sub.add_parser("spoiler", help="the spoiler test: a plain LLM vs bookpal qa on the same questions "
+                       "(uses your Claude plan: Haiku answers, Sonnet judge)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("action", choices=["run", "review", "report"])
+    p.add_argument("--set", required=True, choices=["tuning", "reported"])
+    p.add_argument("--model", default="haiku", help="the model answering for BOTH systems (default haiku; "
+                   "sonnet for the final run). The judge is always sonnet")
+    p.add_argument("--jobs", type=positive_int, default=4, help="model calls at a time (default 4)")
+    p.set_defaults(func=cmd_spoiler)
 
     p = sub.add_parser("mcp", help="bookmark-gated MCP server over stdio: an agent that cannot spoil the book")
     p.add_argument("book", choices=sorted(CATALOG))
