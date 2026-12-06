@@ -13,6 +13,12 @@
 // return the nodes and the links; the caller merges each group of linked nodes into one person.
 
 
+// name: book
+// The book's title and author, for headings.
+MATCH (b:Book)
+RETURN b.slug AS slug, b.title AS title, b.author AS author, b.passages AS passages
+
+
 // name: chapters
 // The book's chapters, for turning a chapter number into a bookmark and a passage into its chapter.
 MATCH (c:Chapter)
@@ -27,7 +33,7 @@ WHERE e.revealed_at <= $bookmark
 RETURN e.id AS id, e.name AS name, e.type AS type, e.revealed_at AS revealed_at,
        [i IN range(0, size(e.aliases) - 1) WHERE e.alias_revealed_at[i] <= $bookmark |
         {name: e.aliases[i], revealed_at: e.alias_revealed_at[i]}] AS aliases
-ORDER BY revealed_at
+ORDER BY revealed_at, id
 
 
 // name: identities
@@ -36,7 +42,7 @@ MATCH (a:Entity)-[s:SAME_AS]->(b:Entity)
 WHERE s.revealed_at <= $bookmark AND a.revealed_at <= $bookmark AND b.revealed_at <= $bookmark
 RETURN {id: a.id, revealed_at: a.revealed_at} AS entity, {id: b.id, revealed_at: b.revealed_at} AS same_as,
        s.revealed_at AS revealed_at, s.passage AS passage
-ORDER BY revealed_at
+ORDER BY revealed_at, entity.id
 
 
 // name: find_name
@@ -72,7 +78,7 @@ WITH e, n, CASE WHEN nn = q THEN 3
 WHERE score > 0
 WITH e, max(score) AS score, collect(n) AS matched
 RETURN e.id AS id, e.name AS name, e.type AS type, e.revealed_at AS revealed_at, score, matched
-ORDER BY score DESC, revealed_at
+ORDER BY score DESC, revealed_at, id
 
 
 // name: facts_about
@@ -91,7 +97,7 @@ RETURN f.id AS id, f.kind AS kind, f.text AS text, f.revealed_at AS revealed_at,
        CASE WHEN f.superseded_at <= $bookmark THEN f.superseded_at END AS superseded_at,
        CASE WHEN c IS NULL THEN null ELSE {id: c.id, revealed_at: c.revealed_at} END AS claimed_by,
        [o IN collect(p.order) | {revealed_at: o}] AS passages
-ORDER BY revealed_at
+ORDER BY revealed_at, id
 
 
 // name: relationships_of
@@ -106,7 +112,7 @@ RETURN r.id AS id,
        r.type AS type, r.revealed_at AS revealed_at,
        CASE WHEN r.superseded_at <= $bookmark THEN r.superseded_at END AS superseded_at,
        r.passage AS passage
-ORDER BY revealed_at
+ORDER BY revealed_at, id
 
 
 // name: connect_paths
@@ -168,7 +174,7 @@ ORDER BY revealed_at, id
 MATCH (e:Character)
 WHERE e.revealed_at > $since AND e.revealed_at <= $bookmark
 RETURN e.id AS id, e.name AS name, e.revealed_at AS revealed_at
-ORDER BY revealed_at
+ORDER BY revealed_at, id
 
 
 // name: recap_new_names
@@ -180,7 +186,7 @@ WITH e, i
 WHERE e.alias_revealed_at[i] > $since AND e.alias_revealed_at[i] <= $bookmark
   AND e.alias_revealed_at[i] > e.revealed_at
 RETURN e.id AS id, e.aliases[i] AS alias, e.alias_revealed_at[i] AS revealed_at
-ORDER BY revealed_at
+ORDER BY revealed_at, id, alias
 
 
 // name: recap_overturned
@@ -205,7 +211,7 @@ WHERE r.revealed_at <= $bookmark AND (r.superseded_at IS NULL OR r.superseded_at
   AND a.revealed_at <= $bookmark AND b.revealed_at <= $bookmark
 RETURN r.id AS id, {id: a.id, revealed_at: a.revealed_at} AS from, {id: b.id, revealed_at: b.revealed_at} AS to,
        r.type AS type, r.revealed_at AS revealed_at
-ORDER BY revealed_at
+ORDER BY revealed_at, id
 
 
 // name: search
@@ -215,4 +221,17 @@ WHERE p.order <= $bookmark
 WITH p, vector.similarity.cosine(p.embedding, vector($vector, 384, FLOAT32)) AS score
 RETURN p.id AS id, p.order AS revealed_at, p.chapter AS chapter, p.text AS text, score
 ORDER BY score DESC
+LIMIT $k
+
+
+// name: keyword_search
+// Passages up to the bookmark that contain every one of $words (lower case, straight apostrophes),
+// the most occurrences first. A plain text search, for the browser viewer, which has no embedding model.
+MATCH (p:Passage)
+WHERE p.order <= $bookmark AND size($words) > 0
+WITH p, replace(toLower(p.text), '’', "'") AS t
+WHERE all(w IN $words WHERE t CONTAINS w)
+RETURN p.id AS id, p.order AS revealed_at, p.chapter AS chapter, p.text AS text,
+       reduce(n = 0, w IN $words | n + size(split(t, w)) - 1) AS hits
+ORDER BY hits DESC, revealed_at
 LIMIT $k

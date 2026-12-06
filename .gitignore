@@ -7,3 +7,4 @@ books/*/raw/
 spikes/out/
 node_modules/
 .tools/
+viewer/dist/

@@ -43,7 +43,7 @@ def test_queries_file_parses_and_every_query_takes_the_bookmark():
     assert {"find_name", "facts_about", "connect_paths", "recap_events", "map_links", "search"} <= set(queries)
     for name, q in queries.items():
         assert "//" not in q, name
-        if name != "chapters":
+        if name not in ("book", "chapters"):
             assert "$bookmark" in q, f"{name} is not gated by the bookmark"
 
 
