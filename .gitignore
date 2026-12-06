@@ -8,3 +8,5 @@ spikes/out/
 node_modules/
 .tools/
 viewer/dist/
+# bookpal qa answer cache (the spoiler test commits its own results)
+books/*/qa/

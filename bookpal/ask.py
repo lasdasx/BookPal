@@ -97,10 +97,15 @@ def person_brief(p: Person) -> dict:
 
 def who_is(g: Graph, bookmark: int, name: str) -> dict:
     found = resolve(g, bookmark, name)
-    answer = {"command": "who-is", **header(g, bookmark), "query": name, "found": found["person"] is not None,
-              "candidates": [person_brief(p) for p in found["candidates"]],
-              "also": [person_brief(p) for p in found["also"]]}
-    p = found["person"]
+    return who_is_person(g, bookmark, found["person"], name, found["candidates"], found["also"])
+
+
+def who_is_person(g: Graph, bookmark: int, p: Person | None, query: str,
+                  candidates: list[Person] = (), also: list[Person] = ()) -> dict:
+    """who-is for a person already found (by `resolve`, or by qa from the question's wording)."""
+    answer = {"command": "who-is", **header(g, bookmark), "query": query, "found": p is not None,
+              "candidates": [person_brief(c) for c in candidates],
+              "also": [person_brief(x) for x in also]}
     if not p:
         return finish(answer, bookmark)
     people = g.people(bookmark)
@@ -189,7 +194,15 @@ def connect(g: Graph, bookmark: int, name_a: str, name_b: str, max_paths: int = 
               "same_person": None, "paths": [], "via": None}
     if answer["unresolved"]:
         return finish(answer, bookmark)
-    a, b = ends[0]["person"], ends[1]["person"]
+    return connect_people(g, bookmark, ends[0]["person"], ends[1]["person"], answer, max_paths)
+
+
+def connect_people(g: Graph, bookmark: int, a: Person, b: Person, answer: dict | None = None,
+                   max_paths: int = 3) -> dict:
+    """connect for two people already found (by `resolve`, or by qa from the question's wording)."""
+    if answer is None:
+        answer = {"command": "connect", **header(g, bookmark), "query": [a.name, b.name], "unresolved": [],
+                  "same_person": None, "paths": [], "via": None}
     answer["from"], answer["to"] = person_brief(a), person_brief(b)
     people = g.people(bookmark)
     if a.id == b.id:

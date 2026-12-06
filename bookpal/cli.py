@@ -12,6 +12,7 @@
   bookpal ask hound recap --chapter 9 [--since-chapter 7]
   bookpal ask hound map --passage 250
   bookpal ask hound search "a light on the moor" --chapter 9
+  bookpal qa hound "how do I know Stapleton?" --chapter 9   plain-words answer from graph facts (Haiku)
   bookpal mcp hound --chapter 9           spoiler-free MCP server (stdio), bookmark fixed at start
 """
 
@@ -119,6 +120,21 @@ def cmd_ask(args: argparse.Namespace) -> None:
     print(json.dumps(answer, ensure_ascii=False, indent=1) if args.json else render(answer))
 
 
+def cmd_qa(args: argparse.Namespace) -> None:
+    from bookpal import qa
+    from bookpal.query import Graph, SpoilerError
+
+    g = Graph(get_book(args.book))
+    try:
+        bookmark = g.bookmark(chapter=args.chapter, passage=args.passage)
+        r = qa.answer(g, bookmark, args.question, model=args.model, force=args.force)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
+    except SpoilerError:
+        raise SystemExit("The answer was withheld: it cited something past your bookmark.") from None
+    print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else qa.render(r, show_facts=args.facts))
+
+
 def cmd_mcp(args: argparse.Namespace) -> None:
     from bookpal import mcp_server
 
@@ -190,6 +206,19 @@ def main() -> None:
     q.add_argument("query")
     q.add_argument("-k", type=positive_int, default=3, help="how many passages (default 3)")
     p.set_defaults(func=cmd_ask)
+
+    p = sub.add_parser("qa", help="answer a question in plain words from graph facts only, up to your bookmark "
+                       "(one claude -p call; uses your Claude plan)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("question")
+    where = p.add_mutually_exclusive_group(required=True)
+    where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
+    where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
+    p.add_argument("--model", default="haiku", help="claude -p model alias or id (default: haiku)")
+    p.add_argument("--facts", action="store_true", help="also print the facts the model was given")
+    p.add_argument("--json", action="store_true", help="print the answer, facts and usage as JSON")
+    p.add_argument("--force", action="store_true", help="ask the model again even if the answer is cached")
+    p.set_defaults(func=cmd_qa)
 
     p = sub.add_parser("mcp", help="bookmark-gated MCP server over stdio: an agent that cannot spoil the book")
     p.add_argument("book", choices=sorted(CATALOG))
