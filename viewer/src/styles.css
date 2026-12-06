@@ -96,7 +96,10 @@ button, input, select { font: inherit; color: inherit; }
   font: italic calc(12px * var(--k, 1)) var(--serif); fill: var(--heather); text-anchor: middle; paint-order: stroke;
   stroke: var(--fog); stroke-width: 4px; stroke-linejoin: round; pointer-events: none;
 }
-.node { cursor: pointer; transition: opacity 200ms; }
+.node { cursor: grab; transition: opacity 200ms; touch-action: none; }
+.node.dragging { cursor: grabbing; }
+.node.pinned .dot { stroke: var(--fog); stroke-width: 2; }
+.node.pinned .hit { stroke: var(--moss); stroke-width: 1; stroke-dasharray: 2 3; }
 .node .hit { fill: transparent; }
 .node .dot { fill: var(--peat); }
 .node .name {

@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** Everyone the reader has met, and the relationships in force at the bookmark. Positions carry over from one
- * bookmark to the next. When two people turn out to be one, the one who disappears glides into the other. */
+ * bookmark to the next. When two people turn out to be one, the one who disappears glides into the other.
+ * A person dragged somewhere stays there (d3's fx/fy) until double-clicked. */
 export default function CharacterMap({ data, selectedId, pair, highlight, onPick }) {
   const nodesRef = useRef(new Map());   // person id -> the simulation's node object (keeps x, y between bookmarks)
   const [links, setLinks] = useState([]);
@@ -12,6 +13,10 @@ export default function CharacterMap({ data, selectedId, pair, highlight, onPick
   const [merged, setMerged] = useState(new Set());
   const [hover, setHover] = useState(null);
   const [, setFrame] = useState(0);
+  const simRef = useRef(null);
+  const drag = useRef(null);            // the drag in progress: {node, pointerId, startX, startY, moved}
+  const dragged = useRef(false);        // the click that ends a drag does not also pick the person
+  const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
     const prev = nodesRef.current;
@@ -62,9 +67,9 @@ export default function CharacterMap({ data, selectedId, pair, highlight, onPick
       sim.stop();
       sim.tick(300);
       setFrame((f) => f + 1);
-    } else {
-      sim.on("tick", () => setFrame((f) => f + 1));
     }
+    sim.on("tick", () => setFrame((f) => f + 1)); // with reduced motion, only a drag restarts it
+    simRef.current = sim;
 
     let timer;
     if (absorbed.length && prev.size && !reducedMotion()) {
@@ -76,7 +81,8 @@ export default function CharacterMap({ data, selectedId, pair, highlight, onPick
   }, [data]);
 
   const nodes = [...nodesRef.current.values()].filter((n) => Number.isFinite(n.x));
-  const box = useViewBox(nodes);
+  // The view holds still during a drag, so the person stays under the pointer.
+  const box = useViewBox(nodes, dragging);
   // Map units per screen pixel, so names stay readable however far the map is zoomed out to fit.
   const svg = useRef(null);
   const [width, setWidth] = useState(800);
@@ -100,6 +106,39 @@ export default function CharacterMap({ data, selectedId, pair, highlight, onPick
     return { ids, steps };
   }, [highlight]);
   const focus = new Set([selectedId, hover, ...pair.map((p) => p?.id)].filter(Boolean));
+
+  const toMap = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.current.getScreenCTM().inverse());
+  const dragStart = (e, n) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { node: n, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false };
+  };
+  const dragMove = (e) => {
+    const d = drag.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    if (!d.moved) {
+      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 4) return; // a click, not a drag (yet)
+      d.moved = true;
+      setDragging(true);
+      simRef.current?.alphaTarget(0.3).restart();
+    }
+    const p = toMap(e);
+    d.node.fx = p.x;
+    d.node.fy = p.y;
+  };
+  const dragEnd = (e) => {
+    const d = drag.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    drag.current = null;
+    if (!d.moved) return;
+    dragged.current = true;
+    setDragging(false);
+    simRef.current?.alphaTarget(0);
+  };
+  const release = (n) => {
+    n.fx = n.fy = null;
+    simRef.current?.alpha(0.3).restart();
+  };
   const dimmed = onPath.ids.size > 0;
 
   return (
@@ -130,10 +169,18 @@ export default function CharacterMap({ data, selectedId, pair, highlight, onPick
           if (dimmed && !onPath.ids.has(n.id)) cls.push("dim");
           if (onPath.ids.has(n.id)) cls.push("lit");
           if (merged.has(n.id)) cls.push("merged");
+          if (n.fx != null) cls.push("pinned");
+          if (drag.current?.moved && drag.current.node === n) cls.push("dragging");
           return (
             <g key={n.id} className={cls.join(" ")} transform={`translate(${n.x},${n.y})`}
                role="button" tabIndex={0} aria-label={n.name}
-               onClick={() => onPick({ id: n.id, name: n.name })}
+               onClick={() => {
+                 if (dragged.current) dragged.current = false;
+                 else onPick({ id: n.id, name: n.name });
+               }}
+               onDoubleClick={() => release(n)}
+               onPointerDown={(e) => dragStart(e, n)} onPointerMove={dragMove}
+               onPointerUp={dragEnd} onPointerCancel={dragEnd}
                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPick({ id: n.id, name: n.name }))}
                onPointerEnter={() => setHover(n.id)} onPointerLeave={() => setHover(null)}>
               <circle r={radius(n) + 9} className="hit" />
@@ -172,9 +219,10 @@ function Ghost({ ghost, target }) {
 }
 
 /** A viewBox around every node, with room for names, eased so the map does not jump. */
-function useViewBox(nodes) {
+function useViewBox(nodes, frozen = false) {
   const current = useRef(null);
   if (!nodes.length) return "-200 -150 400 300";
+  if (frozen && current.current) return current.current.map((v) => v.toFixed(1)).join(" ");
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const n of nodes) {
     x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y);

@@ -114,7 +114,8 @@ function Reader({ info }) {
                                 highlight={tab === "connect" ? highlight : []} onPick={pick} />}
           <p className="map-caption">
             {map ? <>{map.nodes.length} characters and {map.edges.length} relationships so far.{" "}
-              {tab === "connect" ? "Click two people to connect them." : "Click a person to see what the book has said about them."}</>
+              {tab === "connect" ? "Click two people to connect them." : "Click a person to see what the book has said about them."}{" "}
+              Drag people to move them; double-click one to let it go.</>
               : "Drawing the map…"}
           </p>
         </section>
