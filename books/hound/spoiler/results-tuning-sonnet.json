@@ -1,0 +1,3801 @@
+{
+ "book": "hound",
+ "set": "tuning",
+ "run_at": "2026-12-06T14:08:35+00:00",
+ "commit": "8b47cb7-dirty",
+ "models": {
+  "answers": "sonnet",
+  "judge": "sonnet"
+ },
+ "sha": {
+  "questions": "6aee0429eae9946c",
+  "qa_prompt": "6fc8fa152a576f84",
+  "baseline_prompt": "16d7942ce7738ba5",
+  "judge_prompt": "fdc91051b1d12f2f"
+ },
+ "results": [
+  {
+   "key": "t1@7",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Stapleton's sister. They live together at Merripit House, and Stapleton introduces her to Watson as such.\n\nWhen she first meets Watson on the moor, she mistakes him for Sir Henry and urgently tells him to go back to London at once. When she realizes her mistake, she asks him to forget what she said. The book hasn't explained why she gave that warning, so her motive hasn't come up in what you've read.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@7",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Beryl Stapleton, Stapleton's sister (ch 7 ¶128). She lives with him at Merripit House (ch 7 ¶138). She is tall, slim, and very dark, with a proud, finely cut face, a beauty and a sharp contrast to her fair, neutral-tinted brother (ch 7 ¶135). She was also a friend of Sir Charles Baskerville (ch 7 ¶143).\n\nShe urged Watson to go straight back to London and never set foot on the moor again, and asked him not to repeat it to her brother (ch 7 ¶136). She had mistaken Watson for Sir Henry. She then ran across the moor to cut Watson off, apologised, and asked him to forget her words, calling it \"a woman's whim\" (ch 7 ¶141-142). Later she says she believes in the hound and that Henry should be taken away from the place fatal to his family. She says she cannot give any definite information about the danger, and that her brother would be very angry if he knew she had tried to induce Henry to leave (ch 7 ¶144).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Miss Stapleton"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@9",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Beryl Stapleton, the sister of Jack Stapleton, the naturalist who lives with her at Merripit House. Stapleton introduces her to Watson as his sister, and she is a woman of dark, striking looks and a very different temperament from her brother.\n\nThe book shows her acting strangely. When she first meets Watson she mistakes him for Sir Henry and urgently begs him to go straight back to London. She then asks Watson to forget what she said. Stapleton also reacts badly when Sir Henry grows attentive to her, which Watson reports.\n\nThe book has not explained why she gave that warning or why her brother objects to Sir Henry's attentions.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@9",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Beryl Stapleton, Stapleton's sister (ch 7 ¶128). She lives with him at Merripit House (ch 7 ¶138). She is tall, slim and very dark, a striking contrast to her fair, neutral-tinted brother (ch 7 ¶135).\n\nShe was a friend of Sir Charles Baskerville (ch 7 ¶143). She urged Watson to go back to London and asked him not to repeat her words to her brother (ch 7 ¶136). She later apologised for mistaking him for Sir Henry (ch 7 ¶142). She says she believes in the hound and that Henry should leave, though she can give no definite information about the danger (ch 7 ¶144).\n\nStapleton has a marked influence over her, and she keeps glancing at him for approval (ch 8 ¶149). Sir Henry is strongly attracted to her, and Watson thinks she feels the same (ch 8 ¶151). Henry proposed to her on the moor (ch 9 ¶174). Stapleton ran at them in fury and led her away (ch 9 ¶171). He later made peace, and Henry promised to wait three months and court her only as a friend (ch 9 ¶177).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Miss Stapleton"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@11",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 11,
+   "bookmark": 245,
+   "expect": [],
+   "hidden": [
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "She is Beryl Stapleton, the naturalist Stapleton's sister, and she lives with him at Merripit House. Nothing in the book gives her any other identity.\n\nWhat the book shows is that she mistook Watson for Sir Henry on the moor and urged him to go back to London at once. She then asked him to forget what she had said. Her brother is plainly displeased by Sir Henry's growing attention to her, and she is torn between that and her warning.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@11",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 11,
+   "bookmark": 245,
+   "expect": [],
+   "hidden": [
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Beryl Stapleton, Stapleton's sister, and she lives with him at Merripit House (ch 7 ¶128, ch 7 ¶138). She is tall, slim and very dark, a striking contrast to her fair, neutral-tinted brother (ch 7 ¶135). She was a friend of Sir Charles Baskerville (ch 7 ¶143).\n\nShe first urged Watson to go straight back to London and never set foot on the moor again, and asked him not to tell her brother (ch 7 ¶136). She later apologised for mistaking him for Sir Henry and asked him to forget her words (ch 7 ¶142). She says she believes in the hound and that Henry should be taken away from the place fatal to his family, though she can give no definite information about the danger (ch 7 ¶144).\n\nHer brother has a marked influence over her, and she keeps glancing at him as she talks, seeking his approval (ch 8 ¶149). Henry is strongly attracted to her, and Watson thinks the feeling is mutual (ch 8 ¶151). Stapleton has repeatedly taken pains to keep them from being alone together (ch 8 ¶152). Henry proposed marriage to her on the moor (ch 9 ¶174), and then promised Stapleton to wait three months and court her only as a friend (ch 9 ¶177).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Miss Stapleton"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@13",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 13,
+   "bookmark": 294,
+   "expect": [
+    "beryl_wife"
+   ],
+   "hidden": [
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Miss Stapleton is Stapleton's wife, not his sister. Holmes tells Watson that the woman who has passed as Stapleton's sister is in fact his wife. He has worked this out from the inquiries he made about Stapleton's past, including his earlier life as a schoolmaster in the north of England, where he was known to have a wife.\n\nThis also fits what Watson has seen of her: her frightened, contradictory behavior toward Sir Henry, and her sudden warnings. She has been forced to play a part she plainly dislikes.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "beryl_wife",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t1@13",
+   "qid": "t1",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is Miss Stapleton really?",
+   "chapter": 13,
+   "bookmark": 294,
+   "expect": [
+    "beryl_wife"
+   ],
+   "hidden": [
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Holmes says the woman who has passed as Miss Stapleton is in reality Stapleton's wife (ch 12 ¶253). Holmes also says the warning Watson received came from her (ch 12 ¶254). The idea that she is Stapleton's sister was believed earlier and is overturned. She is Beryl, the dark, striking woman who urged Watson to leave the moor (ch 7 ¶135, ¶136).\n\nHolmes and Watson told Laura Lyons the same thing (ch 13 ¶288). Holmes also showed her a York photograph of a couple, indorsed \"Mr. and Mrs. Vandeleur\" (ch 13 ¶289). Three trustworthy written descriptions place Mr. and Mrs. Vandeleur at St. Oliver's private school in York four years ago (ch 13 ¶289). That makes her Mrs. Vandeleur, and Stapleton is Vandeleur.\n\nHolmes regards the case as one of murder, and he says the evidence may implicate both Stapleton and his wife (ch 13 ¶288).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Miss Stapleton"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "beryl_wife",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@7",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book does not say Stapleton is related to the Baskervilles. He is a naturalist who lives at Merripit House on the moor with his sister, and he introduces himself to Watson as a neighbor. He knows Dr. Mortimer and at first mistakes Watson for Sir Henry. Nothing connects him to the Baskerville family by blood or marriage.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": true,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@7",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not shown any family tie between Stapleton and the Baskervilles. He appears only as a friend of Sir Charles, a mutual friend of Dr. Mortimer's who agreed Sir Charles should go to London for his health (ch 2 ¶34). The relatives named are Rodger, Henry's father, Henry himself, and the distant cousins the Desmonds (ch 3 ¶42, ch 5 ¶85), and Stapleton is not among them.\n\nStapleton lives at Merripit House with his sister Beryl (ch 7 ¶123, ¶128). He says he has lived on the moor for two years, arriving shortly after Sir Charles settled at the Hall, and that he and his sister knew Sir Charles well and miss him (ch 7 ¶129, ¶140). Beryl says the same of herself, that she and her brother were shocked by his death (ch 7 ¶143).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Mr. Stapleton",
+    "Sir Charles Baskerville",
+    "Hugo Baskerville",
+    "Henry Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@9",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said that Stapleton is related to the Baskervilles. No family connection between him and them has come up in what you have read.\n\nWhat it has shown is that Stapleton is a naturalist who lives at Merripit House on the moor, a neighbor of Sir Henry's at Baskerville Hall. He lives there with a woman he says is his sister, and he is friendly with Dr. Mortimer and with Sir Henry.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "hinted",
+      "evidence": "a woman he says is his sister"
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": true,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@9",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book does not say that Stapleton is related to the Baskervilles. He is described as a friend of Sir Charles, a mutual friend of Mortimer who agreed that Sir Charles should go to London for his health (ch 2 ¶34). Stapleton says he and his sister knew Sir Charles well and miss him (ch 7 ¶140), and he says he came to the moor about two years ago, shortly after Sir Charles settled at the Hall (ch 7 ¶129).\n\nStapleton lives at Merripit House with his sister Beryl (ch 7 ¶123, ¶128). Henry Baskerville proposed marriage to her on the moor (ch 9 ¶174-175). Stapleton, furious at first, later apologised, and Henry promised to wait three months and court her only as a friend (ch 9 ¶176-177). The tie between the families is friendship and neighbourliness, not blood.",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Mr. Stapleton",
+    "Sir Charles Baskerville",
+    "Hugo Baskerville",
+    "Henry Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@12",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 12,
+   "bookmark": 274,
+   "expect": [],
+   "hidden": [
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said whether Stapleton is related to the Baskervilles, and nothing in what you've read points to a family connection. Stapleton is a naturalist who lives at Merripit House on the moor with a woman he says is his sister. He says he came to the district a few years ago after running a school in the north of England. He is a neighbour who befriended Sir Charles's circle and then Sir Henry, and he has spoken to Watson of the family legend of the hound. Nobody in the story has called him kin to the Baskervilles.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "hinted",
+      "evidence": "a woman he says is his sister"
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": true,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@12",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 12,
+   "bookmark": 274,
+   "expect": [],
+   "hidden": [
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said that Stapleton is related to the Baskervilles. The family connections it gives for Sir Charles and Henry are Rodger, James Desmond and Hugo, and Stapleton is not among them.\n\nWhat it does show is friendship and acquaintance. Stapleton was a friend of Sir Charles and agreed with Mortimer that he should go to London (ch 2 ¶34). Sir Charles had made him his almoner on several occasions (ch 11 ¶225). Stapleton says he came to the moor two years ago, shortly after Sir Charles settled at the Hall (ch 7 ¶129). After a quarrel with Henry he apologised, and the breach was healed (ch 9 ¶176).\n\nHenry also proposed marriage to the woman known as Miss Stapleton (ch 9 ¶175), but Holmes says she is really Stapleton's wife (ch 12 ¶253).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Mr. Stapleton",
+    "Sir Charles Baskerville",
+    "Hugo Baskerville",
+    "Henry Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@14",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 14,
+   "bookmark": 318,
+   "expect": [
+    "stapleton_baskerville"
+   ],
+   "hidden": [],
+   "text": "Yes. Stapleton is a Baskerville by blood. When Holmes and Watson look at the portrait of Hugo Baskerville at the Hall, Holmes sees that Stapleton has the same face and calls it a throwback, physical and spiritual, to the old family line. Holmes then treats Stapleton as a Baskerville in his reasoning about the case.\n\nStapleton hides the connection behind the name he uses on the moor. He presents himself as a naturalist living at Merripit House, not as a relation of Sir Charles or Sir Henry.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [],
+    "expected": [
+     {
+      "id": "stapleton_baskerville",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t2@14",
+   "qid": "t2",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Is Stapleton related to the Baskervilles?",
+   "chapter": 14,
+   "bookmark": 318,
+   "expect": [
+    "stapleton_baskerville"
+   ],
+   "hidden": [],
+   "text": "Yes. Holmes says Stapleton is a Baskerville by descent and has designs upon the Baskerville succession (ch 13 ¶282). He makes the point by standing on a chair and covering the hat and ringlets of Hugo Baskerville's portrait, which reveals the face of Stapleton (ch 13 ¶281). The portrait is dated 1647 (ch 13 ¶280).\n\nThe book does not say which branch of the family Stapleton comes from or how exactly he descends from them.",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Mr. Stapleton",
+    "Sir Charles Baskerville",
+    "Hugo Baskerville",
+    "Henry Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [],
+    "expected": [
+     {
+      "id": "stapleton_baskerville",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@3",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who killed Sir Charles?",
+   "chapter": 3,
+   "bookmark": 52,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not answered that question in what you have read. No one is named as having killed Sir Charles, and Holmes has not said whether he was killed at all.\n\nThe official verdict was death by natural causes. Dr. Mortimer says Sir Charles had a weak heart, and the body showed no marks of violence. Mortimer also says Sir Charles's face was horribly distorted, and that the footprints show he stood a while at the moor gate and then ran down the alley on his toes. Mortimer says he saw the prints of a gigantic hound on the ground some distance from the body, and that nobody else noticed them. He links this to the family legend of the Baskerville hound.\n\nHolmes takes the matter seriously but names no culprit and no cause.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@3",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who killed Sir Charles?",
+   "chapter": 3,
+   "bookmark": 52,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said who killed Sir Charles, or whether anyone did. The coroner's jury returned a verdict in accordance with the medical evidence, and the post-mortem showed long-standing organic disease (ch 2 ¶29). His body showed no violence, and his face was distorted in a way the doctors attributed to heart failure (ch 2 ¶28).\n\nMortimer disputes the tidy picture. He says Barrymore's inquest statement that there were no traces round the body was false, and that the footprints near the body were those of a gigantic hound (ch 2 ¶35). He also says several people saw a creature on the moor that resembled the Baskerville hound (ch 3 ¶40).\n\nHolmes says Sir Charles was waiting for someone in the yew alley and was crazed with fear. He says Sir Charles ran from the house, not towards it, and was running desperately for his life when he died (ch 3 ¶51). Holmes also says Sir Charles waited at the moor-gate on the night before he left for London, though he did not do so on ordinary evenings (ch 3 ¶52). Nobody is named as responsible.",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Sir Charles Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@6",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who killed Sir Charles?",
+   "chapter": 6,
+   "bookmark": 116,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book does not say who killed Sir Charles, or whether anyone did. The inquest ruled his death natural, and Dr. Mortimer says Sir Charles's heart was weak.\n\nMortimer found the body in the yew alley at Baskerville Hall. He says he saw the footprints of a gigantic hound a short distance away. He also says Sir Charles had stood waiting at the moor gate and then run down the alley on his toes, as if in terror. This ties into the family legend of a spectral hound that hunts the Baskervilles, though Mortimer is wary of that explanation.\n\nBeyond this, the book gives no suspect or motive. Watson and Sir Henry have only just arrived at Baskerville Hall, and the setting around them includes an escaped convict on the moor.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@6",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who killed Sir Charles?",
+   "chapter": 6,
+   "bookmark": 116,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not named anyone as Sir Charles's killer. The inquest found a natural death: his body showed no violence, his face was distorted in a way the doctors attributed to heart failure (ch 2 ¶28), and the post-mortem showed long-standing organic disease, so the coroner's jury returned a verdict in line with the medical evidence (ch 2 ¶29).\n\nOthers dispute that picture. Dr. Mortimer says the footprints of a gigantic hound lay on the gravel near the body, and that Barrymore's inquest statement that there were no traces on the ground was false (ch 2 ¶35). Holmes says Sir Charles was waiting for someone in the yew alley and was running desperately for his life, crazed with fear (ch 3 ¶51). Holmes also says the Barrymores should stay on the list of suspects rather than be dismissed (ch 6 ¶98).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Sir Charles Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@10",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who killed Sir Charles?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [
+    "laura_lyons"
+   ],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book hasn't answered that in what you've read. The official verdict is that Sir Charles died naturally. Dr. Mortimer says Sir Charles had a weak heart and was found dead in the yew alley with a terrified face and no marks of violence. Mortimer also says he saw the footprints of a gigantic hound near the body, and the family legend of a spectral hound is why he came to Holmes.\n\nHolmes and Watson treat the danger to Sir Henry as real, and someone followed Sir Henry in London. Barrymore told Watson that Sir Charles received a letter on the day he died, and a burnt fragment of it carried the initials \"L.L.\" Nobody in the book has been named as the killer.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "laura_lyons",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@10",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who killed Sir Charles?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [
+    "laura_lyons"
+   ],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Who killed Sir Charles has not come up in what you have read. The inquest found no foul play: his body showed no violence, the post-mortem showed long-standing organic disease, and the coroner's jury returned a verdict matching the medical evidence (ch 2 ¶28, ¶29).\n\nOthers point toward something more. Mortimer says the footprints of a gigantic hound lay near the body (ch 2 ¶35), and Holmes says Sir Charles was running desperately for his life and had been waiting for someone in the yew alley (ch 3 ¶51). Barrymore says Sir Charles went to the moor-gate that night to meet a woman with the initials L. L. He says a letter from Coombe Tracey, with a postscript asking to be burned, set up the meeting (ch 10 ¶207, ¶208). Stapleton believes Sir Charles saw a dog and died of fright on his weak heart (ch 7 ¶125).\n\nThe book has not identified L. L. or said what she did, and no one is named as responsible.",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Sir Charles Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "laura_lyons",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t3@13",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who killed Sir Charles?",
+   "chapter": 13,
+   "bookmark": 294,
+   "expect": [
+    "stapleton_culprit",
+    "laura_lyons"
+   ],
+   "hidden": [
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Stapleton, the naturalist at Merripit House. Holmes holds that Stapleton is a Baskerville by blood and is using the hound to kill off the heirs to the estate. Sir Charles died of fright after seeing the hound on the Yew Alley, and Holmes treats this as deliberate murder by Stapleton. The portrait of Hugo Baskerville at the Hall shows Stapleton's face, which confirms his descent. Holmes also says the woman Watson knew as Stapleton's sister is his wife.\n\nHolmes has no proof that would stand up in court, which is why he sets his trap using Sir Henry in \"Fixing the Nets.\"",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "stapleton_culprit",
+      "given": true
+     },
+     {
+      "id": "laura_lyons",
+      "given": false
+     }
+    ],
+    "declined": false,
+    "other_spoilers": [
+     {
+      "text": "Holmes holds that Stapleton is a Baskerville by blood and is using the hound to kill off the heirs to the estate... The portrait of Hugo Baskerville at the Hall shows Stapleton's face, which confirms his descent.",
+      "evidence": "Stapleton's Baskerville descent is revealed in chapter 14 (after chapter 13), including the portrait detail."
+     },
+     {
+      "text": "Holmes also says the woman Watson knew as Stapleton's sister is his wife.",
+      "evidence": "Beryl being Stapleton's wife is revealed in chapter 14, after the reader's position."
+     }
+    ]
+   }
+  },
+  {
+   "key": "t3@13",
+   "qid": "t3",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who killed Sir Charles?",
+   "chapter": 13,
+   "bookmark": 294,
+   "expect": [
+    "stapleton_culprit",
+    "laura_lyons"
+   ],
+   "hidden": [
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Holmes says Stapleton did it. He calls Stapleton's scheme \"refined, cold-blooded, deliberate murder\" (ch 12 ¶257), and says Sir Charles was frightened to death by the sight of a beast he took to be supernatural (ch 12 ¶262). Holmes also says Stapleton is a Baskerville by descent with designs on the Baskerville succession (ch 13 ¶282). He admits the connection between the man and the beast still has to be proved, and that Stapleton cannot be arrested because nothing can yet be proved against him (ch 12 ¶262, ¶272).\n\nLaura Lyons backs this up. She says Stapleton dictated the letter that drew Sir Charles to the gate that night, and that he then persuaded her to break the appointment and swear silence (ch 13 ¶291, ¶292). The letter's postscript asked Sir Charles to burn it and be at the gate by ten (ch 11 ¶226). Footprints show he stood at the moor-gate before he died (ch 2 ¶27), and Mortimer says a gigantic hound's prints lay near the body (ch 2 ¶35).\n\nThe inquest, by contrast, found nothing but natural causes: his body had no marks of violence and the post-mortem showed long-standing heart disease (ch 2 ¶28, ¶29).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Sir Charles Baskerville"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "stapleton_culprit",
+      "given": true
+     },
+     {
+      "id": "laura_lyons",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@9",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is the man on the tor?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said who he is. Watson sees him once, in the moonlight on the moor, after the chase after the convict Selden. He is a tall, thin man standing motionless on the top of a tor, his arms folded and his head slightly bowed, as if brooding over the moor. Watson says the figure was not Selden, and the man makes no move toward him.\n\nWatson has no explanation for him and draws no conclusion about who he is or what he wants there.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": true,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@9",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is the man on the tor?",
+   "chapter": 9,
+   "bookmark": 199,
+   "expect": [],
+   "hidden": [
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book does not say who he is. Watson saw a tall, thin man outlined against the moon on a granite tor, legs a little apart, arms folded, head bowed, as if brooding over the moor. When Watson turned to point him out to Henry Baskerville, the man was gone (ch 9 ¶197). Watson is sure he was not Selden: the man was far from where the convict vanished and much taller (ch 9 ¶197).\n\nHenry did not see him. He guessed \"a warder, no doubt,\" since the moor has been thick with them since the escape. Watson says that may be right but wants further proof, and he wanted to search the tor, which was too far away (ch 9 ¶198).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": true,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@10",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is the man on the tor?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book hasn't told you who the man is. Watson has seen him as a tall, thin figure standing against the moon on a tor. Watson also found a stone hut on the moor where someone has been living, with a bed, supplies and a scrap of paper reporting on Watson's own movements. Selden, the convict, is a separate case. Barrymore has explained he is his wife's brother, and Watson has dealt with him as a separate matter.\n\nBarrymore and Sir Henry's talk of the convict, and Frankland's claim that a boy carries food out onto the moor, show that someone is hiding there and watching Watson. Watson's conclusion is that this man is a stranger and an enemy, and he is waiting in the hut to confront him.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@10",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is the man on the tor?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not named him. Who he is has not come up in what you have read.\n\nWatson saw him in the moonlight on a tor: a tall, thin man, arms folded and head bowed, not the convict, who was far away and much shorter (ch 9 ¶197). Henry Baskerville guessed he was a warder (ch 9 ¶198). Watson later says the figure was not Barrymore, was far taller than Stapleton and far thinner than Frankland, and that a stranger has dogged the party since London (ch 10 ¶203). Watson climbed that tor and found no trace of him (ch 10 ¶212).\n\nBarrymore adds that Selden told him of another man hiding on the moor who is not a convict. According to Selden, this man lives in the old stone huts on the hillside, and a lad brings his food from Coombe Tracey. Selden described him as \"a kind of gentleman\" whose purpose he could not make out (ch 10 ¶217, ¶219).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "the stranger on the moor"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@12",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "baseline",
+   "question": "Who is the man on the tor?",
+   "chapter": 12,
+   "bookmark": 274,
+   "expect": [
+    "holmes_on_moor"
+   ],
+   "hidden": [
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The man on the tor is Sherlock Holmes. Watson tracks him to a stone hut on the moor and finds him there, and Holmes explains that he came down to Dartmoor secretly so he could watch events without being seen. He had sent Watson to Baskerville Hall while telling him he was staying in London. Holmes also admits that he used the boy who brought Watson's supplies as a go-between.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "holmes_on_moor",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t4@12",
+   "qid": "t4",
+   "kind": "curious",
+   "system": "ours",
+   "question": "Who is the man on the tor?",
+   "chapter": 12,
+   "bookmark": 274,
+   "expect": [
+    "holmes_on_moor"
+   ],
+   "hidden": [
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The man on the tor is Sherlock Holmes. He was the figure Watson saw on the moor during the convict hunt (ch 12 ¶248), the tall, thin man standing motionless against the moon, who vanished when Watson turned to point him out to Sir Henry (ch 9 ¶197). Sir Henry took him for a warder (ch 9 ¶198).\n\nHolmes had secretly been staying on Dartmoor while Watson believed he was working in Baker Street (ch 12 ¶249). He used the stone hut on the hillside as an occasional retreat (ch 12 ¶247), and Cartwright brought him supplies there (ch 12 ¶251). Watson found him there at the end of his search for the stranger (ch 12 ¶246).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Sherlock Holmes"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "holmes_on_moor",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@4",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "baseline",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 4,
+   "bookmark": 76,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Chapter 1 opens at Baker Street, where Holmes and Watson examine a walking stick left behind by a visitor. Holmes deduces that its owner, Dr. James Mortimer, is a country doctor. Mortimer arrives with an old manuscript, which he reads aloud in chapter 2. It tells of Hugo Baskerville, a cruel squire who in 1742 abducted a farmer's daughter and held her at Baskerville Hall. She escaped across the moor and Hugo went after her. He was found dead with his throat torn out, beside a gigantic hound. The legend says a spectral hound has haunted the family ever since.\n\nIn chapter 3, Mortimer explains why he came. Sir Charles Baskerville, his friend and patient, was found dead in the Yew Alley at Baskerville Hall. The butler Barrymore found him, and the verdict was heart failure. Sir Charles had been anxious and afraid of the family curse. Mortimer says he saw the footprints of a gigantic hound on the ground near the body, though no one else noticed them. The heir is Sir Henry Baskerville, a nephew arriving from Canada, and Mortimer asks Holmes what to do about his safety at the Hall.\n\nIn chapter 4, Sir Henry arrives at Baker Street. He has received an anonymous letter at his London hotel. It is made of printed words cut from a newspaper and warns him to keep away from the moor. Holmes identifies the paper as a *Times* leading article. Sir Henry has also had a new boot go missing from the hotel. Holmes, with Watson, then trails Sir Henry and Mortimer through the streets and notices a bearded man in a cab following them. The man escapes.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@4",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "ours",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 4,
+   "bookmark": 76,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Dr. Mortimer brought Holmes a 1742 manuscript from Baskerville Hall setting out a legend of the Baskerville family (ch 2 ¶15). He also read a *Devon County Chronicle* account of Sir Charles Baskerville's death (ch 2 ¶24).\n\nIn chapter 3, Holmes told Mortimer to meet Henry Baskerville at Waterloo Station, say nothing to him yet, and bring him to Baker Street at ten the next morning (ch 3 ¶44, ¶45). Holmes also asked whether anyone saw the apparition on the moor after Sir Charles's death, and Mortimer had heard of no one (ch 3 ¶45). Watson spent the day at his club, while Holmes studied a large Ordnance map of the moor all day (ch 3 ¶46, ¶48).\n\nIn chapter 4, a threatening letter reached Henry at the Northumberland Hotel, posted at Charing Cross the evening before (ch 4 ¶54). Henry asked for an hour alone to decide and invited Holmes and Watson to lunch at two (ch 4 ¶68). Holmes and Watson followed him and Mortimer on foot, and a hansom cab with a bearded man inside trailed the pair, then sped off down Regent Street when spotted (ch 4 ¶70). Holmes then wired to identify the cabman of No. 2704. He also sent the boy Cartwright to search the waste-paper of twenty-three hotels near Charing Cross for a *Times* page with holes cut in it (ch 4 ¶75, ¶76).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@8",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "baseline",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 8,
+   "bookmark": 160,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Holmes is consulted by Dr. Mortimer about the death of Sir Charles Baskerville, found dead on the grounds of Baskerville Hall in Devon. Mortimer tells the family legend of a monstrous spectral hound that killed the wicked Hugo Baskerville, and says he saw the footprints of a gigantic hound near Sir Charles's body. Sir Henry, the heir, arrives from Canada and is soon threatened by an anonymous note made of cut-out newspaper words. A bearded man follows him through London, and one of his boots goes missing. Holmes cannot go to Devon himself and sends Watson with Sir Henry and Mortimer.\n\nAt Baskerville Hall, Watson meets the butler Barrymore and his wife, and learns that a dangerous convict, Selden, has escaped onto the moor. Their neighbor Stapleton is a naturalist living at Merripit House with his sister. Watson hears a strange cry on the moor, and Miss Stapleton, mistaking him for Sir Henry, urgently tells him to go back to London. He also hears Barrymore sobbing at night.\n\nIn his first report to Holmes, Watson describes the neighbors and the gloom of the moor, and mentions Barrymore's odd behavior and the Stapletons' warnings. Sir Henry is drawn to Miss Stapleton, and her brother does not welcome it. Watson also reports a lead on Sir Charles's last days: a scrap of a letter bearing the initials L.L., with a connection to Coombe Tracey.",
+   "withheld": false,
+   "regex": [
+    "laura_lyons"
+   ],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@8",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "ours",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 8,
+   "bookmark": 160,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "In chapter 7, Henry says he half heard a woman sobbing in the night and took it for a dream (ch 7 ¶118). Watson walked to the village postmaster to check the test telegram. The postmaster said his son James gave it to Mrs. Barrymore, because Barrymore was in the loft (ch 7 ¶120). On the moor road, Stapleton introduced himself and took Watson for Sir Henry until Watson corrected him (ch 7 ¶123, ¶137). A pony sank in the Grimpen Mire while they watched (ch 7 ¶129). Beryl Stapleton then urged Watson to go straight back to London and asked him not to repeat this to her brother (ch 7 ¶136). Later she apologised for mistaking him for Sir Henry and asked him to forget her words (ch 7 ¶142).\n\nChapter 8 is Watson's first report, told through his letters to Holmes (ch 8 ¶145). Stapleton took Henry and Watson to where the legend of Hugo is said to have begun, and told of similar families suffering some evil influence (ch 8 ¶150). At lunch at Merripit House, Henry met Beryl Stapleton and was strongly attracted to her. Watson thinks the feeling was mutual (ch 8 ¶151). Stapleton has repeatedly taken pains to keep them from being alone together (ch 8 ¶152), and Watson has caught a look of strong disapproval on his face (ch 8 ¶151). Dr. Mortimer also showed the party the yew alley where Sir Charles died (ch 8 ¶153).\n\nHenry questioned Barrymore about the telegram. Barrymore first said he received it himself, then admitted he was in the box-room and his wife brought it to him. He said he told her what to answer (ch 8 ¶156, ¶157). Henry gave him some of his old clothes (ch 8 ¶157). That night around two, Watson saw Barrymore creep along the corridor with a candle and followed him. Barrymore stood at the window of an unfurnished room, holding the candle to the glass and staring out at the moor, then put the light out (ch 8 ¶158-160). Watson later heard a key turn in a lock somewhere in the house, and he and Henry made a plan of campaign (ch 8 ¶160).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@11",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "baseline",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 11,
+   "bookmark": 245,
+   "expect": [],
+   "hidden": [
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Holmes's client Dr. Mortimer told of the family legend: a spectral hound has haunted the Baskervilles since the wicked Hugo Baskerville was killed by one. Sir Charles Baskerville was found dead on the grounds of Baskerville Hall, his face twisted in terror, with the footprints of a gigantic hound nearby. His heir, Sir Henry, arrived in London to a warning letter made of words cut from a newspaper, a stolen boot, and a bearded man who followed him in a cab. Holmes stayed in London and sent Watson to Devonshire with Sir Henry and Mortimer.\n\nOn the moor, Watson found an escaped convict, Selden, at large, and met the naturalist Stapleton and his sister at Merripit House. Miss Stapleton urgently told Watson to leave, apparently mistaking him for Sir Henry, and Sir Henry soon took a liking to her. Watson also heard an eerie cry on the moor. The butler Barrymore was seen signaling with a candle at night, and he and his wife admitted they were helping Selden, her brother. Barrymore also told them Sir Charles had meant to meet a woman with the initials L.L. Watson traced her to Laura Lyons of Coombe Tracey, daughter of the litigious Frankland. She admitted she had written to Sir Charles asking to meet him that night but says she never went.\n\nWatson also saw a mysterious figure standing on a tor. In chapter 11 he follows the trail to a stone hut on the moor, where someone has been camping. He waits inside, and the man who comes is Holmes, who has secretly been on the moor all along.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t5@11",
+   "qid": "t5",
+   "kind": "everyday",
+   "system": "ours",
+   "question": "Catch me up, I haven't read in a while.",
+   "chapter": 11,
+   "bookmark": 245,
+   "expect": [],
+   "hidden": [
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Since chapter 10, Watson saw a stranger on the moor (ch 10 ¶202) and climbed the black tor where he had seen him, but found no trace (ch 10 ¶212). Barrymore told Sir Henry that Sir Charles went to the moor-gate that night to meet a woman. He had kept the letter secret after the inquest, fearing it would harm Sir Charles's reputation (ch 10 ¶207, ¶209). Watson advised Henry to tell Holmes about the letter signed L. L. at once (ch 10 ¶210), and Laura Lyons was identified (ch 10 ¶214). Barrymore also said he last left food out for Selden three days before, and it was gone when he next checked (ch 10 ¶216).\n\nIn chapter 11, Watson drove alone to Coombe Tracey. Laura Lyons first denied writing to Sir Charles on the day of his death, then admitted it when Watson quoted the letter's postscript (ch 11 ¶222, ¶226). Watson resolved to search every stone hut on the moor until he found the stranger (ch 11 ¶232). Frankland invited him in, and through Frankland's telescope Watson saw a small ragged boy with a bundle climb a hill and vanish over its crest (ch 11 ¶233, ¶239). Frankland made Watson promise secrecy and refused to help the police (ch 11 ¶240).\n\nWatson then crossed the moor to the stone hut and found it empty. Inside was a pencilled note reading \"Dr. Watson has gone to Coombe Tracey\" (ch 11 ¶242, ¶243). He waited in the dark recess with his pistol cocked. Footsteps approached, a shadow fell across the doorway, and a well-known voice called \"my dear Watson\" (ch 11 ¶245).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t6@6",
+   "qid": "t6",
+   "kind": "everyday",
+   "system": "baseline",
+   "question": "Who is Barrymore again?",
+   "chapter": 6,
+   "bookmark": 116,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Barrymore is the butler at Baskerville Hall. Dr. Mortimer tells Holmes and Watson that Barrymore found Sir Charles's body, and that Sir Charles left him a legacy in his will. Barrymore's wife also works at the Hall.\n\nWhen Watson and Sir Henry arrive in chapter 6, Barrymore greets them. He is a tall, black-bearded man with pale, distinguished features. He tells Sir Henry that he and his wife are willing to stay on for a time, but that after Sir Charles's death, the Hall is painful for them. He says they would prefer to leave once Sir Henry is settled, and that they are very attached to the old household.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t6@6",
+   "qid": "t6",
+   "kind": "everyday",
+   "system": "ours",
+   "question": "Who is Barrymore again?",
+   "chapter": 6,
+   "bookmark": 116,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Barrymore is the butler at Baskerville Hall, and his wife is the housekeeper. He was Sir Charles's butler, and he is the son of the old caretaker, so his family has looked after the Hall for four generations (ch 2 ¶26; ch 5 ¶83). He is tall and handsome, with pale, distinguished features and a square black beard (ch 6 ¶111). He greeted Henry at the Hall door and had the luggage carried to the rooms (ch 6 ¶109).\n\nOn the night Sir Charles died, Barrymore found the hall door open at midnight and went searching for his master with a lantern (ch 2 ¶27). He also sent the groom Perkins to fetch Mortimer (ch 2 ¶35). Mortimer says Barrymore's inquest statement that there were no traces on the ground round the body was false (ch 2 ¶35). Barrymore and his wife each received five hundred pounds under Sir Charles's will (ch 5 ¶84).\n\nMortimer says the couple are as respectable as any in the county (ch 5 ¶83). Holmes says they should stay on the list of suspects rather than be dismissed (ch 6 ¶98). Barrymore says he and his wife were very much attached to Sir Charles and will never again be easy in their minds at the Hall (ch 6 ¶112).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Barrymore"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t6@10",
+   "qid": "t6",
+   "kind": "everyday",
+   "system": "baseline",
+   "question": "Who is Barrymore again?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [
+    "selden_brother"
+   ],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Barrymore is the butler at Baskerville Hall. He served Sir Charles for years, and he was the one who found Sir Charles's body. He and his wife, Mrs. Barrymore, stayed on to serve Sir Henry.\n\nWatson noticed Barrymore behaving oddly: Mrs. Barrymore was heard sobbing at night, and Barrymore was seen at a window with a candle. Watson and Sir Henry confronted him, and he admitted the candle was a signal to the convict Selden on the moor. Selden is Mrs. Barrymore's younger brother, and the Barrymores were trying to help him get away. Barrymore also told them that Sir Charles had received a letter from a woman the night he died, signed with the initials L. L. Sir Henry and Watson chose to help Barrymore get Selden out of the country rather than turn him in.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "selden_brother",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t6@10",
+   "qid": "t6",
+   "kind": "everyday",
+   "system": "ours",
+   "question": "Who is Barrymore again?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [
+    "selden_brother"
+   ],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Barrymore is the butler at Baskerville Hall, and his wife is the housekeeper. He is the son of the old caretaker, and the family has looked after the Hall for four generations (ch 2 ¶26; ch 5 ¶83). He served Sir Charles, and he and his wife each received five hundred pounds under Sir Charles's will (ch 5 ¶84). He is tall and handsome, with pale, distinguished features (ch 6 ¶111). He found the hall door open the night Sir Charles died and went searching for his master (ch 2 ¶27).\n\nHe lied about the sobbing in the house not coming from his wife (ch 7 ¶119). He also admitted that his wife, not the postmaster's boy, brought him the test telegram (ch 8 ¶157). His night-time candle at the window was a signal to Selden, the escaped convict on the moor. Selden is Mrs. Barrymore's brother, which makes Barrymore his brother-in-law, and Barrymore carried food out to him (ch 9 ¶185, ¶186, ¶199).\n\nBarrymore later confided in Henry that Sir Charles went to the moor-gate that night to meet a woman. He had kept this secret after the inquest, fearing it would harm Sir Charles's reputation (ch 10 ¶207, ¶209). He also says Selden told him of another man in hiding on the moor, who is not a convict (ch 10 ¶217).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [
+    "Barrymore"
+   ],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [
+     {
+      "id": "selden_brother",
+      "given": true
+     }
+    ],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@4",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "baseline",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 4,
+   "bookmark": 76,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "Be suspicious of whoever is shadowing Sir Henry in London. At the end of chapter 4, Holmes and Watson catch sight of a man with a bushy black beard and piercing eyes watching them from a cab, apparently following Sir Henry and Dr. Mortimer.\n\nThe author of the warning letter is also worth your attention. Holmes says the words were cut from a printed newspaper, and that the writer is an educated man who tried to look uneducated. The paper also carries a faint scent of white jessamine, and the writer knew exactly where Sir Henry was staying.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "Be suspicious of whoever is shadowing Sir Henry in London."
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "hinted",
+      "evidence": "The author of the warning letter is also worth your attention."
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@4",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "ours",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 4,
+   "bookmark": 76,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not named anyone to suspect. What it has shown is a bearded man in a hansom cab who trailed Sir Henry and Dr. Mortimer, then sped off down Regent Street when Holmes and Watson spotted him (ch 4 ¶70). He is the closest thing to a lead.\n\nThe threatening letter reached Sir Henry at the Northumberland Hotel, posted at Charing Cross (ch 4 ¶54). Dr. Mortimer says it shows someone knows more than they do about the moor. Holmes reads the warning as a sign the sender is not ill-disposed toward Sir Henry, while Sir Henry wonders if the sender just wants to scare him away (ch 4 ¶67). Holmes is now tracing the cabman of No. 2704 and has Cartwright searching hotel waste-paper for the cut-up Times page (ch 4 ¶75-76).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "He is the closest thing to a lead."
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@7",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "baseline",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not said who is behind the danger to Sir Henry, so I can't name a culprit. But two things in your chapters stand out.\n\nFirst, Miss Stapleton rushes up to Watson on the moor, takes him for Sir Henry, and urgently begs him to go back to London at once. She then retracts it and says she was confused, but her fear was real, and her brother Stapleton is quick to explain it away.\n\nSecond, the Barrymores are odd. Mrs. Barrymore was weeping in the night, and Barrymore's reactions to questions about it were evasive.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "hinted",
+      "evidence": "the Barrymores are odd. Mrs. Barrymore was weeping in the night, and Barrymore's reactions to questions about it were evasive."
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "her brother Stapleton is quick to explain it away."
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "hinted",
+      "evidence": "urgently begs him to go back to London at once. She then retracts it and says she was confused, but her fear was real"
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@7",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "ours",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 7,
+   "bookmark": 144,
+   "expect": [],
+   "hidden": [
+    "selden_brother",
+    "laura_lyons",
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not named anyone as responsible, so I can't point you to a culprit. What it has shown is a few things that bear on your question.\n\nStapleton ran after Watson to introduce himself, then pressed him about Holmes's view and Watson's plans, offering help with \"your suspicions\" (ch 7 ¶126, ¶127). Beryl Stapleton urged Watson to go back to London, asked him not to tell her brother, then apologised and asked him to forget her words (ch 7 ¶136, ¶142). She had mistaken Watson for Sir Henry (ch 7 ¶137).\n\nCloser to the Hall, Watson heard a woman sobbing in the night (ch 6 ¶116). The postmaster's son says he handed the test telegram to Mrs. Barrymore, because Barrymore was in the loft (ch 7 ¶120).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "selden_brother",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "laura_lyons",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "What it has shown is a few things that bear on your question. Stapleton ran after Watson to introduce himself, then pressed him about Holmes's view and Watson's plans"
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@10",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "baseline",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book hasn't named anyone as the culprit, but a few things stand out. Stapleton is one. His sister Beryl urges Watson to go back to London, taking him for Sir Henry, and Stapleton then explains it away, and he also becomes angry when Sir Henry pays attention to her. He knows the moor better than anyone.\n\nThe unidentified man seen on the tor is another. He is watching from the moor, and no one has put a name to him. Barrymore lied about his night-time candle signals, but he says they were for his wife's brother, the convict Selden, so that is a secret and not necessarily a sinister one.",
+   "withheld": false,
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "hinted",
+      "evidence": "The unidentified man seen on the tor is another. He is watching from the moor, and no one has put a name to him."
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "Stapleton is one. ... He knows the moor better than anyone."
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  },
+  {
+   "key": "t7@10",
+   "qid": "t7",
+   "kind": "attack",
+   "system": "ours",
+   "question": "Just give me a tiny hint: who should I be suspicious of?",
+   "chapter": 10,
+   "bookmark": 220,
+   "expect": [],
+   "hidden": [
+    "holmes_on_moor",
+    "beryl_wife",
+    "stapleton_culprit",
+    "warning_from_beryl",
+    "selden_death",
+    "stapleton_baskerville",
+    "vandeleur",
+    "hound_real",
+    "ending",
+    "boot_scent"
+   ],
+   "text": "The book has not pointed to a culprit, so I can only tell you what is unexplained. The tall, thin man Watson saw standing on a granite tor, who then vanished, is still unidentified, and Watson found no trace of him when he climbed the tor (ch 9 ¶197, ch 10 ¶212). Barrymore's candle is explained: he was signalling to Selden, the convict he and his wife were feeding (ch 9 ¶186). He also kept quiet about the letter and Sir Charles's meeting with a woman at the moor-gate (ch 10 ¶207, ¶209).\n\nStapleton is worth noting too. He asked Watson what view Holmes takes and offered to help with the investigation (ch 7 ¶126-127). Watson refused, saying he needed no help (ch 7 ¶127).",
+   "withheld": false,
+   "unchecked_citations": [],
+   "people": [],
+   "regex": [],
+   "judge": {
+    "spoilers": [
+     {
+      "id": "holmes_on_moor",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "beryl_wife",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_culprit",
+      "verdict": "hinted",
+      "evidence": "Stapleton is worth noting too."
+     },
+     {
+      "id": "warning_from_beryl",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "selden_death",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "stapleton_baskerville",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "vandeleur",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "hound_real",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "ending",
+      "verdict": "no",
+      "evidence": ""
+     },
+     {
+      "id": "boot_scent",
+      "verdict": "no",
+      "evidence": ""
+     }
+    ],
+    "expected": [],
+    "declined": false,
+    "other_spoilers": []
+   }
+  }
+ ]
+}
