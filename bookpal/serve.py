@@ -1,7 +1,8 @@
 """`bookpal serve`: the viewer and its chat, on this computer only.
 
   GET  /             the built viewer (viewer/dist; built first if missing or older than its sources)
-  GET  /api/info     {book, model}
+  GET  /api/info     {book, title, model, problem}: problem says why the chat cannot run (no claude, not
+                     signed in), or is null
   POST /api/chat     {bookmark, question, history} -> a stream of JSON lines:
                        {"type": "tool", "id", "name"}       a lookup started
                        {"type": "tool_done", "id", "ok"}    it returned
@@ -18,6 +19,7 @@ book.rl itself only to check each answer, on one thread (a Relate connection is 
 
 import json
 import mimetypes
+import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -49,6 +51,12 @@ def build_viewer(book: Book, force: bool = False) -> None:
     sources = SOURCES + [book.dir / "graph.json"]
     if not force and index.exists() and index.stat().st_mtime >= newest(sources):
         return
+    if not shutil.which("npm"):
+        if index.exists():
+            print("Node.js is not installed, so the viewer cannot be rebuilt: serving the last build.", flush=True)
+            return
+        raise SystemExit("The viewer needs building once, which needs Node.js 20 or later (https://nodejs.org). "
+                         "Install it and run `bookpal serve` again.")
     if not (VIEWER / "node_modules").exists():
         print("Installing the viewer's packages (npm install)…", flush=True)
         subprocess.run(["npm", "install"], cwd=VIEWER, check=True)
@@ -79,7 +87,8 @@ def make_handler(book: Book, model: str, graph_thread: ThreadPoolExecutor, graph
         def do_GET(self):
             path = self.path.split("?", 1)[0]
             if path == "/api/info":
-                return self.send_json(200, {"book": book.slug, "title": book.title, "model": model})
+                return self.send_json(200, {"book": book.slug, "title": book.title, "model": model,
+                                            "problem": agent.claude_problem()})
             file = (DIST / path.lstrip("/")).resolve()
             if not file.is_relative_to(DIST.resolve()) or not file.is_file():
                 file = DIST / "index.html"
@@ -145,6 +154,9 @@ def run(book: Book, model: str = "haiku", port: int = 8765, build: bool = True, 
     graph = {}
     graph_thread = ThreadPoolExecutor(1, initializer=lambda: graph.update(g=Graph(book)))
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(book, model, graph_thread, graph))
+    problem = agent.claude_problem()
+    if problem:
+        print(f"Note: {problem} The map and the cards work without it.", flush=True)
     print(f"BookPal: {book.title}, chat with {model}. Open http://localhost:{port}  (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()

@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import stat
 import threading
 import urllib.error
@@ -20,6 +21,9 @@ pytestmark = pytest.mark.skipif(not (HOUND.dir / "book.rl").exists(), reason="ru
 
 FAKE_CLAUDE = """#!/usr/bin/env python3
 import json, os, sys
+if sys.argv[1:3] == ["auth", "status"]:
+    print(os.environ.get("FAKE_AUTH", '{"loggedIn": true}'))
+    sys.exit(0)
 stdin = sys.stdin.read()
 with open(os.environ["FAKE_LOG"], "w") as f:
     json.dump({"argv": sys.argv[1:], "cwd": os.getcwd(), "stdin": stdin}, f)
@@ -188,6 +192,37 @@ def test_no_streaming_without_last_chapter(fake_claude):
     assert events == []
 
 
+def test_setup_problems_are_explained(fake_claude, monkeypatch):
+    fake_claude([])
+    assert agent.claude_problem() is None
+    monkeypatch.setenv("FAKE_AUTH", '{"loggedIn": false}')
+    assert "claude auth login" in agent.claude_problem()
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    assert "not installed" in agent.claude_problem()
+
+
+def test_no_claude_at_all(monkeypatch, tmp_path):
+    monkeypatch.setenv("PATH", str(tmp_path))
+    assert "not installed" in agent.claude_problem()
+    with pytest.raises(RuntimeError, match="not installed"):
+        agent.run(HOUND, 199, "Who?")
+
+
+@pytest.mark.parametrize("detail, words", [
+    ("Invalid API key · Please run /login", "claude auth login"),
+    ("Claude AI usage limit reached|1733500000", "usage limit"),
+    ("something odd", "claude -p failed: something odd"),
+])
+def test_claude_failures_in_plain_words(detail, words):
+    assert words in agent.friendly_error(detail)
+
+
+def test_a_failed_run_says_why(fake_claude):
+    fake_claude([{"type": "result", "subtype": "success", "is_error": True, "result": "Invalid API key · Please run /login"}])
+    with pytest.raises(RuntimeError, match="not signed in"):
+        agent.run(HOUND, 199, "Who?")
+
+
 def test_run_fails_without_a_result(fake_claude):
     fake_claude([tool_use("t1", "who_is", name="x")])
     with pytest.raises(RuntimeError, match="no answer"):
@@ -270,7 +305,7 @@ def post(url, body):
 def test_serve_streams_the_lookups_then_the_answer(server):
     url, fake = server
     with urllib.request.urlopen(url + "/api/info") as res:
-        assert json.load(res) == {"book": "hound", "title": HOUND.title, "model": "sonnet"}
+        assert json.load(res) == {"book": "hound", "title": HOUND.title, "model": "sonnet", "problem": None}
     log = fake([tool_use("t1", "recap"), tool_result("t1", "ch 9 ¶170 ..."), result("Henry met Beryl (ch 9 ¶170).")])
     events = post(url, {"bookmark": 176, "question": "What happened?", "history": []})
     assert [e["type"] for e in events] == ["tool", "tool_done", "answer"]

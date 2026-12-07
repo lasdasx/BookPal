@@ -20,6 +20,7 @@ never carries the text the model typed into a tool, which could name something t
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,32 @@ MAX_QUESTION = 2000      # characters
 TIMEOUT = 300            # seconds for one answer
 MAX_MENTIONED = 12       # people lit up on the map
 WORKDIR = Path(tempfile.gettempdir()) / "bookpal-agent"  # empty: nothing for claude to discover here
+
+
+INSTALL_HINT = "Install Claude Code (https://claude.com/claude-code), then run `claude auth login`."
+LOGIN_HINT = "Claude Code is not signed in: run `claude auth login` in a terminal, then ask again."
+
+
+def claude_problem() -> str | None:
+    """Why the chat cannot run here, in words for the reader, or None if `claude` is installed and signed in."""
+    if not shutil.which("claude"):
+        return "The chat needs Claude Code, which is not installed. " + INSTALL_HINT
+    try:
+        proc = subprocess.run(["claude", "auth", "status", "--json"], capture_output=True, text=True, timeout=20)
+        status = json.loads(proc.stdout or "{}")
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
+        return None  # an older claude without `auth status`: let the first question tell
+    return None if status.get("loggedIn") else LOGIN_HINT
+
+
+def friendly_error(detail: str) -> str:
+    """A `claude -p` failure in words for the reader."""
+    low = detail.lower()
+    if any(w in low for w in ("/login", "not logged in", "invalid api key", "authentication", "oauth")):
+        return LOGIN_HINT
+    if any(w in low for w in ("usage limit", "rate limit", "limit reached", "credit")):
+        return "Your Claude plan's usage limit has been reached. Try again later, or use another model with --model."
+    return f"claude -p failed: {detail.strip()[:300]}"
 
 
 def mcp_config(book: Book, bookmark: int) -> str:
@@ -141,8 +168,11 @@ def run(book: Book, bookmark: int, question: str, history: list[dict] | None = N
     emit = on_event or (lambda e: None)
     WORKDIR.mkdir(exist_ok=True)
     t = time.time()
-    proc = subprocess.Popen(command(book, bookmark, model), cwd=WORKDIR, stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+    try:
+        proc = subprocess.Popen(command(book, bookmark, model), cwd=WORKDIR, stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+    except FileNotFoundError:
+        raise RuntimeError("The chat needs Claude Code, which is not installed. " + INSTALL_HINT) from None
     proc.stdin.write(user_message(question, history or []))
     proc.stdin.close()
     tools: dict[str, dict] = {}
@@ -186,8 +216,8 @@ def run(book: Book, bookmark: int, question: str, history: list[dict] | None = N
         if proc.poll() is None:
             proc.kill()
     if final is None or final.get("is_error") or not isinstance(final.get("result"), str):
-        detail = proc.stderr.read()[-800:] or (json.dumps(final)[:800] if final else "")
-        raise RuntimeError(f"claude -p returned no answer ({proc.returncode}): {detail}")
+        detail = proc.stderr.read()[-800:] or (str(final.get("result") or json.dumps(final))[:800] if final else "")
+        raise RuntimeError(friendly_error(detail or f"no answer (exit code {proc.returncode})"))
     usage = final.get("usage", {})
     return {"text": final["result"].strip(), "tools": list(tools.values()), "model": model, "stats": {
         "seconds": round(time.time() - t, 1),

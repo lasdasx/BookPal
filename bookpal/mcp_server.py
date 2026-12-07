@@ -10,6 +10,7 @@ Tools return the same text `bookpal ask` prints, with a citation (chapter and pa
 """
 
 import logging
+from concurrent.futures import Future, ThreadPoolExecutor
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
@@ -45,8 +46,8 @@ a later bookmark; you cannot move it.
 
 
 def build_server(g: Graph, bookmark: int, embed_model=None) -> MCPServer:
-    """The MCP server for one book at one bookmark. `embed_model`: a loaded embedding model for search
-    (loaded on the first search if not given)."""
+    """The MCP server for one book at one bookmark. `embed_model`: the embedding model for search, loaded or
+    a Future of it (being loaded in the background); loaded on the first search if not given."""
     book: Book = g.book
     # The tools are async but do their (millisecond) graph work inline: a Relate connection may only be used
     # from the thread that opened it, and the SDK would run plain functions in worker threads.
@@ -145,6 +146,8 @@ def build_server(g: Graph, bookmark: int, embed_model=None) -> MCPServer:
             raise ToolError(f"k must be 1-{MAX_K}")
 
         def run():
+            if isinstance(model["embed"], Future):
+                model["embed"] = model["embed"].result()
             if model["embed"] is None:
                 from bookpal.ingest import embed
                 model["embed"] = embed.model()
@@ -176,4 +179,7 @@ def run(book: Book, chapter: int | None = None, passage: int | None = None) -> N
         raise SystemExit(str(e)) from None
     logging.basicConfig(level=logging.INFO, format="bookpal mcp: %(message)s")  # stderr; stdout is the protocol
     log.info("serving %s at the %s", book.title, g.describe(bookmark))
-    build_server(g, bookmark).run("stdio")
+    # Load the search model while the agent makes its first lookups (about a second), so a search does not wait.
+    from bookpal.ingest import embed
+    loading = ThreadPoolExecutor(1).submit(embed.model)
+    build_server(g, bookmark, embed_model=loading).run("stdio")

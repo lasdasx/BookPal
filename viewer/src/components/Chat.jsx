@@ -46,7 +46,9 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
   const [messages, setMessages] = useState([]);
   const [typed, setTyped] = useState("");
   const [notice, setNotice] = useState(null);
-  const [server, setServer] = useState(null);   // {model} from /api/info, or {down: true}
+  const [server, setServer] = useState(null);   // {model, problem} from /api/info, or {down: true}
+  const blocked = server?.down ? "The chat needs `bookpal serve` running: start it with `uv run bookpal serve hound`."
+    : server?.problem ?? null;                    // why the chat cannot answer, in the reader's words
   const busy = messages.at(-1)?.status === "thinking";
   const abort = useRef(null);
   const end = useRef(null);
@@ -54,6 +56,18 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
   useEffect(() => {
     fetch("/api/info").then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
   }, []);
+
+  const stopping = useRef(false);
+  function stop() {
+    stopping.current = true;
+    abort.current?.abort();
+  }
+  function startOver() {
+    if (busy) stop();
+    setMessages([]);
+    setNotice(null);
+    onLight([]);
+  }
 
   // Moving the bookmark back makes earlier answers spoilers for the new place: start the conversation again.
   useEffect(() => {
@@ -81,7 +95,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
 
   async function send(question) {
     question = question.trim();
-    if (!question || busy) return;
+    if (!question || busy || blocked) return;
     setTyped("");
     setNotice(null);
     const history = [];
@@ -92,6 +106,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
                                { role: "bookpal", status: "thinking", lookups: [], bookmark }]);
     const ctrl = new AbortController();
     abort.current = ctrl;
+    stopping.current = false;
     try {
       await streamChat({ bookmark, question, history }, ctrl.signal, (e) => {
         if (e.type === "tool") update((m) => ({ ...m, lookups: [...m.lookups, { id: e.id, name: e.name, label: e.label, done: false }] }));
@@ -104,11 +119,15 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
         } else if (e.type === "withheld") update((m) => ({ ...m, status: "withheld" }));
         else if (e.type === "error") update((m) => ({ ...m, status: "error", error: e.message }));
       });
-      update((m) => (m.status === "thinking" ? { ...m, status: "error", error: "the answer stopped short" } : m));
+      update((m) => (m.status === "thinking" ? { ...m, status: "error", error: "The answer stopped short. Try asking again." } : m));
     } catch (err) {
-      if (ctrl.signal.aborted) return;
-      update((m) => ({ ...m, status: "error", error: server?.down || err instanceof TypeError
-        ? "the chat needs `bookpal serve` running" : err.message }));
+      if (ctrl.signal.aborted) {
+        // Stopped by the reader: keep what was written so far. (A bookmark moved back clears everything.)
+        if (stopping.current) update((m) => (m.status === "thinking" ? { ...m, status: "stopped" } : m));
+        return;
+      }
+      update((m) => ({ ...m, status: "error", error: err instanceof TypeError
+        ? "BookPal’s server is not answering. Is `bookpal serve` still running?" : `Something went wrong: ${err.message}` }));
     }
   }
 
@@ -125,12 +144,13 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
     <div className="chat">
       <div className="chat-log" aria-live="polite" ref={log}>
         {notice && <p className="notice">{notice}</p>}
+        {blocked && <p className="notice problem"><Code text={blocked} /></p>}
         {!messages.length && (
           <div className="chat-empty">
             <p>Ask anything about what you’ve read. BookPal looks it up in the book, only up to your bookmark,
               and shows you where each answer comes from.</p>
             <ul className="suggestions">
-              {suggestions.map((s) => <li key={s}><button onClick={() => send(s)}>{s}</button></li>)}
+              {suggestions.map((s) => <li key={s}><button onClick={() => send(s)} disabled={!!blocked}>{s}</button></li>)}
             </ul>
             <p className="hint">Or click a person on the map. Enter sends; Shift+Enter starts a new line.</p>
           </div>
@@ -142,18 +162,19 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
       </div>
 
       <form className="chat-box" onSubmit={(e) => { e.preventDefault(); send(typed); }}>
-        <textarea value={typed} onChange={(e) => setTyped(e.target.value)} rows={2} maxLength={2000}
+        <textarea value={typed} onChange={(e) => setTyped(e.target.value)} rows={2} maxLength={2000} disabled={!!blocked}
                   placeholder="Ask about anyone or anything you’ve read…"
                   aria-label="Your question"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(typed); }
                   }} />
-        <button type="submit" disabled={busy || !typed.trim()}>Ask</button>
+        {busy ? <button type="button" className="stop" onClick={stop}>Stop</button>
+          : <button type="submit" disabled={!typed.trim() || !!blocked}>Ask</button>}
       </form>
-      <p className="chat-foot">
-        {server?.down ? <>The chat needs <code>bookpal serve</code> running.</>
-          : server ? <>Answers by {cap(server.model)} on your Claude plan, from the book up to your bookmark.</> : " "}
-      </p>
+      <div className="chat-foot">
+        <span>{server && !blocked ? <>Answers by {cap(server.model)} on your Claude plan, from the book up to your bookmark.</> : " "}</span>
+        {messages.length > 0 && <button className="link" onClick={startOver}>New conversation</button>}
+      </div>
     </div>
   );
 }
@@ -183,7 +204,15 @@ function Reply({ m, current, onLight, onPassage, onAsk }) {
   if (m.status === "withheld") {
     return <div className="msg bookpal"><p className="note">That answer was held back: it pointed past your bookmark. Try asking another way.</p></div>;
   }
-  if (m.status === "error") return <div className="msg bookpal"><p className="note">Something went wrong: {m.error}.</p></div>;
+  if (m.status === "error") return <div className="msg bookpal"><p className="note"><Code text={m.error} /></p></div>;
+  if (m.status === "stopped") {
+    return (
+      <div className="msg bookpal">
+        {m.draft && <div className="draft"><AnswerText text={m.draft} onPassage={onPassage} /></div>}
+        <p className="note">Stopped.</p>
+      </div>
+    );
+  }
   return (
     <div className="msg bookpal" onClick={() => onLight(m.mentioned.map((id) => [id]))}
          title="Click to light up the people in this answer on the map">
@@ -251,6 +280,11 @@ function AnswerText({ text, onPassage }) {
       )))}
     </p>
   ));
+}
+
+/** Text with `backticked` commands shown as code. */
+function Code({ text }) {
+  return text.split(/`([^`]+)`/).map((bit, i) => (i % 2 ? <code key={i}>{bit}</code> : bit));
 }
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
