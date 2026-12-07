@@ -40,6 +40,7 @@ const methods = {
   connect: ({ bookmark, a, b, ids }) => withPathIds(ask.connect(g, bookmark, a, b, { ids }), bookmark),
   recap: ({ bookmark, since }) => ask.recap(g, bookmark, since),
   passage: ({ bookmark, order }) => ask.passage(g, bookmark, order),
+  locate: ({ line }) => ask.locate(g, line),
 };
 
 self.onmessage = async ({ data: { id, method, args } }) => {

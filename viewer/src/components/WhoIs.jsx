@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAsk } from "../useAsk.js";
-import { Cite, Held } from "./common.jsx";
+import { Cite, Held, usePlace } from "./common.jsx";
 
 const FIRST = 3, LATEST = 7;
 
@@ -18,6 +18,7 @@ export default function WhoIsCard({ bookmark, id, name, onPassage, onAsk }) {
 }
 
 function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
+  const place = usePlace();
   if (!a.found) {
     if (a.candidates.length) {
       return (
@@ -75,7 +76,7 @@ function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
           <h3>Believed earlier, later overturned</h3>
           <ul className="facts earlier">
             {a.earlier_relationships.map((r, i) => (
-              <li key={`r${i}`}><s><Rel r={r} /></s> <Cite cite={r.cite} onPassage={onPassage} /> <span className="note">overturned at ¶{r.superseded_at}</span></li>
+              <li key={`r${i}`}><s><Rel r={r} /></s> <Cite cite={r.cite} onPassage={onPassage} /> <span className="note">overturned at {place(r.superseded_at).label}</span></li>
             ))}
             {a.earlier_facts.map((f, i) => <Fact key={`f${i}`} f={f} onPassage={onPassage} struck />)}
           </ul>
@@ -90,12 +91,13 @@ function Rel({ r }) {
 }
 
 function Fact({ f, onPassage, struck = false }) {
+  const place = usePlace();
   const text = struck ? <s>{f.text}</s> : f.text;
   return (
     <li className={`fact ${f.kind}`}>
       {f.kind === "claim" && <span className="claimant">{f.claimed_by ? `${f.claimed_by} claims` : "A claim"}: </span>}
       {text} <Cite cite={f.cite} onPassage={onPassage} />
-      {struck && <span className="note"> overturned at ¶{f.superseded_at}</span>}
+      {struck && <span className="note"> overturned at {place(f.superseded_at).label}</span>}
     </li>
   );
 }

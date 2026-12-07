@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import ConnectCard from "./Connect.jsx";
 import PassagesCard from "./Passages.jsx";
 import RecapCard from "./Recap.jsx";
+import { usePlace } from "./common.jsx";
 import WhoIsCard from "./WhoIs.jsx";
 
 // What each lookup is called while it runs, if the server sent no label. The model's own words for a lookup
@@ -180,6 +181,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
 }
 
 function Reply({ m, current, onLight, onPassage, onAsk }) {
+  const place = usePlace();
   if (m.status === "thinking") {
     const steps = m.lookups.map((l) => ({ key: l.id, text: l.label || DOING[l.name] || "Looking it up", done: l.done }));
     // Before the first lookup the model is reading the question; after each round of lookups it either looks up
@@ -216,13 +218,13 @@ function Reply({ m, current, onLight, onPassage, onAsk }) {
   return (
     <div className="msg bookpal" onClick={() => onLight(m.mentioned.map((id) => [id]))}
          title="Click to light up the people in this answer on the map">
-      {m.bookmark < current && <p className="meta">Answered at passage {m.bookmark}.</p>}
+      {m.bookmark < current && <p className="meta">Answered with your bookmark at {place(m.bookmark).label}.</p>}
       <AnswerText text={m.answer} onPassage={onPassage} />
       {m.cited.length > 0 && (
         <p className="verified">
           {m.unchecked_citations.length === 0
             ? <>✓ Every passage cited is before your bookmark and came from a lookup.</>
-            : <>✓ Every passage cited is before your bookmark. Not from a lookup, so check them: {m.unchecked_citations.map((n) => `¶${n}`).join(", ")}.</>}
+            : <>✓ Every passage cited is before your bookmark. Not from a lookup, so check them: {m.unchecked_citations.map((n) => place(n).label).join(", ")}.</>}
         </p>
       )}
       {m.cards.length > 0 && (
@@ -236,12 +238,13 @@ function Reply({ m, current, onLight, onPassage, onAsk }) {
 }
 
 function Card({ c, bookmark, onLight, onPassage, onAsk }) {
+  const place = usePlace();
   const [open, setOpen] = useState(false);
   const box = useRef(null);
   const label = c.card === "who_is" ? `Who is ${c.name}`
     : c.card === "connect" ? `${c.names[0]} and ${c.names[1]}`
       : c.card === "recap" ? `What happened since chapter ${c.since}`
-        : `${c.orders.length === 1 ? "Passage" : "Passages"} ${c.orders.map((n) => `¶${n}`).join(", ")}`;
+        : `${c.orders.length === 1 ? "Passage" : "Passages"} ${c.orders.map((n) => place(n).label).join(", ")}`;
   return (
     <details className="card" open={open} ref={box}
              onToggle={(e) => {
@@ -262,24 +265,45 @@ function Card({ c, bookmark, onLight, onPassage, onAsk }) {
   );
 }
 
-/** The answer's paragraphs, with each ¶ in a citation as a button that opens the passage. */
+/** The answer's paragraphs. The agent cites by whole-book passage number, "(ch 7 ¶128)" or "(¶176–177, ¶180)";
+ * each citation is shown as the reader's places, "(ch 9 · 16/39–17/39, ch 9 · 20/39)", each a button that
+ * opens the passage. */
 function AnswerText({ text, onPassage }) {
   return text.split(/\n\s*\n/).map((para, i) => (
     <p key={i}>
-      {para.split(CITES).map((part, j) => (j % 2 === 0 ? part : (
-        <span key={j} className="cites">
-          {part.split(/(¶\s*\d+|[–—-]\s*¶?\s*\d+)/).map((bit, k, bits) => {
-            const n = /^(¶|[–—-])\s*¶?\s*(\d+)$/.exec(bit);
-            // A range's end ("¶176–177") is a passage too, if a ¶ number comes just before it.
-            if (!n || (n[1] !== "¶" && !/^¶/.test(bits[k - 2] ?? ""))) return bit;
-            const order = Number(n[2]);
-            return <button key={k} className="cite" onClick={(e) => { e.stopPropagation(); onPassage(order); }}
-                           title={`Open passage ${order}`}>{n[1] === "¶" ? "¶" : `${n[1]}`}{order}</button>;
-          })}
-        </span>
-      )))}
+      {para.split(CITES).map((part, j) => (j % 2 === 0 ? part : <Citation key={j} text={part} onPassage={onPassage} />))}
     </p>
   ));
+}
+
+function Citation({ text, onPassage }) {
+  const place = usePlace();
+  // Each ¶N, and each range end "–N" that comes straight after one.
+  const items = [];
+  for (const m of text.matchAll(/¶\s*(\d+)|([–—-])\s*¶?\s*(\d+)/g)) {
+    const last = items[items.length - 1];
+    if (m[1]) items.push({ order: Number(m[1]), rangeEnd: false, at: m.index + m[0].length });
+    else if (last && /^\s*$/.test(text.slice(last.at, m.index))) items.push({ order: Number(m[3]), rangeEnd: true, at: m.index + m[0].length });
+  }
+  if (!items.length) return text;
+  return (
+    <span className="cites">
+      (
+      {items.map((it, k) => {
+        const p = place(it.order);
+        const prev = k > 0 ? place(items[k - 1].order) : null;
+        const label = it.rangeEnd && prev?.chapter === p.chapter ? `${p.k}/${p.of}` : p.label;
+        return (
+          <span key={k}>
+            {k > 0 && (it.rangeEnd ? "–" : ", ")}
+            <button className="cite" onClick={(e) => { e.stopPropagation(); onPassage(it.order); }}
+                    title={`Open chapter ${p.chapter}, passage ${p.k} of ${p.of}`}>{label}</button>
+          </span>
+        );
+      })}
+      )
+    </span>
+  );
 }
 
 /** Text with `backticked` commands shown as code. */

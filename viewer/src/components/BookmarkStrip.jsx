@@ -42,7 +42,7 @@ export default function BookmarkStrip({ chapters, lastPassage, bookmark, onChang
       </div>
       <div className="strip" ref={strip} role="slider" tabIndex={0} aria-label="Bookmark"
            aria-valuemin={1} aria-valuemax={lastPassage} aria-valuenow={bookmark}
-           aria-valuetext={`Chapter ${here.n}, passage ${bookmark} of ${lastPassage}`}
+           aria-valuetext={`Chapter ${here.n}, passage ${bookmark - here.first_passage + 1} of ${here.last_passage - here.first_passage + 1}`}
            onKeyDown={onKey}
            onPointerDown={(e) => { strip.current.setPointerCapture(e.pointerId); fromPointer(e); }}
            onPointerMove={(e) => strip.current.hasPointerCapture(e.pointerId) && fromPointer(e)}>

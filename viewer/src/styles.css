@@ -71,6 +71,22 @@ button, input, select { font: inherit; color: inherit; }
 
 .where { margin: 8px 0 0; font: 18px/1.4 var(--serif); max-width: 75ch; }
 .where em { font-style: italic; }
+.read-to { margin: 4px 0 0; font-size: 15px; color: var(--moss); max-width: 90ch; }
+.last-words {
+  border: 0; background: none; padding: 0; cursor: pointer; color: var(--peat); text-align: left;
+  font: italic 17px/1.4 var(--serif);
+}
+.last-words:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gorse); }
+.find-place { margin-top: 8px; font-size: 15px; }
+.find-place label { display: block; color: var(--moss); margin-bottom: 4px; }
+.find-row { display: flex; gap: 8px; align-items: center; max-width: 720px; }
+.find-row input { flex: 1; }
+.find-row button[type="submit"] {
+  border: 1px solid var(--peat); background: var(--peat); color: var(--paper); border-radius: 3px; padding: 3px 14px; cursor: pointer;
+}
+.find-row button[type="submit"]:disabled { opacity: 0.4; cursor: default; }
+.find-place .note { margin: 4px 0 0; }
+.find-result { margin: 6px 0 0; padding: 6px 12px; border-left: 4px solid var(--gorse); background: var(--paper); font-size: 15px; max-width: 90ch; }
 
 /* ---------------------------------------------------------------- reveal banner */
 .reveal-banner {
@@ -255,6 +271,8 @@ code { font-size: 0.92em; }
 .reader-text p { font: 19px/1.6 var(--serif); margin: 0 0 0.8em; max-width: 66ch; }
 .reader-nav { display: flex; justify-content: space-between; margin-top: 16px; }
 .reader-nav button:disabled { opacity: 0.35; cursor: default; }
+.reader-nav .read-on { font-weight: 500; }
+.reader-where em { font-style: italic; }
 .dismiss { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--moss); }
 
 /* ---------------------------------------------------------------- small screens, reduced motion */

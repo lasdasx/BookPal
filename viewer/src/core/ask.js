@@ -322,3 +322,56 @@ export function passage(g, bookmark, order) {
                   passage: rows.length ? { id, text: rows[0].text, revealed_at: rows[0].revealed_at,
                                            cite: cite(g, rows[0].revealed_at) } : null }, bookmark);
 }
+
+// ---------------------------------------------------------------- find my place
+
+export const LOCATE_MIN_WORDS = 4;
+export const READ_TAIL_WORDS = 30;   // a line this close to a passage's end counts the passage as read
+
+const normWords = (s) => s.toLowerCase().replace(/[’‘]/g, "'").match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) ?? [];
+
+const bookWords = new WeakMap();   // graph -> every word of the book in order, and the passage each one is in
+function wordsOfBook(g) {
+  if (bookWords.has(g)) return bookWords.get(g);
+  const ids = Array.from({ length: g.lastPassage }, (_, i) => `P${String(i + 1).padStart(4, "0")}`);
+  const words = [], passageOf = [], firstWord = new Map();
+  // Read without the gate on purpose: the reader's own line is matched against the whole book, and the answer
+  // carries only a place, never any of the text around it.
+  for (const r of g.rows("passages", { bookmark: g.lastPassage, ids })) {
+    firstWord.set(r.revealed_at, words.length);
+    for (const w of normWords(r.text)) {
+      words.push(w);
+      passageOf.push(r.revealed_at);
+    }
+  }
+  bookWords.set(g, { words, passageOf, firstWord });
+  return bookWords.get(g);
+}
+
+/** Where a line the reader typed (from the page they stopped on) is in the book, and the bookmark that goes
+ * with it. The bookmark never runs ahead of the reader: if the line is partway through a passage, the bookmark
+ * is the passage before, unless the line is within READ_TAIL_WORDS of the passage's end.
+ * Returns {status: "found"|"too_short"|"not_found"|"ambiguous", ...}. A found answer holds the passage the line
+ * is in (`stopped_in`), the bookmark, how many words of that passage are left after the line, and whether the
+ * passage counts as read. No answer holds any of the book's text. */
+export function locate(g, line) {
+  const query = normWords(line);
+  if (query.length < LOCATE_MIN_WORDS) return { command: "locate", status: "too_short", min_words: LOCATE_MIN_WORDS };
+  const { words, passageOf, firstWord } = wordsOfBook(g);
+  const ends = [];
+  for (let i = 0; i + query.length <= words.length; i++) {
+    let j = 0;
+    while (j < query.length && words[i + j] === query[j]) j++;
+    if (j === query.length) ends.push(i + query.length - 1);
+  }
+  if (!ends.length) return { command: "locate", status: "not_found" };
+  // The same words twice in one passage put the reader in the same place; in two passages, they do not.
+  if (new Set(ends.map((e) => passageOf[e])).size > 1) return { command: "locate", status: "ambiguous", count: ends.length };
+  const end = ends[ends.length - 1];
+  const order = passageOf[end];
+  const next = firstWord.get(order + 1) ?? words.length;
+  const wordsLeft = next - end - 1;
+  const counted = wordsLeft <= READ_TAIL_WORDS;
+  return { command: "locate", status: "found", stopped_in: order, words_left: wordsLeft, counted,
+           bookmark: counted ? order : Math.max(1, order - 1) };
+}

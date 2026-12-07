@@ -3,7 +3,8 @@ import BookmarkStrip from "./components/BookmarkStrip.jsx";
 import CharacterMap from "./components/CharacterMap.jsx";
 import Chat from "./components/Chat.jsx";
 import PassageReader from "./components/PassageReader.jsx";
-import { sentenceCase } from "./components/common.jsx";
+import WhereAmI from "./components/WhereAmI.jsx";
+import { Chapters, sentenceCase } from "./components/common.jsx";
 import { useAsk } from "./useAsk.js";
 
 const STORE = "bookpal.hound.bookmark";
@@ -57,9 +58,10 @@ function Reader({ info }) {
   const pick = useCallback((node) => setRequest({ text: `Who is ${node.name}?` }), []);
 
   const openPassage = useCallback((order) => setReading(order), []);
-  const chapter = chapters.find((c) => c.first_passage <= bookmark && bookmark <= c.last_passage);
+  const readOn = useCallback((order) => { setBookmark(order); setReading(order); }, []);
 
   return (
+    <Chapters.Provider value={chapters}>
     <div className="app">
       <header className="masthead">
         <p className="wordmark">BookPal</p>
@@ -68,11 +70,7 @@ function Reader({ info }) {
 
       <section className="bookmark" aria-label="Your bookmark">
         <BookmarkStrip chapters={chapters} lastPassage={lastPassage} bookmark={bookmark} onChange={setBookmark} />
-        <p className="where">
-          {bookmark === chapter.last_passage ? <>You’ve finished chapter {chapter.n}, <em>{chapter.title}</em>.</>
-            : <>You’re in chapter {chapter.n}, <em>{chapter.title}</em>, passage {bookmark - chapter.first_passage + 1} of {chapter.last_passage - chapter.first_passage + 1}.</>}
-          {" "}Everything below comes from the book up to here.
-        </p>
+        <WhereAmI bookmark={bookmark} onBookmark={setBookmark} onPassage={openPassage} />
       </section>
 
       {announce.length > 0 && (
@@ -104,8 +102,9 @@ function Reader({ info }) {
         </section>
       </main>
 
-      {reading != null && <PassageReader bookmark={bookmark} order={reading} chapters={chapters}
-                                         onClose={() => setReading(null)} onOpen={setReading} />}
+      {reading != null && <PassageReader bookmark={bookmark} lastPassage={lastPassage} order={reading}
+                                         onClose={() => setReading(null)} onOpen={setReading} onReadOn={readOn} />}
     </div>
+    </Chapters.Provider>
   );
 }
