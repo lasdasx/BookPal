@@ -1,4 +1,22 @@
-// The page's side of the worker: call(method, args) returns a promise of the result.
+// The page's side of the worker: call(method, args) returns a promise of the result. And api(): requests to
+// `bookpal serve`.
+
+/** The book this page shows (?book=<slug>), or null for the library. */
+export const BOOK = new URLSearchParams(location.search).get("book");
+
+/** A JSON request to `bookpal serve`. Every POST carries X-BookPal, which pages from other sites cannot send. */
+export async function api(path, { method = "GET", body, headers = {} } = {}) {
+  const json = body !== undefined && !(body instanceof Blob);
+  const res = await fetch(path, {
+    method,
+    headers: { ...(method === "GET" ? {} : { "X-BookPal": "1" }), ...(json ? { "Content-Type": "application/json" } : {}), ...headers },
+    body: json ? JSON.stringify(body) : body,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error ?? `the server answered ${res.status}`);
+  return data;
+}
+
 const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
 const pending = new Map();
 let next = 0;

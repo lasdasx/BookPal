@@ -285,26 +285,26 @@ def test_an_answer_citing_past_the_bookmark_is_withheld(g, text):
 
 @pytest.fixture
 def server(fake_claude):
-    graph = {}
-    pool = ThreadPoolExecutor(1, initializer=lambda: graph.update(g=Graph(HOUND)))
-    httpd = ThreadingHTTPServer(("127.0.0.1", 0), serve.make_handler(HOUND, "sonnet", pool, graph))
+    graphs = serve.Graphs()
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), serve.make_handler("sonnet", graphs, serve.Jobs()))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{httpd.server_address[1]}", fake_claude
     httpd.shutdown()
     httpd.server_close()
-    pool.shutdown()
+    graphs.close()
 
 
-def post(url, body):
-    req = urllib.request.Request(url + "/api/chat", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"}, method="POST")
+def post(url, body, headers=None):
+    req = urllib.request.Request(url + "/api/chat", data=json.dumps({"book": "hound", **body}).encode(),
+                                 headers=headers if headers is not None else {"Content-Type": "application/json",
+                                                                              "X-BookPal": "1"}, method="POST")
     with urllib.request.urlopen(req, timeout=60) as res:
         return [json.loads(line) for line in res.read().decode().splitlines() if line.strip()]
 
 
 def test_serve_streams_the_lookups_then_the_answer(server):
     url, fake = server
-    with urllib.request.urlopen(url + "/api/info") as res:
+    with urllib.request.urlopen(url + "/api/info?book=hound") as res:
         assert json.load(res) == {"book": "hound", "title": HOUND.title, "model": "sonnet", "problem": None}
     log = fake([tool_use("t1", "recap"), tool_result("t1", "ch 9 ¶170 ..."), result("Henry met Beryl (ch 9 ¶170).")])
     events = post(url, {"bookmark": 176, "question": "What happened?", "history": []})
@@ -320,9 +320,30 @@ def test_serve_withholds_a_late_answer(server):
     assert post(url, {"bookmark": 176, "question": "What next?"}) == [{"type": "withheld"}]
 
 
+def test_serve_refuses_a_post_without_its_header(server):
+    """A page on another site cannot set X-BookPal, so it cannot make the chat spend the reader's plan."""
+    url, fake = server
+    log = fake([result("x")])
+    with pytest.raises(urllib.error.HTTPError) as e:
+        post(url, {"bookmark": 9, "question": "x"}, headers={"Content-Type": "application/json"})
+    assert e.value.code == 403
+    with pytest.raises(FileNotFoundError):
+        log()  # claude was never started
+
+
+def test_serve_refuses_a_request_for_another_host(server):
+    """DNS rebinding: a request naming another host is refused even though it reached 127.0.0.1."""
+    url, _ = server
+    req = urllib.request.Request(url + "/api/books", headers={"Host": "evil.example"})
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(req)
+    assert e.value.code == 403
+
+
 @pytest.mark.parametrize("body", [{"bookmark": 0, "question": "x"}, {"bookmark": 9999, "question": "x"},
                                   {"bookmark": "9", "question": "x"}, {"question": "x"},
-                                  {"bookmark": 9, "question": 5}])
+                                  {"bookmark": 9, "question": 5}, {"book": "nope", "bookmark": 9, "question": "x"},
+                                  {"book": "../hound", "bookmark": 9, "question": "x"}])
 def test_serve_refuses_bad_requests(server, body):
     url, _ = server
     with pytest.raises(urllib.error.HTTPError) as e:

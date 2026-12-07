@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BOOK } from "../client.js";
 import ConnectCard from "./Connect.jsx";
 import PassagesCard from "./Passages.jsx";
 import RecapCard from "./Recap.jsx";
@@ -22,7 +23,8 @@ const CITES = /(\((?:ch(?:apter)?\.?\s*\d+[,;\s]*)?¶[^()]*\))/g;
 /** Stream an answer from `bookpal serve`: one JSON event per line. */
 async function streamChat(body, signal, onEvent) {
   const res = await fetch("/api/chat", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+    method: "POST", headers: { "Content-Type": "application/json", "X-BookPal": "1" },
+    body: JSON.stringify({ book: BOOK, ...body }), signal,
   });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `the server answered ${res.status}`);
   const reader = res.body.getReader();
@@ -48,14 +50,14 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
   const [typed, setTyped] = useState("");
   const [notice, setNotice] = useState(null);
   const [server, setServer] = useState(null);   // {model, problem} from /api/info, or {down: true}
-  const blocked = server?.down ? "The chat needs `bookpal serve` running: start it with `uv run bookpal serve hound`."
+  const blocked = server?.down ? "The chat needs `bookpal serve` running: start it with `uv run bookpal serve`."
     : server?.problem ?? null;                    // why the chat cannot answer, in the reader's words
   const busy = messages.at(-1)?.status === "thinking";
   const abort = useRef(null);
   const end = useRef(null);
 
   useEffect(() => {
-    fetch("/api/info").then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
+    fetch(`/api/info?book=${encodeURIComponent(BOOK)}`).then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
   }, []);
 
   const stopping = useRef(false);

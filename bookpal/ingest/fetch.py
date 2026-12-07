@@ -16,6 +16,8 @@ END_RE = re.compile(r"^\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG EBOOK.*\*\*\*
 
 
 def download(book: Book, force: bool = False) -> str:
+    if book.gutenberg_id is None:
+        raise SystemExit(f"{book.title} was added from a file, not Project Gutenberg: run `bookpal build {book.slug}`")
     if force or not book.raw_path.exists():
         book.raw_path.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(URL.format(id=book.gutenberg_id), headers={"User-Agent": "bookpal-ingest"})

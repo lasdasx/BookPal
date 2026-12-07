@@ -139,9 +139,10 @@ def apply(reg: dict, verdicts: dict[str, dict], order: dict[str, int]) -> tuple[
 
 
 def run(book: Book, run_name: str, force: bool = False, model: str | None = None,
-        chapters: list[int] | None = None) -> dict | None:
+        chapters: list[int] | None = None, progress=None, calls: bool = True) -> dict | None:
     """Verify with `model` (default: the extraction model). With `chapters`, verify only those and report,
-    without writing the verified registry."""
+    without writing the verified registry. progress(chapter, last) is called before each chapter; calls=False
+    raises instead of calling the model."""
     run_dir = book.dir / "extracted" / run_name
     reg = json.loads((run_dir / "registry.json").read_text())
     data = json.loads(book.passages_path.read_text())
@@ -171,9 +172,13 @@ def run(book: Book, run_name: str, force: bool = False, model: str | None = None
         key = hashlib.sha256(json.dumps([model, system, schema, user]).encode()).hexdigest()
         path = out_dir / f"ch{ch['n']:02d}.json"
         saved = json.loads(path.read_text()) if path.exists() else None
+        if progress:
+            progress(ch["n"], data["chapters"][-1]["n"])
         if saved and saved["input_sha256"] == key and not force:
             result = saved
             print(f"verify ch {ch['n']:>2}: cached")
+        elif not calls:
+            raise RuntimeError(f"chapter {ch['n']} has no up-to-date saved verification, and model calls are off")
         else:
             print(f"verify ch {ch['n']:>2}: {len(items)} items, calling {model}…", flush=True)
             result = {"chapter": ch["n"], "model": model, "input_sha256": key,

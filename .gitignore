@@ -11,3 +11,6 @@ viewer/dist/
 # bookpal qa answer cache (the spoiler test commits its own results)
 books/*/qa/
 books/*/spoiler/cache/
+# Where a build is, and its log (bookpal build)
+books/*/status.json
+books/*/build.log

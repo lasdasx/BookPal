@@ -198,7 +198,11 @@ def call_claude(model: str, system: str, schema: dict, user: str, effort: str | 
     }
 
 
-def run(book: Book, model: str, chapters: list[int], effort: str | None = None, force: bool = False) -> dict:
+def run(book: Book, model: str, chapters: list[int], effort: str | None = None, force: bool = False,
+        progress=None, calls: bool = True) -> dict:
+    """Extract `chapters` (every chapter before the last one asked for needs an up-to-date result, since it feeds
+    the registry). progress(chapter, last) is called before each chapter; calls=False raises instead of calling
+    the model."""
     data = json.loads(book.passages_path.read_text(encoding="utf-8"))
     order = {p["id"]: p["order"] for p in data["passages"]}
     system = PROMPT_PATH.read_text(encoding="utf-8")
@@ -216,6 +220,8 @@ def run(book: Book, model: str, chapters: list[int], effort: str | None = None, 
         key = hashlib.sha256(json.dumps([model, effort, system, schema, user]).encode()).hexdigest()
         path = out_dir / f"ch{ch['n']:02d}.json"
         saved = json.loads(path.read_text()) if path.exists() else None
+        if progress:
+            progress(ch["n"], last)
 
         if saved and saved["input_sha256"] == key and not force:
             result = saved
@@ -223,6 +229,8 @@ def run(book: Book, model: str, chapters: list[int], effort: str | None = None, 
         elif ch["n"] not in chapters:
             raise SystemExit(f"chapter {ch['n']} is needed for the registry but has no up-to-date output; "
                              f"include it in --chapters")
+        elif not calls:
+            raise RuntimeError(f"chapter {ch['n']} has no up-to-date saved extraction, and model calls are off")
         else:
             print(f"ch {ch['n']:>2}: calling {model} ({len(passages)} passages, prompt ~{len(user) // 4:,} tokens)…",
                   flush=True)

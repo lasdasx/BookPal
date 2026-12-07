@@ -1,9 +1,9 @@
-// The book's graph lives in this worker: Relate WASM, an in-memory RelateDb filled from graph.json, and the
-// shared queries. The page sends {id, method, args} and gets {id, result} or {id, error}. The chat's cards and
+// The book's graph lives in this worker: Relate WASM, an in-memory RelateDb filled from the book's graph.json
+// (served by `bookpal serve` at /books/<slug>/graph.json), and the shared queries. The page first sends "open"
+// with the book's slug, then {id, method, args}, and gets {id, result} or {id, error}. The chat's cards and
 // the map are drawn from these answers; the chat's own lookups run in `bookpal serve`'s MCP server.
 import init, { RelateDb } from "@relate/relate-wasm";
 import wasmUrl from "@relate/relate-wasm/relate_bg.wasm?url";
-import graphUrl from "../../books/hound/graph.json?url";
 import queriesText from "../../bookpal/queries.cypher?raw";
 import * as ask from "./core/ask.js";
 import { Graph } from "./core/graph.js";
@@ -11,10 +11,13 @@ import { loadSnapshot } from "./core/load.js";
 import { parseQueries } from "./core/queries.js";
 
 let g;
-const ready = (async () => {
+let ready = null;
+
+async function open(slug) {
   const [, snap] = await Promise.all([
     init({ module_or_path: wasmUrl }),
-    fetch(graphUrl).then((r) => {
+    fetch(`/books/${encodeURIComponent(slug)}/graph.json`).then((r) => {
+      if (r.status === 404) throw new Error("this book is not in the library, or it is not built yet");
       if (!r.ok) throw new Error(`could not fetch the book's graph: HTTP ${r.status}`);
       return r.json();
     }),
@@ -24,7 +27,7 @@ const ready = (async () => {
   loadSnapshot(db, snap);
   g = new Graph(db, parseQueries(queriesText));
   return { book: g.book, chapters: g.chapters, lastPassage: g.lastPassage, loadMs: Math.round(performance.now() - t) };
-})();
+}
 
 // The names on each connection path, as person ids, so the map can light the path up.
 function withPathIds(answer, bookmark) {
@@ -34,7 +37,7 @@ function withPathIds(answer, bookmark) {
 }
 
 const methods = {
-  info: () => ready,
+  open: ({ slug }) => (ready ??= open(slug)),
   view: ({ bookmark }) => ({ map: ask.characterMap(g, bookmark), reveals: ask.reveals(g, bookmark).reveals }),
   whoIs: ({ bookmark, name, id }) => ask.whoIs(g, bookmark, name, { id }),
   connect: ({ bookmark, a, b, ids }) => withPathIds(ask.connect(g, bookmark, a, b, { ids }), bookmark),
@@ -45,7 +48,10 @@ const methods = {
 
 self.onmessage = async ({ data: { id, method, args } }) => {
   try {
-    await ready;
+    if (method !== "open") {
+      if (!ready) throw new Error("no book is open");
+      await ready;
+    }
     self.postMessage({ id, result: await methods[method](args ?? {}) });
   } catch (err) {
     // A SpoilerError carries the late item in its message: send only its name, never its content.

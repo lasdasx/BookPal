@@ -2,16 +2,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BookmarkStrip from "./components/BookmarkStrip.jsx";
 import CharacterMap from "./components/CharacterMap.jsx";
 import Chat from "./components/Chat.jsx";
+import Library from "./components/Library.jsx";
 import PassageReader from "./components/PassageReader.jsx";
 import WhereAmI from "./components/WhereAmI.jsx";
 import { Chapters, sentenceCase } from "./components/common.jsx";
+import { BOOK } from "./client.js";
 import { useAsk } from "./useAsk.js";
 
-const STORE = "bookpal.hound.bookmark";
+const STORE = `bookpal.${BOOK}.bookmark`;
 
 export default function App() {
-  const info = useAsk("info", {});
-  if (info.error) return <Splash>The book could not be opened: {info.error.message}</Splash>;
+  return BOOK ? <Book /> : <Library />;
+}
+
+function Book() {
+  const info = useAsk("open", { slug: BOOK });
+  if (info.error) return <Splash>The book could not be opened: {info.error.message}. <a href="./">Back to your books</a></Splash>;
   if (!info.data) return <Splash>Opening the book…</Splash>;
   return <Reader info={info.data} />;
 }
@@ -64,7 +70,7 @@ function Reader({ info }) {
     <Chapters.Provider value={chapters}>
     <div className="app">
       <header className="masthead">
-        <p className="wordmark">BookPal</p>
+        <a className="wordmark" href="./" title="Your books">BookPal</a>
         <h1>{book.title}<span className="author">{book.author}</span></h1>
       </header>
 

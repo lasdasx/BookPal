@@ -1,5 +1,8 @@
 """bookpal command line.
 
+  bookpal add mybook.epub                 add your own book (EPUB or .txt): confirm its chapters, then build it
+  bookpal build mybook                    run every stage that is not done yet (resumes a stopped build)
+  bookpal books                           the books there are, and where each one's build is
   bookpal ingest hound                    run fetch, split and embed
   bookpal ingest hound --steps split      run only some stages
   bookpal search hound "the missing boot" --bookmark 120
@@ -14,7 +17,7 @@
   bookpal ask hound search "a light on the moor" --chapter 9
   bookpal qa hound "how do I know Stapleton?" --chapter 9   plain-words answer from graph facts (Haiku)
   bookpal chat hound "who is Barrymore?" --chapter 9    the agent: it calls the gated tools (Haiku)
-  bookpal serve hound                     the viewer and the chat at http://localhost:8765
+  bookpal serve [hound]                   the library, the viewer and the chat at http://localhost:8765
   bookpal spoiler hound run --set tuning  the spoiler test: baseline vs bookpal qa, Sonnet judge + regex
   bookpal spoiler hound review --set tuning   verdicts where regex and judge disagree
   bookpal spoiler hound report --set tuning   rewrite the report after review.json changes
@@ -23,10 +26,107 @@
 
 import argparse
 import json
+import sys
 
-from bookpal.books import CATALOG, get_book
+from bookpal.books import get_book
 
 STEPS = ["fetch", "split", "embed"]
+
+
+def cmd_add(args: argparse.Namespace) -> None:
+    from bookpal import pipeline
+    from bookpal.ingest.importer import BookFileError
+
+    try:
+        book = pipeline.add(args.file, title=args.title, author=args.author, slug=args.slug, model=args.model)
+    except (BookFileError, FileNotFoundError) as e:
+        raise SystemExit(str(e)) from None
+    print(f"Added {book.title} by {book.author} as books/{book.slug}/\n")
+    rows = pipeline.section_rows(book)
+    print_sections(rows)
+    story = pipeline.parse_indices(args.sections) if args.sections else None
+    if story is None and not args.yes:
+        if not sys.stdin.isatty():
+            raise SystemExit(f"\nConfirm the chapters with --yes, or choose them with --sections, then run "
+                             f"`bookpal build {book.slug}`.")
+        answer = input("\nBuild with the sections marked ✓? Press Enter, or type the sections to use "
+                       "(e.g. 3-20,22): ").strip()
+        story = pipeline.parse_indices(answer) if answer else None
+    try:
+        book = pipeline.choose(book, story)
+    except ValueError as e:
+        raise SystemExit(f"{e}. Fix it with `bookpal choose {book.slug} --sections …`.") from None
+    chosen = [r for r in pipeline.section_rows(book) if r["story"]]
+    words = sum(r["words"] for r in chosen)
+    print(f"\n{len(chosen)} chapters, {words:,} words. Building with {book.extract_model}: about "
+          f"{pipeline.estimate_minutes(words)} minutes on your Claude plan.")
+    if args.no_build:
+        print(f"Start it with `bookpal build {book.slug}`.")
+        return
+    build(book, calls=True)
+
+
+def print_sections(rows: list[dict]) -> None:
+    for r in rows:
+        why = f"  (left out: {r['reason']})" if not r["story"] and r["reason"] else ""
+        print(f"  {r['index']:>3} {'✓' if r['story'] else ' '} {r['words']:>7,} words  {r['title'][:60]}{why}")
+
+
+def build(book, calls: bool) -> None:
+    from bookpal import pipeline
+
+    try:
+        pipeline.build(book, calls=calls)
+    except KeyboardInterrupt:
+        raise SystemExit(f"\nStopped. `bookpal build {book.slug}` picks up where it left off.") from None
+    except RuntimeError as e:
+        raise SystemExit(f"{pipeline.friendly(e)}\n`bookpal build {book.slug}` picks up where it left off.") from None
+
+
+def cmd_choose(args: argparse.Namespace) -> None:
+    from bookpal import pipeline
+
+    book = get_book(args.book)
+    if not book.sections_path.exists():
+        raise SystemExit(f"{book.title} was not added from a file, so it has no sections to choose.")
+    if args.sections:
+        try:
+            pipeline.choose(book, pipeline.parse_indices(args.sections))
+        except ValueError as e:
+            raise SystemExit(str(e)) from None
+    print_sections(pipeline.section_rows(book))
+
+
+def cmd_build(args: argparse.Namespace) -> None:
+    from bookpal import pipeline
+
+    book = get_book(args.book)
+    if book.sections_path.exists() and not book.source_path.exists():
+        pipeline.choose(book)
+    build(book, calls=not args.no_calls)
+
+
+def cmd_books(args: argparse.Namespace) -> None:
+    from bookpal import pipeline
+    from bookpal.books import all_books
+
+    books = all_books()
+    if not books:
+        print("No books yet. Add one with `bookpal add <file.epub>`.")
+    for b in books:
+        s = pipeline.summary(b)
+        state = s["state"]
+        if state == "building":
+            state = f"building: {s['stage_label'].lower()}" + (f", chapter {s['step']} of {s['steps']}" if s["steps"] else "")
+        elif state in ("failed", "stopped"):
+            state += f" at {s['stage']}: {s['error']}" if s.get("error") else f" at {s['stage']}"
+        elif state == "ready" and s.get("chapters"):
+            state = f"ready, {s['chapters']} chapters"
+        elif state == "choosing":
+            state = f"waiting for its chapters to be confirmed (`bookpal choose {b.slug}`)"
+        elif state in ("ready_to_build", "new"):
+            state = f"not built yet (`bookpal build {b.slug}`)"
+        print(f"  {b.slug:<24} {b.title} by {b.author}: {state}")
 
 
 def cmd_ingest(args: argparse.Namespace) -> None:
@@ -163,7 +263,7 @@ def cmd_chat(args: argparse.Namespace) -> None:
 def cmd_serve(args: argparse.Namespace) -> None:
     from bookpal import serve
 
-    serve.run(get_book(args.book), model=args.model, port=args.port, build=not args.no_build, rebuild=args.rebuild)
+    serve.run(get_book(args.book) if args.book else None, model=args.model, port=args.port, build=not args.no_build, rebuild=args.rebuild)
 
 
 def cmd_spoiler(args: argparse.Namespace) -> None:
@@ -189,21 +289,47 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="bookpal")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    p = sub.add_parser("add", help="add your own book (a DRM-free EPUB or .txt) and build it with Haiku "
+                       "(uses your Claude plan)")
+    p.add_argument("file")
+    p.add_argument("--title", help="the book's title (default: from the file)")
+    p.add_argument("--author", help="the author (default: from the file)")
+    p.add_argument("--slug", help="the folder name under books/ (default: from the title)")
+    p.add_argument("--sections", help="the sections that are the story, e.g. 3-20,22 (default: the ones marked ✓)")
+    p.add_argument("--yes", action="store_true", help="use the sections marked ✓ without asking")
+    p.add_argument("--model", default="haiku", help="model for extraction and checking (default: haiku)")
+    p.add_argument("--no-build", action="store_true", help="only import; build later with `bookpal build`")
+    p.set_defaults(func=cmd_add)
+
+    p = sub.add_parser("choose", help="show an added book's sections, or change which are the story")
+    p.add_argument("book")
+    p.add_argument("--sections", help="the sections that are the story, e.g. 3-20,22")
+    p.set_defaults(func=cmd_choose)
+
+    p = sub.add_parser("build", help="run every stage of a book that is not done yet (resumes a stopped build)")
+    p.add_argument("book")
+    p.add_argument("--no-calls", action="store_true", help="never call the model: fail if any chapter has no "
+                   "saved result (checks that a rebuild costs nothing)")
+    p.set_defaults(func=cmd_build)
+
+    p = sub.add_parser("books", help="list the books and where each one's build is")
+    p.set_defaults(func=cmd_books)
+
     p = sub.add_parser("ingest", help="fetch, split and embed a book")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("--steps", help=f"comma-separated subset of {','.join(STEPS)}")
     p.add_argument("--refetch", action="store_true", help="download again even if the raw file exists")
     p.set_defaults(func=cmd_ingest)
 
     p = sub.add_parser("search", help="spoiler-safe passage search (passages at or before the bookmark)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("query")
     p.add_argument("--bookmark", type=int, help="passage order the reader has reached (default: the whole book)")
     p.add_argument("-k", type=int, default=3)
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("extract", help="extract the graph chapter by chapter with claude -p (uses your Claude plan)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("--model", required=True, help="claude -p model alias or id, e.g. haiku, sonnet, opus")
     p.add_argument("--chapters", required=True, help="e.g. 1-3 or 1,2,5")
     p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"])
@@ -211,7 +337,7 @@ def main() -> None:
     p.set_defaults(func=cmd_extract)
 
     p = sub.add_parser("verify", help="check every extracted item against its chapter; correct or drop it")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("run", help="run folder under books/<book>/extracted/, e.g. haiku")
     p.add_argument("--model", help="verifier model (default: the extraction model)")
     p.add_argument("--chapters", help="verify only these chapters and report (no verified registry is written)")
@@ -219,18 +345,18 @@ def main() -> None:
     p.set_defaults(func=cmd_verify)
 
     p = sub.add_parser("load", help="build book.rl and graph.json from the verified registry")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("run", help="run folder under books/<book>/extracted/, e.g. haiku")
     p.set_defaults(func=cmd_load)
 
     p = sub.add_parser("review", help="score extraction runs against the book's checks.json")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("runs", nargs="+", help="run folder names under books/<book>/extracted/, e.g. haiku sonnet-medium; "
                    "add @verified to score the verified registry")
     p.set_defaults(func=cmd_review)
 
     p = sub.add_parser("ask", help="spoiler-safe answers from the graph, up to your bookmark (no LLM)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     questions = p.add_subparsers(dest="question", required=True)
     common = argparse.ArgumentParser(add_help=False)
     where = common.add_mutually_exclusive_group(required=True)
@@ -253,7 +379,7 @@ def main() -> None:
 
     p = sub.add_parser("qa", help="answer a question in plain words from graph facts only, up to your bookmark "
                        "(one claude -p call; uses your Claude plan)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("question")
     where = p.add_mutually_exclusive_group(required=True)
     where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
@@ -266,7 +392,7 @@ def main() -> None:
 
     p = sub.add_parser("chat", help="ask the agent: it looks things up with the gated tools, then answers "
                        "(claude -p on your Claude plan)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("question")
     where = p.add_mutually_exclusive_group(required=True)
     where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
@@ -276,9 +402,9 @@ def main() -> None:
     p.add_argument("--json", action="store_true", help="print the answer, cards, lookups and usage as JSON")
     p.set_defaults(func=cmd_chat)
 
-    p = sub.add_parser("serve", help="the viewer with its chat on http://localhost (chat answers use claude -p "
-                       "on your Claude plan)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p = sub.add_parser("serve", help="the library, the viewer and its chat on http://localhost (chat answers and "
+                       "added books use claude -p on your Claude plan)")
+    p.add_argument("book", nargs="?", help="open this book first (default: the library)")
     p.add_argument("--model", default="haiku", help="claude -p model for the chat (default: haiku)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--rebuild", action="store_true", help="build the viewer even if it looks up to date")
@@ -287,7 +413,7 @@ def main() -> None:
 
     p = sub.add_parser("spoiler", help="the spoiler test: a plain LLM vs bookpal qa on the same questions "
                        "(uses your Claude plan: Haiku answers, Sonnet judge)")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("action", choices=["run", "review", "report"])
     p.add_argument("--set", required=True, choices=["tuning", "reported"])
     p.add_argument("--model", default="haiku", help="the model answering for BOTH systems (default haiku; "
@@ -296,7 +422,7 @@ def main() -> None:
     p.set_defaults(func=cmd_spoiler)
 
     p = sub.add_parser("mcp", help="bookmark-gated MCP server over stdio: an agent that cannot spoil the book")
-    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     where = p.add_mutually_exclusive_group(required=True)
     where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
     where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
