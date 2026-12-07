@@ -3,7 +3,13 @@ const worker = new Worker(new URL("./worker.js", import.meta.url), { type: "modu
 const pending = new Map();
 let next = 0;
 
-worker.onmessage = ({ data: { id, result, error } }) => {
+const listeners = new Map();
+
+worker.onmessage = ({ data: { id, result, error, event, state } }) => {
+  if (event) {
+    for (const f of listeners.get(event) ?? []) f(state);
+    return;
+  }
   const p = pending.get(id);
   pending.delete(id);
   if (!p) return;
@@ -20,4 +26,11 @@ export function call(method, args) {
     pending.set(id, { resolve, reject });
     worker.postMessage({ id, method, args });
   });
+}
+
+/** Hear the worker's `event` messages (now: "model", the embedding model's state). Returns an unsubscribe. */
+export function listen(event, f) {
+  if (!listeners.has(event)) listeners.set(event, new Set());
+  listeners.get(event).add(f);
+  return () => listeners.get(event).delete(f);
 }

@@ -18,6 +18,6 @@ export function openBook(slug = "hound") {
     initialised = true;
   }
   const db = new RelateDb();
-  loadSnapshot(db, JSON.parse(readFileSync(`${ROOT}books/${slug}/graph.json`, "utf8")), { vectors: false });
+  loadSnapshot(db, JSON.parse(readFileSync(`${ROOT}books/${slug}/graph.json`, "utf8")));
   return new Graph(db, parseQueries(readFileSync(`${ROOT}bookpal/queries.cypher`, "utf8")));
 }

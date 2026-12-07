@@ -11,7 +11,7 @@ export function execute(db, query, params = null) {
 }
 
 // Plain values pass through. Vectors are tagged {"__type": "vector", coord, dim, values} in the snapshot and
-// are rebuilt with Cypher's vector(), or dropped when `vectors` is false (the viewer has no embedding model).
+// are rebuilt with Cypher's vector(), or dropped when `vectors` is false.
 function splitProps(properties, keepVectors) {
   const plain = {}, vectors = [];
   for (const [k, v] of Object.entries(properties)) {

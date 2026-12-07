@@ -1,6 +1,7 @@
 // A port of bookpal/ask.py: who-is, connect, recap and map return the same answers (the same JSON) as
 // `bookpal ask --json`; test/parity.test.js checks that. Every answer is gate-checked before it is returned.
-// keywordSearch is the viewer's own: the browser has no embedding model for `ask search`.
+// search takes the query's embedding already made (src/embed.js makes it in the browser); keywordSearch is the
+// viewer's own.
 //
 // One addition for clicks on the map: whoIs and connect also take a person id, which skips the name lookup.
 
@@ -302,6 +303,15 @@ export function keywordSearch(g, bookmark, query, k = 12) {
   return finish({ command: "search", ...header(g, bookmark), query, words,
                   passages: rows.map((r) => ({ id: r.id, hits: r.hits, text: r.text, revealed_at: r.revealed_at,
                                                cite: cite(g, r.revealed_at) })) }, bookmark);
+}
+
+/** Passages up to the bookmark closest in meaning to the query, as `ask search` answers. `vector`: the query's
+ * embedding (384 numbers, normalised), made with the same model as the passages'. */
+export function search(g, bookmark, query, vector, k = 3) {
+  const rows = g.run("search", bookmark, { vector, k });
+  return finish({ command: "search", ...header(g, bookmark), query,
+                  passages: rows.map((r) => ({ score: Math.round(r.score * 1000) / 1000, text: r.text,
+                                               revealed_at: r.revealed_at, cite: cite(g, r.revealed_at) })) }, bookmark);
 }
 
 /** One passage, if the reader has reached it. */

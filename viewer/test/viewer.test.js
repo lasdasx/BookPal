@@ -1,9 +1,10 @@
-// The viewer's own answers (keyword search, reveals, passages), which have no Python twin, and the gate check.
+// The viewer's own answers (keyword search, reveals, passages), which have no Python twin, and the gate checks.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as ask from "../src/core/ask.js";
 import { checkGate, SpoilerError } from "../src/core/graph.js";
-import { openBook } from "./book.js";
+import { openBook, ROOT } from "./book.js";
 
 const g = openBook();
 
@@ -22,6 +23,17 @@ test("keyword search finds only passages the reader has reached", () => {
   }
   assert.equal(ask.keywordSearch(g, 150, "Vandeleur").passages.length, 0);
   assert.ok(ask.keywordSearch(g, g.lastPassage, "Vandeleur").passages.length > 0);
+});
+
+test("meaning search finds only passages the reader has reached, even for a late passage's own vector", () => {
+  const snap = JSON.parse(readFileSync(`${ROOT}books/hound/graph.json`, "utf8"));
+  const vector = snap.nodes.find((n) => n.properties.id === "P0330").properties.embedding.values;
+  assert.equal(ask.search(g, g.lastPassage, "x", vector, 1).passages[0].revealed_at, 330, "finds itself at the end");
+  for (const b of [5, 100, 200, 329]) {
+    const hits = ask.search(g, b, "x", vector, 10).passages;
+    assert.equal(hits.length, Math.min(10, b));
+    for (const p of hits) assert.ok(p.revealed_at <= b, `at ${b}: ${p.revealed_at}`);
+  }
 });
 
 test("keyword search words: lower case, straight apostrophes, small words dropped when there are others", () => {

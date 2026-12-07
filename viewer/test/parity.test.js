@@ -23,4 +23,13 @@ for (const b of py.bookmarks) {
   test(`bookmark ${b}: connect`, () => {
     py.pairs.forEach(([x, y], i) => assert.deepEqual(ask.connect(g, b, x, y), want.connect[i], `connect ${x} / ${y}`));
   });
+  test(`bookmark ${b}: meaning search`, () => {
+    py.searches.forEach((q, i) => {
+      const got = ask.search(g, b, q, py.vectors[q], 5), exp = want.search[i];
+      // Scores agree to the third decimal; WASM and native Relate may round the last digit differently.
+      got.passages.forEach((p, j) => assert.ok(Math.abs(p.score - exp.passages[j]?.score) <= 0.0011, `${q}: score ${j}`));
+      const noScores = (a) => ({ ...a, passages: a.passages.map(({ score, ...p }) => p) });
+      assert.deepEqual(noScores(got), noScores(exp), `search ${q}`);
+    });
+  });
 }
