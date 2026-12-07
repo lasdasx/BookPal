@@ -1,20 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BookmarkStrip from "./components/BookmarkStrip.jsx";
 import CharacterMap from "./components/CharacterMap.jsx";
-import Connect from "./components/Connect.jsx";
+import Chat from "./components/Chat.jsx";
 import PassageReader from "./components/PassageReader.jsx";
-import Recap from "./components/Recap.jsx";
-import Search from "./components/Search.jsx";
-import WhoIs from "./components/WhoIs.jsx";
 import { sentenceCase } from "./components/common.jsx";
 import { useAsk } from "./useAsk.js";
 
-const TABS = [
-  { id: "who", label: "Who is this?" },
-  { id: "connect", label: "Connections" },
-  { id: "recap", label: "Recap" },
-  { id: "search", label: "Find" },
-];
 const STORE = "bookpal.hound.bookmark";
 
 export default function App() {
@@ -36,9 +27,7 @@ function Reader({ info }) {
   });
   useEffect(() => localStorage.setItem(STORE, String(bookmark)), [bookmark]);
 
-  const [tab, setTab] = useState("who");
-  const [selected, setSelected] = useState(null);          // {id, name} of the person shown in "Who is this?"
-  const [pair, setPair] = useState([null, null]);           // the two people in "How are they connected?"
+  const [request, setRequest] = useState(null);            // a question asked from the map: {text}
   const [reading, setReading] = useState(null);             // the passage open in the reader
   const [announce, setAnnounce] = useState([]);             // identity reveals just passed
 
@@ -63,16 +52,9 @@ function Reader({ info }) {
   }, [view.data, view.loading]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const people = useMemo(() => (map?.nodes ?? []).slice().sort((a, b) => a.name.localeCompare(b.name)), [map]);
-  const [highlight, setHighlight] = useState([]);
+  const [highlight, setHighlight] = useState([]);           // people or paths the chat lights up on the map
 
-  const pick = useCallback((node) => {
-    if (tab === "connect") {
-      setPair(([a, b]) => (!a || (a && b) ? [node, null] : a.id === node.id ? [a, b] : [a, node]));
-    } else {
-      setSelected(node);
-      setTab("who");
-    }
-  }, [tab]);
+  const pick = useCallback((node) => setRequest({ text: `Who is ${node.name}?` }), []);
 
   const openPassage = useCallback((order) => setReading(order), []);
   const chapter = chapters.find((c) => c.first_passage <= bookmark && bookmark <= c.last_passage);
@@ -85,8 +67,7 @@ function Reader({ info }) {
       </header>
 
       <section className="bookmark" aria-label="Your bookmark">
-        <BookmarkStrip chapters={chapters} lastPassage={lastPassage} bookmark={bookmark} onChange={setBookmark}
-                       reveals={reveals} />
+        <BookmarkStrip chapters={chapters} lastPassage={lastPassage} bookmark={bookmark} onChange={setBookmark} />
         <p className="where">
           {bookmark === chapter.last_passage ? <>You’ve finished chapter {chapter.n}, <em>{chapter.title}</em>.</>
             : <>You’re in chapter {chapter.n}, <em>{chapter.title}</em>, passage {bookmark - chapter.first_passage + 1} of {chapter.last_passage - chapter.first_passage + 1}.</>}
@@ -109,34 +90,17 @@ function Reader({ info }) {
 
       <main className="workspace">
         <section className="map-area" aria-label="Character map">
-          {map && <CharacterMap data={map} selectedId={tab === "who" ? selected?.id : null}
-                                pair={tab === "connect" ? pair : [null, null]}
-                                highlight={tab === "connect" ? highlight : []} onPick={pick} />}
+          {map && <CharacterMap data={map} selectedId={null} pair={[null, null]} highlight={highlight} onPick={pick} />}
           <p className="map-caption">
             {map ? <>{map.nodes.length} characters and {map.edges.length} relationships so far.{" "}
-              {tab === "connect" ? "Click two people to connect them." : "Click a person to see what the book has said about them."}{" "}
-              Drag people to move them; double-click one to let it go.</>
+              Click a person to ask who they are. Drag people to move them; double-click one to let it go.
+              {highlight.length > 0 && <> <button className="link" onClick={() => setHighlight([])}>Show everyone</button></>}</>
               : "Drawing the map…"}
           </p>
         </section>
 
-        <section className="panel" aria-label="Questions">
-          <nav className="tabs" role="tablist">
-            {TABS.map((t) => (
-              <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? "tab on" : "tab"}
-                      onClick={() => setTab(t.id)}>{t.label}</button>
-            ))}
-          </nav>
-          <div className="panel-body" role="tabpanel">
-            {tab === "who" && <WhoIs bookmark={bookmark} selected={selected} onSelect={setSelected}
-                                     onPassage={openPassage} />}
-            {tab === "connect" && <Connect bookmark={bookmark} people={people} pair={pair} onPair={setPair}
-                                           onPath={setHighlight}
-                                           onPassage={openPassage} />}
-            {tab === "recap" && <Recap bookmark={bookmark} chapters={chapters} chapter={chapter.n}
-                                       onPassage={openPassage} />}
-            {tab === "search" && <Search bookmark={bookmark} onPassage={openPassage} />}
-          </div>
+        <section className="panel" aria-label="Ask BookPal">
+          <Chat bookmark={bookmark} people={people} request={request} onLight={setHighlight} onPassage={openPassage} />
         </section>
       </main>
 

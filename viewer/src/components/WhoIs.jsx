@@ -1,28 +1,18 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAsk } from "../useAsk.js";
 import { Cite, Held } from "./common.jsx";
 
 const FIRST = 3, LATEST = 7;
 
-export default function WhoIs({ bookmark, selected, onSelect, onPassage }) {
-  const [typed, setTyped] = useState("");
+/** What the book has said about one person, up to the bookmark: a card in the chat. */
+export default function WhoIsCard({ bookmark, id, name, onPassage, onAsk }) {
   const [showAll, setShowAll] = useState(false);
-  useEffect(() => setShowAll(false), [selected]);
-  const answer = useAsk("whoIs", selected ? { bookmark, name: selected.name, id: selected.id } : null);
-
+  const answer = useAsk("whoIs", { bookmark, name, id });
   return (
     <div className="who">
-      <form className="ask" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) onSelect({ name: typed.trim(), id: null }); }}>
-        <label htmlFor="who-name">Ask about a name you’ve come across</label>
-        <div className="ask-row">
-          <input id="who-name" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Miss Stapleton, the butler…" />
-          <button type="submit">Ask</button>
-        </div>
-      </form>
-      {!selected && <p className="note">Click someone on the map, or type a name above.</p>}
       {answer.error && <Held error={answer.error} />}
-      {answer.data && <Answer a={answer.data} byId={selected?.id != null} showAll={showAll} setShowAll={setShowAll}
-                              onSelect={onSelect} onPassage={onPassage} />}
+      {answer.data && <Answer a={answer.data} byId showAll={showAll} setShowAll={setShowAll}
+                              onSelect={(x) => onAsk(`Who is ${x.name}?`)} onPassage={onPassage} />}
     </div>
   );
 }

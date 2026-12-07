@@ -2,7 +2,7 @@ import { useRef } from "react";
 
 /** The book as a strip of chapters, each as wide as its number of passages. What the reader has read is solid;
  * what lies ahead is fog, with no chapter titles, so the strip itself gives nothing away. */
-export default function BookmarkStrip({ chapters, lastPassage, bookmark, onChange, reveals }) {
+export default function BookmarkStrip({ chapters, lastPassage, bookmark, onChange }) {
   const strip = useRef(null);
   const clamp = (n) => Math.max(1, Math.min(lastPassage, n));
   const chapterOf = (order) => chapters.find((c) => c.first_passage <= order && order <= c.last_passage);
@@ -58,10 +58,6 @@ export default function BookmarkStrip({ chapters, lastPassage, bookmark, onChang
             </div>
           );
         })}
-        {reveals.map((r) => (
-          <span key={r.entity} className="strip-reveal" style={{ left: pct(r.revealed_at - 0.5) }}
-                title={`Chapter ${r.cite.chapter}: ${r.text}`} />
-        ))}
         <span className="ribbon" style={{ left: pct(bookmark) }} aria-hidden="true" />
       </div>
     </div>

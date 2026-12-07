@@ -2,40 +2,17 @@ import { useEffect, useState } from "react";
 import { useAsk } from "../useAsk.js";
 import { Cite, Held } from "./common.jsx";
 
-export default function Connect({ bookmark, people, pair, onPair, onPath, onPassage }) {
-  const [a, b] = pair;
-  const answer = useAsk("connect", a && b ? { bookmark, a: a.name, b: b.name, ids: [a.id, b.id] } : null);
-  const data = a && b ? answer.data : null;
+/** How two people are connected, a quote per step: a card in the chat. The path shown lights up on the map. */
+export default function ConnectCard({ bookmark, ids, names, onPath, onPassage }) {
+  const answer = useAsk("connect", { bookmark, a: names[0], b: names[1], ids });
+  const data = answer.data;
   const [active, setActive] = useState(0);
-  useEffect(() => setActive(0), [a?.id, b?.id]);
   const shown = data?.path_ids?.[active] ? active : 0;
-  useEffect(() => onPath(data?.path_ids?.length ? [data.path_ids[shown]] : []), [data, shown]); // eslint-disable-line react-hooks/exhaustive-deps
-  const known = new Set(people.map((p) => p.id));
-
-  const chooser = (i, label) => (
-    <label className="chooser">
-      <span>{label}</span>
-      <select value={pair[i] && known.has(pair[i].id) ? pair[i].id : ""}
-              onChange={(e) => {
-                const p = people.find((x) => x.id === e.target.value);
-                const next = [...pair];
-                next[i] = p ? { id: p.id, name: p.name } : null;
-                onPair(next);
-              }}>
-        <option value="">Choose someone…</option>
-        {people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-      </select>
-    </label>
-  );
-
+  useEffect(() => {
+    if (data?.path_ids?.length) onPath([data.path_ids[shown]]);
+  }, [data, shown]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="connect">
-      <div className="choosers">
-        {chooser(0, "From")}
-        <button className="swap" onClick={() => onPair([b, a])} aria-label="Swap the two people" disabled={!a && !b}>⇄</button>
-        {chooser(1, "To")}
-      </div>
-      {!(a && b) && <p className="note">Choose two people here or click them on the map. Each step of the answer quotes the passage it comes from.</p>}
       {answer.error && <Held error={answer.error} />}
       {data && <Paths a={data} active={shown} onActive={setActive} onPassage={onPassage} />}
     </div>

@@ -405,3 +405,24 @@ def render_search(a: dict) -> str:
         out += ["", f"  {cite_text(p['cite'])}  (similarity {p['score']})",
                 "  " + (text if len(text) <= 500 else text[:499].rsplit(" ", 1)[0] + "…")]
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- one passage
+
+def passage(g: Graph, bookmark: int, order: int) -> dict:
+    """The full text of passage `order`, or passage None if the reader has not reached it (the same answer
+    for a passage past the bookmark as for one that does not exist)."""
+    rows = passage_texts(g, bookmark, [f"P{order:04d}"]) if order >= 1 else {}
+    row = next(iter(rows.values()), None)
+    answer = {"command": "passage", **header(g, bookmark),
+              "passage": {"id": row["id"], "text": row["text"], "revealed_at": row["revealed_at"],
+                          "cite": cite(g, row["revealed_at"])} if row else None}
+    return finish(answer, bookmark)
+
+
+def render_passage(a: dict) -> str:
+    p = a["passage"]
+    if p is None:
+        return f"{a['book']} · bookmark: {a['bookmark_text']}\nThe reader has not reached that passage."
+    return (f"{a['book']} · bookmark: {a['bookmark_text']}\n{cite_text(p['cite'])}\n\n"
+            + "\n\n".join(" ".join(para.split()) for para in re.split(r"\n\s*\n", p["text"]) if para.strip()))

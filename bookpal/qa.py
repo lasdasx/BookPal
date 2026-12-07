@@ -76,10 +76,10 @@ def name_variants(p: Person) -> list[tuple[str, int]]:
     return out
 
 
-def people_in(g: Graph, bookmark: int, question: str) -> list[Person]:
+def people_in(g: Graph, bookmark: int, question: str, limit: int = MAX_PEOPLE) -> list[Person]:
     """The people (and places, things) the question names, using only names known by the bookmark: the
     longest name found wins its words, so "Miss Stapleton" is not also "Stapleton". A name several people
-    share brings in all of them. Best matches first, at most MAX_PEOPLE."""
+    share brings in all of them. Best matches first, at most `limit`."""
     unique = {p.id: p for p in g.people(bookmark).values()}
     titles_of = {pid: {w for n in p.names if (w := n["name"].replace(".", "").split()[0].lower()) in TITLES}
                  for pid, p in unique.items()}
@@ -114,7 +114,7 @@ def people_in(g: Graph, bookmark: int, question: str) -> list[Person]:
             if quality == best and (p.id not in found or found[p.id][0] < quality):
                 found[p.id] = (quality, start, p)
     ranked = sorted(found.values(), key=lambda f: (-f[0], f[1], f[2].revealed_at))
-    return [p for _, _, p in ranked][:MAX_PEOPLE]
+    return [p for _, _, p in ranked][:limit]
 
 
 def related_people(g: Graph, bookmark: int, answers: list[dict], named: list[Person]) -> list[Person]:
@@ -216,16 +216,22 @@ def user_message(facts: Facts, question: str) -> str:
     return f"FACTS\n\n{facts.text}\n\nQUESTION\n{question.strip()}\n"
 
 
-def check_citations(g: Graph, bookmark: int, text: str, facts: Facts) -> list[int]:
+def late_citations(text: str, bookmark: int, last_chapter: int) -> tuple[list[int], list[int]]:
+    """The passages (each passage of a range, and a range's end even if too long to expand) and chapters
+    `text` cites past the bookmark."""
+    ends = [int(b) for _, b in CITE_RE.findall(text) if b]
+    late = sorted({n for n in [*cited_passages(text), *ends] if n > bookmark})
+    late_ch = [int(n) for n in re.findall(r"\bch(?:apter)?\.?\s*(\d+)", text, re.I) if int(n) > last_chapter]
+    return late, late_ch
+
+
+def check_citations(g: Graph, bookmark: int, text: str, known: set[int]) -> list[int]:
     """Raise SpoilerError for a citation past the bookmark (by passage or chapter); return the cited
-    passages that are not in the facts block."""
-    cited = sorted(cited_passages(text))
-    ends = [int(b) for _, b in CITE_RE.findall(text) if b]  # a range's end, even one too long to expand
-    late = sorted({n for n in cited + ends if n > bookmark})
-    late_ch = [int(n) for n in re.findall(r"\bch(?:apter)?\.?\s*(\d+)", text, re.I) if int(n) > g.chapter_of(bookmark)]
+    passages that are not in `known` (the passages the model was shown)."""
+    late, late_ch = late_citations(text, bookmark, g.chapter_of(bookmark))
     if late or late_ch:
         raise SpoilerError(f"the answer cites passages {late} / chapters {late_ch}, past the bookmark {bookmark}")
-    return [n for n in cited if n not in facts.passages]
+    return [n for n in sorted(cited_passages(text)) if n not in known]
 
 
 def prepare(g: Graph, bookmark: int, question: str, model: str = "haiku", embed_model=None,
@@ -264,7 +270,7 @@ def complete(g: Graph, prep: dict, reply: dict, cached: bool) -> dict:
         prep["path"].parent.mkdir(parents=True, exist_ok=True)
         prep["path"].write_text(json.dumps({**result, "input_sha256": prep["key"]}, ensure_ascii=False, indent=1)
                                 + "\n", encoding="utf-8")
-    result["unchecked_citations"] = check_citations(g, bookmark, reply["text"], facts)
+    result["unchecked_citations"] = check_citations(g, bookmark, reply["text"], facts.passages)
     return {**result, "cached": cached}
 
 

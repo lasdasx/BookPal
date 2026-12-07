@@ -151,6 +151,19 @@ def build_server(g: Graph, bookmark: int, embed_model=None) -> MCPServer:
             return ask.render_search(ask.search(g, bookmark, query, k=k, model=model["embed"]))
         return answer("search", run)
 
+    @server.tool(annotations=READ_ONLY)
+    async def read_passage(number: int) -> str:
+        """The full text of one passage, by its number (the ¶ in a citation such as "ch 7 ¶128"). Use it to
+        check exactly what the book says: the other tools give one quote or a shortened passage. A passage
+        the reader has not reached cannot be read.
+
+        Args:
+            number: the passage number, e.g. 128.
+        """
+        if not 1 <= number <= bookmark:
+            raise ToolError(f"number must be 1-{bookmark}: the reader has read passages 1-{bookmark}")
+        return answer("read_passage", lambda: ask.render_passage(ask.passage(g, bookmark, number)))
+
     return server
 
 

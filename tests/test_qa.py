@@ -93,10 +93,10 @@ def test_cited_passages(text, expected):
 def test_a_citation_past_the_bookmark_withholds_the_answer(g):
     b = g.bookmark(chapter=9)
     facts = qa.Facts(text="", passages={120})
-    assert qa.check_citations(g, b, "fine (ch 7 ¶120), and ¶121", facts) == [121]
+    assert qa.check_citations(g, b, "fine (ch 7 ¶120), and ¶121", facts.passages) == [121]
     for late in (f"(ch 9 ¶{b + 1})", f"(ch 9 ¶{b - 2}–{b + 3})", "as chapter 12 shows"):
         with pytest.raises(SpoilerError):
-            qa.check_citations(g, b, late, facts)
+            qa.check_citations(g, b, late, facts.passages)
 
 
 def test_answer_calls_once_then_reads_the_cache(g, model, tmp_path, monkeypatch):

@@ -15,7 +15,7 @@ from bookpal.query import Graph, SpoilerError
 
 HOUND = get_book("hound")
 pytestmark = pytest.mark.skipif(not (HOUND.dir / "book.rl").exists(), reason="run `bookpal load hound haiku` first")
-TOOLS = {"reading_position", "who_is", "connect", "recap", "character_map", "search"}
+TOOLS = {"reading_position", "who_is", "connect", "recap", "character_map", "search", "read_passage"}
 # Arguments that would let the model move the bookmark or read past it.
 FORBIDDEN_ARGS = {"bookmark", "passage", "chapter", "position", "revealed_at", "statement", "cypher", "query_text"}
 
@@ -94,10 +94,24 @@ def test_a_passage_bookmark_inside_a_chapter(g):
     ("connect", {"name_a": "Holmes", "name_b": ""}, "name_b is empty"),
     ("search", {"query": "the moor", "k": 0}, "k must be 1-10"),
     ("search", {"query": "the moor", "k": 11}, "k must be 1-10"),
+    ("read_passage", {"number": 0}, "number must be 1-"),
+    ("read_passage", {"number": 999}, "number must be 1-"),
 ])
 def test_bad_arguments_are_refused(g, tool, arguments, message):
     text, err = call(build_server(g, g.bookmark(chapter=9)), tool, **arguments)
     assert err and message in text
+
+
+def test_read_passage_reads_up_to_the_bookmark_only(g):
+    b = g.bookmark(chapter=9)
+    server = build_server(g, b)
+    text, err = call(server, "read_passage", number=b)
+    assert not err and text == ask.render_passage(ask.passage(g, b, b))
+    assert f"ch 9 ¶{b}" in text and len(text) > 300
+    text, err = call(server, "read_passage", number=b + 1)
+    assert err and str(b + 1) not in text.split(":")[0]
+    assert ask.passage(g, b, b + 1)["passage"] is None  # the same answer as for a passage that does not exist
+    assert ask.passage(g, b, 0)["passage"] is None
 
 
 def test_a_spoiler_caught_by_the_gate_is_withheld_without_its_content(g, monkeypatch):

@@ -1,0 +1,256 @@
+import { useEffect, useRef, useState } from "react";
+import ConnectCard from "./Connect.jsx";
+import PassagesCard from "./Passages.jsx";
+import RecapCard from "./Recap.jsx";
+import WhoIsCard from "./WhoIs.jsx";
+
+// What each lookup is called while it runs, if the server sent no label. The model's own words for a lookup
+// are never shown (they could name someone the reader has not met): the server's labels name only people
+// the graph knows at the bookmark.
+const DOING = {
+  who_is: "Looking someone up",
+  connect: "Tracing a connection",
+  recap: "Going over what happened",
+  search: "Searching the passages",
+  read_passage: "Reading a passage",
+  character_map: "Checking the character map",
+  reading_position: "Checking your place in the book",
+};
+const CITES = /(\((?:ch(?:apter)?\.?\s*\d+[,;\s]*)?¶[^()]*\))/g;
+
+/** Stream an answer from `bookpal serve`: one JSON event per line. */
+async function streamChat(body, signal, onEvent) {
+  const res = await fetch("/api/chat", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal,
+  });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `the server answered ${res.status}`);
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let i;
+    while ((i = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, i).trim();
+      buffer = buffer.slice(i + 1);
+      if (line) onEvent(JSON.parse(line));
+    }
+  }
+}
+
+/** The conversation. Answers come from `bookpal serve`, which runs the agent with the gated tools; the cards
+ * under each answer are drawn here, from the browser's own copy of the graph. */
+export default function Chat({ bookmark, people, request, onLight, onPassage }) {
+  const [messages, setMessages] = useState([]);
+  const [typed, setTyped] = useState("");
+  const [notice, setNotice] = useState(null);
+  const [server, setServer] = useState(null);   // {model} from /api/info, or {down: true}
+  const busy = messages.at(-1)?.status === "thinking";
+  const abort = useRef(null);
+  const end = useRef(null);
+
+  useEffect(() => {
+    fetch("/api/info").then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
+  }, []);
+
+  // Moving the bookmark back makes earlier answers spoilers for the new place: start the conversation again.
+  useEffect(() => {
+    if (messages.some((m) => m.bookmark > bookmark)) {
+      abort.current?.abort();
+      setMessages([]);
+      onLight([]);
+      setNotice("You moved your bookmark back, so the conversation started again: earlier answers knew more of the book.");
+    }
+  }, [bookmark]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Follow the lookups and the answer as they come in, but never scroll the question out of sight: once it
+  // reaches the top, the reader scrolls on.
+  const lastAsked = useRef(null);
+  const log = useRef(null);
+  useEffect(() => {
+    const box = log.current, asked = lastAsked.current;
+    if (!box) return;
+    const bottom = box.scrollHeight - box.clientHeight;
+    const top = asked ? Math.min(bottom, asked.offsetTop - 12) : bottom;
+    if (Math.abs(box.scrollTop - top) > 2) box.scrollTo({ top, behavior: "smooth" });
+  }, [messages]);
+
+  const update = (fn) => setMessages((ms) => (ms.length ? [...ms.slice(0, -1), fn(ms.at(-1))] : ms));
+
+  async function send(question) {
+    question = question.trim();
+    if (!question || busy) return;
+    setTyped("");
+    setNotice(null);
+    const history = [];
+    for (let i = 0; i + 1 < messages.length; i += 2) {
+      if (messages[i + 1].status === "done") history.push({ question: messages[i].text, answer: messages[i + 1].answer });
+    }
+    setMessages((ms) => [...ms, { role: "reader", text: question, bookmark },
+                               { role: "bookpal", status: "thinking", lookups: [], bookmark }]);
+    const ctrl = new AbortController();
+    abort.current = ctrl;
+    try {
+      await streamChat({ bookmark, question, history }, ctrl.signal, (e) => {
+        if (e.type === "tool") update((m) => ({ ...m, lookups: [...m.lookups, { id: e.id, name: e.name, label: e.label, done: false }] }));
+        else if (e.type === "text") update((m) => ({ ...m, draft: (m.draft ?? "") + e.text }));
+        else if (e.type === "text_reset") update((m) => ({ ...m, draft: "" }));
+        else if (e.type === "tool_done") update((m) => ({ ...m, lookups: m.lookups.map((l) => (l.id === e.id ? { ...l, done: true } : l)) }));
+        else if (e.type === "answer") {
+          update((m) => ({ ...m, ...e, status: "done" }));
+          onLight(e.mentioned.map((id) => [id]));
+        } else if (e.type === "withheld") update((m) => ({ ...m, status: "withheld" }));
+        else if (e.type === "error") update((m) => ({ ...m, status: "error", error: e.message }));
+      });
+      update((m) => (m.status === "thinking" ? { ...m, status: "error", error: "the answer stopped short" } : m));
+    } catch (err) {
+      if (ctrl.signal.aborted) return;
+      update((m) => ({ ...m, status: "error", error: server?.down || err instanceof TypeError
+        ? "the chat needs `bookpal serve` running" : err.message }));
+    }
+  }
+
+  // A question from elsewhere on the page (a click on the map).
+  useEffect(() => {
+    if (request) send(request.text);
+  }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const top = people.slice().sort((a, b) => (b.degree ?? 0) - (a.degree ?? 0))[0];
+  const suggestions = ["What happened in the last chapter?", "Who are the main people so far?",
+                       ...(top ? [`How do I know ${top.name}?`] : [])];
+
+  return (
+    <div className="chat">
+      <div className="chat-log" aria-live="polite" ref={log}>
+        {notice && <p className="notice">{notice}</p>}
+        {!messages.length && (
+          <div className="chat-empty">
+            <p>Ask anything about what you’ve read. BookPal looks it up in the book, only up to your bookmark,
+              and shows you where each answer comes from.</p>
+            <ul className="suggestions">
+              {suggestions.map((s) => <li key={s}><button onClick={() => send(s)}>{s}</button></li>)}
+            </ul>
+            <p className="hint">Or click a person on the map. Enter sends; Shift+Enter starts a new line.</p>
+          </div>
+        )}
+        {messages.map((m, i) => (m.role === "reader"
+          ? <p key={i} className="msg asked" ref={i === messages.length - 2 ? lastAsked : null}>{m.text}</p>
+          : <Reply key={i} m={m} current={bookmark} onLight={onLight} onPassage={onPassage} onAsk={send} />))}
+        <div ref={end} />
+      </div>
+
+      <form className="chat-box" onSubmit={(e) => { e.preventDefault(); send(typed); }}>
+        <textarea value={typed} onChange={(e) => setTyped(e.target.value)} rows={2} maxLength={2000}
+                  placeholder="Ask about anyone or anything you’ve read…"
+                  aria-label="Your question"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(typed); }
+                  }} />
+        <button type="submit" disabled={busy || !typed.trim()}>Ask</button>
+      </form>
+      <p className="chat-foot">
+        {server?.down ? <>The chat needs <code>bookpal serve</code> running.</>
+          : server ? <>Answers by {cap(server.model)} on your Claude plan, from the book up to your bookmark.</> : " "}
+      </p>
+    </div>
+  );
+}
+
+function Reply({ m, current, onLight, onPassage, onAsk }) {
+  if (m.status === "thinking") {
+    const steps = m.lookups.map((l) => ({ key: l.id, text: l.label || DOING[l.name] || "Looking it up", done: l.done }));
+    // Before the first lookup the model is reading the question; after each round of lookups it either looks up
+    // more or writes the answer, so the last step says neither.
+    if (!steps.length) steps.push({ key: "read", text: "Reading your question", done: false });
+    else if (steps.every((x) => x.done)) steps.push({ key: "write", text: m.draft ? "Writing the answer" : "Thinking it over", done: false });
+    // The answer as it is written: sentences the server has checked (none cites past the bookmark).
+    return (
+      <div className="msg bookpal">
+        <ul className="thinking" aria-label="BookPal is working">
+          {steps.map((x) => (
+            <li key={x.key} className={x.done ? "step done" : "step"}>
+              <span className={x.done ? "tickmark" : "spinner"} aria-hidden="true">{x.done ? "✓" : ""}</span>
+              {x.text}{!x.done && "…"}
+            </li>
+          ))}
+        </ul>
+        {m.draft && <div className="draft"><AnswerText text={m.draft} onPassage={onPassage} /></div>}
+      </div>
+    );
+  }
+  if (m.status === "withheld") {
+    return <div className="msg bookpal"><p className="note">That answer was held back: it pointed past your bookmark. Try asking another way.</p></div>;
+  }
+  if (m.status === "error") return <div className="msg bookpal"><p className="note">Something went wrong: {m.error}.</p></div>;
+  return (
+    <div className="msg bookpal" onClick={() => onLight(m.mentioned.map((id) => [id]))}
+         title="Click to light up the people in this answer on the map">
+      {m.bookmark < current && <p className="meta">Answered at passage {m.bookmark}.</p>}
+      <AnswerText text={m.answer} onPassage={onPassage} />
+      {m.cited.length > 0 && (
+        <p className="verified">
+          {m.unchecked_citations.length === 0
+            ? <>✓ Every passage cited is before your bookmark and came from a lookup.</>
+            : <>✓ Every passage cited is before your bookmark. Not from a lookup, so check them: {m.unchecked_citations.map((n) => `¶${n}`).join(", ")}.</>}
+        </p>
+      )}
+      {m.cards.length > 0 && (
+        <div className="cards">
+          <p className="cards-head">What BookPal looked up</p>
+          {m.cards.map((c, i) => <Card key={i} c={c} bookmark={m.bookmark} onLight={onLight} onPassage={onPassage} onAsk={onAsk} />)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Card({ c, bookmark, onLight, onPassage, onAsk }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+  const label = c.card === "who_is" ? `Who is ${c.name}`
+    : c.card === "connect" ? `${c.names[0]} and ${c.names[1]}`
+      : c.card === "recap" ? `What happened since chapter ${c.since}`
+        : `${c.orders.length === 1 ? "Passage" : "Passages"} ${c.orders.map((n) => `¶${n}`).join(", ")}`;
+  return (
+    <details className="card" open={open} ref={box}
+             onToggle={(e) => {
+               setOpen(e.currentTarget.open);
+               if (e.currentTarget.open) setTimeout(() => { box.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+             }}
+             onClick={(e) => e.stopPropagation()}>
+      <summary>{label}</summary>
+      {open && (
+        <div className="card-body">
+          {c.card === "who_is" && <WhoIsCard bookmark={bookmark} id={c.id} name={c.name} onPassage={onPassage} onAsk={onAsk} />}
+          {c.card === "connect" && <ConnectCard bookmark={bookmark} ids={c.ids} names={c.names} onPath={onLight} onPassage={onPassage} />}
+          {c.card === "recap" && <RecapCard bookmark={bookmark} since={c.since} onPassage={onPassage} />}
+          {c.card === "passages" && <PassagesCard bookmark={bookmark} orders={c.orders} onPassage={onPassage} />}
+        </div>
+      )}
+    </details>
+  );
+}
+
+/** The answer's paragraphs, with each ¶ in a citation as a button that opens the passage. */
+function AnswerText({ text, onPassage }) {
+  return text.split(/\n\s*\n/).map((para, i) => (
+    <p key={i}>
+      {para.split(CITES).map((part, j) => (j % 2 === 0 ? part : (
+        <span key={j} className="cites">
+          {part.split(/(¶\s*\d+|[–—-]\s*¶?\s*\d+)/).map((bit, k, bits) => {
+            const n = /^(¶|[–—-])\s*¶?\s*(\d+)$/.exec(bit);
+            // A range's end ("¶176–177") is a passage too, if a ¶ number comes just before it.
+            if (!n || (n[1] !== "¶" && !/^¶/.test(bits[k - 2] ?? ""))) return bit;
+            const order = Number(n[2]);
+            return <button key={k} className="cite" onClick={(e) => { e.stopPropagation(); onPassage(order); }}
+                           title={`Open passage ${order}`}>{n[1] === "¶" ? "¶" : `${n[1]}`}{order}</button>;
+          })}
+        </span>
+      )))}
+    </p>
+  ));
+}
+
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);

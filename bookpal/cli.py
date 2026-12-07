@@ -13,6 +13,8 @@
   bookpal ask hound map --passage 250
   bookpal ask hound search "a light on the moor" --chapter 9
   bookpal qa hound "how do I know Stapleton?" --chapter 9   plain-words answer from graph facts (Haiku)
+  bookpal chat hound "who is Barrymore?" --chapter 9    the agent: it calls the gated tools (Haiku)
+  bookpal serve hound                     the viewer and the chat at http://localhost:8765
   bookpal spoiler hound run --set tuning  the spoiler test: baseline vs bookpal qa, Sonnet judge + regex
   bookpal spoiler hound review --set tuning   verdicts where regex and judge disagree
   bookpal spoiler hound report --set tuning   rewrite the report after review.json changes
@@ -138,6 +140,32 @@ def cmd_qa(args: argparse.Namespace) -> None:
     print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else qa.render(r, show_facts=args.facts))
 
 
+def cmd_chat(args: argparse.Namespace) -> None:
+    from bookpal import agent
+    from bookpal.query import Graph, SpoilerError
+
+    book = get_book(args.book)
+    g = Graph(book)
+    try:
+        bookmark = g.bookmark(chapter=args.chapter, passage=args.passage)
+        show = args.lookups and not args.json
+        reply = agent.run(book, bookmark, args.question, model=args.model,
+                          on_event=lambda e: show and e["type"] == "tool" and print(f"  · {e['label']}", flush=True),
+                          label=lambda name, a: agent.label(g, bookmark, name, a))
+        r = agent.finish(g, bookmark, reply)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
+    except SpoilerError:
+        raise SystemExit("The answer was withheld: it cited something past your bookmark.") from None
+    print(json.dumps({**r, "tools": reply["tools"]}, ensure_ascii=False, indent=1) if args.json else agent.render(r))
+
+
+def cmd_serve(args: argparse.Namespace) -> None:
+    from bookpal import serve
+
+    serve.run(get_book(args.book), model=args.model, port=args.port, build=not args.no_build, rebuild=args.rebuild)
+
+
 def cmd_spoiler(args: argparse.Namespace) -> None:
     from bookpal import spoiler
 
@@ -235,6 +263,27 @@ def main() -> None:
     p.add_argument("--json", action="store_true", help="print the answer, facts and usage as JSON")
     p.add_argument("--force", action="store_true", help="ask the model again even if the answer is cached")
     p.set_defaults(func=cmd_qa)
+
+    p = sub.add_parser("chat", help="ask the agent: it looks things up with the gated tools, then answers "
+                       "(claude -p on your Claude plan)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("question")
+    where = p.add_mutually_exclusive_group(required=True)
+    where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
+    where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
+    p.add_argument("--model", default="haiku", help="claude -p model alias or id (default: haiku)")
+    p.add_argument("--lookups", action="store_true", help="print each lookup as it happens")
+    p.add_argument("--json", action="store_true", help="print the answer, cards, lookups and usage as JSON")
+    p.set_defaults(func=cmd_chat)
+
+    p = sub.add_parser("serve", help="the viewer with its chat on http://localhost (chat answers use claude -p "
+                       "on your Claude plan)")
+    p.add_argument("book", choices=sorted(CATALOG))
+    p.add_argument("--model", default="haiku", help="claude -p model for the chat (default: haiku)")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--rebuild", action="store_true", help="build the viewer even if it looks up to date")
+    p.add_argument("--no-build", action="store_true", help="serve viewer/dist as it is")
+    p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("spoiler", help="the spoiler test: a plain LLM vs bookpal qa on the same questions "
                        "(uses your Claude plan: Haiku answers, Sonnet judge)")
