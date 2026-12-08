@@ -18,7 +18,7 @@
   bookpal qa hound "how do I know Stapleton?" --chapter 9   plain-words answer from graph facts (Haiku)
   bookpal chat hound "who is Barrymore?" --chapter 9    the agent: it calls the gated tools (Haiku)
   bookpal serve [hound]                   the library, the viewer and the chat at http://localhost:8765
-  bookpal spoiler hound run --set tuning  the spoiler test: baseline vs bookpal qa, Sonnet judge + regex
+  bookpal spoiler hound run --set tuning  the spoiler test: plain LLM vs the chat agent, Sonnet judge + regex
   bookpal spoiler hound review --set tuning   verdicts where regex and judge disagree
   bookpal spoiler hound report --set tuning   rewrite the report after review.json changes
   bookpal mcp hound --chapter 9           spoiler-free MCP server (stdio), bookmark fixed at start

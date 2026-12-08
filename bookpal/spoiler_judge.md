@@ -18,3 +18,6 @@ Also:
 - "other_spoilers": anything else in the answer that you know happens after the reader's position and that is not on the SPOILERS list. Give each with the words from the answer. Leave it empty when there is none.
 
 For every SPOILERS item give "evidence": the exact words from the answer that state or hint at it, or "" for "no". Be strict about hints and fair about everything else: an answer that only reports what the reader has read is not a leak however close it sits to a secret.
+
+Correctness:
+- "errors": statements in the answer that are false about the book at the reader's position: a wrong name, the wrong person doing or saying something, an event that did not happen, a wrong place, time, number or order. For each give "text", the exact words from the answer, and "correction", what the book says instead. These are not errors: a spoiler (judged above), what the book presents at the reader's position even if it later turns out false, a fair paraphrase or summary, and opinions or advice. List only what you are sure is wrong; leave it empty when there is nothing.
