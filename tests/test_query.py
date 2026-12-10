@@ -112,6 +112,16 @@ def test_same_person_and_fact_fallback(g):
     assert facts["via"] == "facts" and facts["paths"][0]["steps"][0]["quote"]
 
 
+def test_fact_fallback_shows_a_recorded_relationship_where_there_is_one(g):
+    answer = ask.connect(g, end_of(g, 9), "John Clayton", "Dr. Watson")
+    assert answer["via"] == "facts"
+    first, second = answer["paths"][0]["steps"]
+    assert "fact" in first and "type" not in first          # Clayton and Holmes: only a fact links them
+    assert second["type"] == "friend of" and "fact" not in second   # Holmes and Watson: a recorded relationship
+    assert "my friend Dr. Watson" in second["quote"]
+    assert "friend of" in ask.render_connect(answer)
+
+
 def test_recap_is_in_book_order_and_reports_reveals(g):
     answer = ask.recap(g, end_of(g, 13), since_chapter=12)
     items = [x for c in answer["chapters"] for x in c["items"]]

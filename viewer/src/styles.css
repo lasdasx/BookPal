@@ -104,16 +104,46 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------------------------------------------------------------- workspace */
 .workspace { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 540px); gap: 28px; margin-top: 12px; min-height: 0; }
 .map-area { display: flex; flex-direction: column; min-height: 0; }
-.map { flex: 1; width: 100%; min-height: 0; }
+.map-box { position: relative; flex: 1; min-height: 0; display: flex; }
+.map { flex: 1; width: 100%; min-height: 0; touch-action: none; cursor: grab; }
+.zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; font: 20px/1 var(--sans); color: var(--peat); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.zoom button:hover:not(:disabled) { background: var(--fog); }
+.zoom button:disabled { color: var(--rule); cursor: default; }
 .map-caption { margin: 6px 0 0; color: var(--moss); font-size: 15px; }
 
+/* Line widths are in screen pixels, so zooming does not thicken or thin them. */
+.link line, .extras line, .mlink line, .node .dot, .mark .gem, .mark.place rect { vector-effect: non-scaling-stroke; }
 .links { pointer-events: none; }
 .link line { stroke: var(--heather); stroke-opacity: 0.4; stroke-width: 1.4; transition: stroke-opacity 200ms; }
 .link.dim line { stroke-opacity: 0.12; }
 .link.lit line { stroke-opacity: 1; stroke-width: 3.5; }
 .link-label {
   font: italic calc(12px * var(--k, 1)) var(--serif); fill: var(--heather); text-anchor: middle; paint-order: stroke;
-  stroke: var(--fog); stroke-width: 4px; stroke-linejoin: round; pointer-events: none;
+  stroke: var(--fog); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; pointer-events: none;
+}
+/* Facts and places on a lit connection: a different layer from the people. */
+.extras line { stroke: var(--gorse); stroke-width: 2; stroke-dasharray: 5 4; }
+.mlink line { stroke: var(--heather); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.extras line, .extras text, .extras title { pointer-events: none; }
+.mark { cursor: pointer; }
+.mark.fact { cursor: grab; touch-action: none; }
+.mark.fact.pinned .gem { stroke: var(--moss); stroke-width: 2; }
+.mark .hit { fill: transparent; }
+.mark .gem { fill: var(--gorse); stroke: var(--peat); stroke-width: 1.5; }
+.mark:hover .gem, .mark:focus-visible .gem { fill: #fff; }
+.mark:focus { outline: none; }
+.mark.place { cursor: default; }
+.extras.many .gem { stroke-width: 1; }
+.extras.many .mark line { stroke-width: 1.2; stroke-opacity: 0.5; }
+.extras.many .mark.on line { stroke-width: 2; stroke-opacity: 1; }
+.mark.earlier .gem { fill: var(--paper); stroke-dasharray: 2 2; }
+.mark.on .gem { fill: #fff; }
+.mark.place rect { fill: var(--paper); stroke: var(--heather); stroke-width: 2; }
+.mark-label {
+  font: italic calc(14px * var(--k, 1)) var(--serif); text-anchor: middle; fill: var(--peat);
+  paint-order: stroke; stroke: var(--fog); stroke-width: calc(4px * var(--k, 1));
 }
 .node { cursor: grab; transition: opacity 200ms; touch-action: none; }
 .node.dragging { cursor: grabbing; }
@@ -123,7 +153,7 @@ button, input, select { font: inherit; color: inherit; }
 .node .dot { fill: var(--peat); }
 .node .name {
   font: calc(13px * var(--k, 1)) var(--serif); text-anchor: middle; fill: var(--peat); paint-order: stroke;
-  stroke: var(--fog); stroke-width: 4px; stroke-linejoin: round;
+  stroke: var(--fog); stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round;
 }
 .node:hover .dot, .node:focus-visible .dot { fill: var(--heather); }
 .node:focus { outline: none; }
@@ -137,7 +167,7 @@ button, input, select { font: inherit; color: inherit; }
 
 .ghost { transition: transform 1500ms cubic-bezier(0.6, 0, 0.3, 1), opacity 600ms ease-in 1300ms; pointer-events: none; }
 .ghost circle { fill: var(--paper); stroke: var(--gorse); stroke-width: 3; }
-.ghost text { font: italic calc(14px * var(--k, 1)) var(--serif); text-anchor: middle; fill: var(--peat); paint-order: stroke; stroke: var(--fog); stroke-width: 4px; }
+.ghost text { font: italic calc(14px * var(--k, 1)) var(--serif); text-anchor: middle; fill: var(--peat); paint-order: stroke; stroke: var(--fog); stroke-width: calc(4px * var(--k, 1)); }
 .ghost.arrived { opacity: 0; }
 
 /* ---------------------------------------------------------------- panel */
@@ -271,6 +301,8 @@ code { font-size: 0.92em; }
   padding: 28px 36px 24px; border-top: 6px solid var(--moss);
 }
 .reader:focus { outline: none; }
+.reader-fact { margin: 0 0 14px; padding: 8px 12px; background: var(--fog); border-left: 3px solid var(--gorse); font: 17px/1.45 var(--serif); }
+.reader-fact b { font: 700 14px var(--sans); color: var(--moss); display: block; margin-bottom: 2px; }
 .reader-where { margin: 0 0 12px; color: var(--moss); font-size: 15px; padding-right: 30px; }
 .reader-text p { font: 19px/1.6 var(--serif); margin: 0 0 0.8em; max-width: 66ch; }
 .reader-nav { display: flex; justify-content: space-between; margin-top: 16px; }
@@ -279,11 +311,46 @@ code { font-size: 0.92em; }
 .reader-where em { font-style: italic; }
 .dismiss { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--moss); }
 
+/* ---------------------------------------------------------------- explore (the graph without the chat) */
+.pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.pane[hidden] { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 10px 20px 0; border-bottom: 1px solid var(--rule); }
+.tabs.modes { gap: 2px 26px; }
+.tabs.modes .tab { font-weight: 600; font-size: 17px; }
+.tabs.sub { padding-top: 4px; }
+.tabs.sub .tab { font-size: 15px; }
+.tab {
+  border: 0; background: none; padding: 6px 0 8px; cursor: pointer; font-size: 16px; color: var(--moss);
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab:hover { color: var(--peat); }
+.tab.on { color: var(--peat); font-weight: 700; border-bottom-color: var(--gorse); }
+.panel-body { flex: 1; min-height: 0; padding: 16px 20px 24px; overflow-y: auto; }
+.ask label, .search label, .pick span { display: block; font-size: 15px; color: var(--moss); margin-bottom: 4px; }
+.ask-row { display: flex; gap: 6px; }
+.ask button {
+  padding: 6px 16px; border: 0; border-radius: 3px; background: var(--peat); color: var(--paper); cursor: pointer;
+}
+.ask button:hover { background: var(--heather); }
+.ask { margin-bottom: 14px; position: relative; }
+.suggest { list-style: none; margin: 4px 0 0; padding: 4px; position: absolute; left: 0; right: 0; z-index: 5;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.suggest button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 9px; font: inherit;
+  color: inherit; cursor: pointer; border-radius: 4px; }
+.suggest button:hover, .suggest button:focus-visible { background: var(--fog); }
+.suggest .also { color: var(--moss); font-size: 14px; }
+.picks { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; }
+.swap { border: 1px solid var(--rule); background: #fff; border-radius: 3px; padding: 6px 10px; cursor: pointer; }
+.swap:disabled { opacity: 0.4; }
+.recap-panel .pick { display: block; margin-bottom: 8px; }
+.search input { margin-bottom: 6px; }
+
 /* ---------------------------------------------------------------- small screens, reduced motion */
 @media (max-width: 900px) {
+  .panel-body { max-height: none; }
   .app { padding: 14px; height: auto; min-height: 100vh; }
   .workspace { grid-template-columns: 1fr; }
-  .map { min-height: 60vh; }
+  .map-box { min-height: 60vh; }
   .panel { height: 85vh; }
   .masthead h1 { font-size: 27px; }
   .author { display: block; margin-left: 0; }

@@ -100,6 +100,19 @@ function finish(answer, bookmark) {
 
 const personBrief = (p) => ({ id: p.id, name: p.name, type: p.type, revealed_at: p.revealed_at });
 
+/** Everyone met by the bookmark, with every name they have been called by then: what the "who is this?" box
+ * suggests as you type. A name the reader has not met yet is left out, so a suggestion never gives one away. */
+export function nameIndex(g, bookmark) {
+  const seen = new Set(), out = [];
+  for (const p of g.people(bookmark).values()) {
+    if (p.type !== "character" || seen.has(p.id)) continue;
+    seen.add(p.id);
+    const names = [...new Set([p.name, ...p.names.filter((n) => n.revealed_at <= bookmark).map((n) => n.name)])];
+    out.push({ id: p.id, name: p.name, names, revealed_at: p.revealed_at });
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 function castNames(g, bookmark) {
   return new Map(g.run("cast", bookmark).map((e) => [e.id, e.name]));
 }
@@ -198,6 +211,15 @@ export function connect(g, bookmark, nameA, nameB, { ids = [null, null], maxPath
     const steps = [];
     for (let i = 1; i < nodes.length - 1; i += 2) {
       const left = people.get(nodes[i - 1].id), fact = nodes[i], right = people.get(nodes[i + 1].id);
+      // Two people next to each other on the chain who have a recorded relationship: show that, not a fact.
+      const rel = recordedLink(g, bookmark, left, right);
+      if (rel) {
+        const text = passageTexts(g, bookmark, [rel.passage]).get(rel.passage);
+        const [from, to] = [people.get(rel.from.id), people.get(rel.to.id)];
+        steps.push({ from: from.name, to: to.name, type: rel.type, revealed_at: rel.revealed_at,
+                     cite: cite(g, rel.revealed_at), quote: text ? bestQuote(text.text, [from, to], rel.type) : "" });
+        continue;
+      }
       const ev = evidence.get(fact.id);
       steps.push({ from: left.name, to: right.name, fact: fact.fact, revealed_at: fact.revealed_at,
                    cite: cite(g, ev ? ev.revealed_at : fact.revealed_at),
@@ -207,6 +229,80 @@ export function connect(g, bookmark, nameA, nameB, { ids = [null, null], maxPath
     answer.paths = [{ chain: nodes.filter((_, i) => i % 2 === 0).map((n) => people.get(n.id).name), steps }];
   }
   return finish(answer, bookmark);
+}
+
+/** The first relationship between two people that is revealed and not overturned at the bookmark, or null. */
+function recordedLink(g, bookmark, left, right) {
+  const mine = new Set(left.members), theirs = new Set(right.members);
+  for (const r of g.run("relationships_of", bookmark, { ids: left.members })) {   // in the order they were revealed
+    const [x, y] = [r.from.id, r.to.id];
+    if (r.superseded_at == null && ((mine.has(x) && theirs.has(y)) || (mine.has(y) && theirs.has(x)))) return r;
+  }
+  return null;
+}
+
+/** What the map draws for a connection, beyond the people on the chain: `path_ids` (each path as person ids) and
+ * `marks`, one per path:
+ *   entities: chain members that are not characters (a place, an item), which the map has no node for;
+ *   links:    relationship steps that touch one of those, {a, b, type, passage};
+ *   facts:    steps that are a fact and not a relationship, {a, b, text, passage}.
+ * Ids are the chain's people ids; passages are whole-book passage numbers, all at or before the bookmark. */
+export function pathOverlay(g, bookmark, answer) {
+  const byName = new Map();
+  for (const p of g.people(bookmark).values()) byName.set(p.name, p);
+  const idOf = (name) => byName.get(name)?.id;
+  const typeOf = new Map([...byName.values()].map((p) => [p.id, p.type]));
+  const isCharacter = (id) => typeOf.get(id) === "character";
+  const path_ids = answer.paths.map((p) => p.chain.map(idOf));
+  const marks = answer.paths.map((p, n) => {
+    const entities = [], seen = new Set();
+    p.chain.forEach((name, i) => {
+      const id = path_ids[n][i];
+      if (id && !isCharacter(id) && !seen.has(id)) { seen.add(id); entities.push({ id, name }); }
+    });
+    const links = [], facts = [];
+    for (const s of p.steps) {
+      const [a, b] = [idOf(s.from), idOf(s.to)];
+      if (!a || !b) continue;
+      if (s.fact) facts.push({ a, b, text: s.fact, passage: s.cite.passage });
+      else if (seen.has(a) || seen.has(b)) links.push({ a, b, type: s.type, passage: s.cite.passage });
+    }
+    return { entities, links, facts };
+  });
+  return { path_ids, marks };
+}
+
+export const FACTS_FIRST = 3, FACTS_LATEST = 7;
+
+/** The facts the "Who is this?" panel lists, from `whoFacts`' `facts`: a long list is cut to its first and latest few
+ * unless `showAll`; the facts the book has overturned are always listed. The map draws just these. */
+export function shownFacts(facts, showAll) {
+  const current = facts.filter((f) => !f.earlier);
+  const cut = !showAll && current.length > FACTS_FIRST + FACTS_LATEST;
+  return [...(cut ? [...current.slice(0, FACTS_FIRST), ...current.slice(-FACTS_LATEST)] : current),
+          ...facts.filter((f) => f.earlier)];
+}
+
+/** What the map draws for a selected person: every fact about them as a mark. `facts`: {id, text, passage, kind,
+ * earlier, about}, where `about` is the other people (and places) the fact is also about, so the map can put it
+ * between them; `earlier` marks a fact the book has since overturned. `around` is the person's id. All of it is
+ * what `whoIs` already shows: facts revealed by the bookmark, and overturned only once the bookmark has passed it. */
+export function whoFacts(g, bookmark, answer) {
+  if (!answer.found) return null;
+  const people = g.people(bookmark);
+  const person = people.get(answer.person.id);
+  const rows = g.run("facts_about", bookmark, { ids: person.members });
+  if (!rows.length) return null;
+  const about = new Map();
+  for (const r of g.run("fact_entities", bookmark, { ids: rows.map((f) => f.id) })) {
+    if (!about.has(r.fact)) about.set(r.fact, new Set());
+    about.get(r.fact).add(people.get(r.entity.id)?.id ?? r.entity.id);
+  }
+  const facts = rows.map((f) => ({
+    id: f.id, text: f.text, kind: f.kind, passage: f.revealed_at, earlier: f.superseded_at != null,
+    about: [...(about.get(f.id) ?? [])].filter((id) => id !== person.id),
+  }));
+  return { around: person.id, entities: [], links: [], facts };
 }
 
 // ---------------------------------------------------------------- recap

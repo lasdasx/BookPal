@@ -15,10 +15,10 @@ export function usePlace() {
 }
 
 /** Where something is in the book, as a button that opens the passage. */
-export function Cite({ cite, onPassage, verified = false }) {
+export function Cite({ cite, onPassage, verified = false, fact = null }) {
   const place = usePlace()(cite.passage);
   return (
-    <button className="cite" onClick={() => onPassage(cite.passage)}
+    <button className="cite" onClick={() => onPassage(cite.passage, fact)}
             title={`Open chapter ${place.chapter}, passage ${place.k} of ${place.of}${verified ? ", which is before your bookmark" : ""}`}>
       {place.label}{verified && <span className="tick"> ✓ before your bookmark</span>}
     </button>

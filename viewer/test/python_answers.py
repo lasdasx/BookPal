@@ -19,7 +19,8 @@ NAMES = ["Holmes", "Watson", "Stapleton", "Miss Stapleton", "Mrs. Stapleton", "B
          "Henry", "Sir Charles", "Barrymore", "Selden", "Laura Lyons", "Mortimer", "Rodger Baskerville", "Frankland",
          "the postmaster", "John", "Lestrade", "Nobody Atall"]
 PAIRS = [("Stapleton", "Sir Charles"), ("Holmes", "the stranger"), ("Beryl", "Henry"), ("Watson", "Selden"),
-         ("Laura Lyons", "Stapleton"), ("Mortimer", "Barrymore"), ("Holmes", "Laura Lyons"), ("Stapleton", "Rodger Baskerville")]
+         ("Laura Lyons", "Stapleton"), ("Mortimer", "Barrymore"), ("Holmes", "Laura Lyons"), ("Stapleton", "Rodger Baskerville"),
+         ("John Clayton", "Dr. Watson")]
 SEARCHES = ["who is watching Sir Henry?", "the hound on the moor", "a missing boot", "the escaped convict",
             "a man with a black beard", "the legend of Hugo Baskerville", "how did Sir Charles die",
             "lights on the moor at night", "the woman who warned Sir Henry", "footprints of a gigantic hound",

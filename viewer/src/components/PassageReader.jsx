@@ -4,7 +4,7 @@ import { Held, usePlace } from "./common.jsx";
 
 /** One passage of the book, if the reader has reached it. At the bookmark, "Read on" opens the next passage and
  * moves the bookmark to it: the reader is reading it now. */
-export default function PassageReader({ bookmark, lastPassage, order, onClose, onOpen, onReadOn }) {
+export default function PassageReader({ bookmark, lastPassage, order, fact = null, onClose, onOpen, onReadOn }) {
   const place = usePlace()(order);
   const answer = useAsk("passage", { bookmark, order });
   const box = useRef(null);
@@ -25,6 +25,7 @@ export default function PassageReader({ bookmark, lastPassage, order, onClose, o
         {answer.data && !p && <p className="note">That passage is past your bookmark.</p>}
         {p && (
           <>
+            {fact && <p className="reader-fact"><b>The fact this passage supports</b>{fact}</p>}
             <p className="reader-where">
               Chapter {place.chapter}, <em>{place.title}</em>. Passage {place.k} of {place.of}
               {order === bookmark ? ", where your bookmark is." : ", before your bookmark ✓"}

@@ -145,6 +145,13 @@ ORDER BY length
 LIMIT 1
 
 
+// name: fact_entities
+// Every entity each of the facts $ids is about, for the viewer's map (a fact joins the people it concerns).
+MATCH (f:Fact)-[:ABOUT]->(e:Entity)
+WHERE f.id IN $ids AND f.revealed_at <= $bookmark AND e.revealed_at <= $bookmark
+RETURN f.id AS fact, f.revealed_at AS revealed_at, {id: e.id, revealed_at: e.revealed_at} AS entity
+
+
 // name: evidence
 // Evidence passages of the facts $ids, up to the bookmark.
 MATCH (f:Fact)-[:EVIDENCED_BY]->(p:Passage)

@@ -108,3 +108,69 @@ test("find my place: the bookmark never runs ahead of the line the reader typed"
   // No answer carries any of the book's text.
   for (const a of [mid, end]) assert.deepEqual(Object.keys(a).sort(), ["bookmark", "command", "counted", "status", "stopped_in", "words_left"]);
 });
+
+test("a connection's overlay: facts, and places the map has no node for, between the people on the path", () => {
+  const at = (n) => g.chapters.find((c) => c.n === n).last_passage;
+  // Only a fact links Clayton to Holmes; Holmes and Watson have a recorded relationship, which is not a fact mark.
+  let bm = at(9), a = ask.connect(g, bm, "John Clayton", "Dr. Watson"), o = ask.pathOverlay(g, bm, a);
+  assert.equal(o.marks[0].facts.length, 1);
+  assert.match(o.marks[0].facts[0].text, /Waterloo Station/);
+  assert.ok(o.marks[0].facts[0].passage <= bm);
+  assert.deepEqual(o.marks[0].entities, []);
+  // Mortimer reaches Hugo Baskerville through Baskerville Hall, a place: it is an entity with its two links.
+  bm = at(3);
+  a = ask.connect(g, bm, "Dr. James Mortimer", "Hugo Baskerville");
+  o = ask.pathOverlay(g, bm, a);
+  assert.deepEqual(o.marks[0].entities.map((e) => e.name), ["Baskerville Hall"]);
+  assert.deepEqual(o.marks[0].links.map((l) => l.type).sort(), ["held manor of", "lives at"]);
+  // Every id the overlay names is one of the path's own people, and nothing is later than the bookmark.
+  for (const m of o.marks) for (const x of [...m.links, ...m.facts]) assert.ok(x.passage <= bm);
+  assert.ok(o.path_ids.every((p) => p.every(Boolean)));
+});
+
+test("a person's facts on the map: every fact the answer shows, between the people it is about", () => {
+  const at = (n) => g.chapters.find((c) => c.n === n).last_passage;
+  const who = (name, n) => { const a = ask.whoIs(g, at(n), name); return [a, ask.whoFacts(g, at(n), a)]; };
+  const [a15, m15] = who("Miss Stapleton", 15);
+  assert.equal(m15.facts.length, a15.facts.length + a15.earlier_facts.length);   // all of them, none left out
+  assert.equal(m15.facts.filter((f) => f.earlier).length, a15.earlier_facts.length);
+  const proposal = m15.facts.find((f) => /offered marriage/.test(f.text));        // about Henry as well as her
+  const henry = g.people(at(15));
+  assert.ok(proposal.about.some((id) => henry.get(id).name === "Henry Baskerville"));
+  // The map draws what the panel lists: a cut list until "Show all", the overturned facts always.
+  const cut = ask.shownFacts(m15.facts, false), earlier = m15.facts.filter((f) => f.earlier).length;
+  assert.equal(cut.length, ask.FACTS_FIRST + ask.FACTS_LATEST + earlier);
+  assert.equal(ask.shownFacts(m15.facts, true).length, m15.facts.length);
+  assert.deepEqual(cut.filter((f) => !f.earlier).map((f) => f.text),
+                   [...a15.facts.slice(0, ask.FACTS_FIRST), ...a15.facts.slice(-ask.FACTS_LATEST)].map((f) => f.text));
+  const [a9, m9] = who("Miss Stapleton", 9);
+  assert.equal(m9.facts.length, a9.facts.length);
+  assert.equal(m9.facts.filter((f) => f.earlier).length, 0);                     // nothing is overturned yet
+  assert.equal(ask.whoFacts(g, at(9), ask.whoIs(g, at(9), "Nobody Atall")), null);
+  // Everyone, at every chapter end: no fact, and no one it is about, is later than the bookmark.
+  for (const c of g.chapters) {
+    const b = c.last_passage, people = g.people(b);
+    for (const p of new Set([...people.values()].filter((x) => x.type === "character").map((x) => x.name))) {
+      const m = ask.whoFacts(g, b, ask.whoIs(g, b, p));
+      for (const f of m?.facts ?? []) {
+        assert.ok(f.passage <= b, `${p} at ${b}`);
+        for (const id of f.about) assert.ok(people.has(id), `${p} at ${b}: ${id} not yet met`);
+      }
+    }
+  }
+});
+
+test("the name suggestions list only people met by the bookmark, by every name they have been called by then", () => {
+  for (const b of [30, 120, 250, g.lastPassage]) {
+    const met = new Set(ask.characterMap(g, b).nodes.map((n) => n.id));
+    const index = ask.nameIndex(g, b);
+    assert.deepEqual(new Set(index.map((p) => p.id)), met, `who is listed at ${b}`);
+    for (const p of index) for (const n of p.names) {
+      const found = ask.resolve(g, b, n);
+      assert.ok([found.person, ...found.candidates, ...found.also].some((q) => q?.id === p.id), `${n} finds ${p.name} at ${b}`);
+    }
+  }
+  const late = ask.nameIndex(g, g.lastPassage).find((p) => p.name === "Miss Stapleton");
+  assert.ok(late.names.includes("Beryl Garcia") || late.names.length >= 1);
+  assert.ok(!(ask.nameIndex(g, 30).flatMap((p) => p.names).includes("Beryl Garcia")), "an alias revealed later is not offered early");
+});

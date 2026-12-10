@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { useAsk } from "../useAsk.js";
+import { FACTS_FIRST as FIRST, FACTS_LATEST as LATEST } from "../core/ask.js";
 import { Cite, Held, usePlace } from "./common.jsx";
-
-const FIRST = 3, LATEST = 7;
 
 /** What the book has said about one person, up to the bookmark: a card in the chat. */
 export default function WhoIsCard({ bookmark, id, name, onPassage, onAsk }) {
@@ -17,7 +16,7 @@ export default function WhoIsCard({ bookmark, id, name, onPassage, onAsk }) {
   );
 }
 
-function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
+export function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
   const place = usePlace();
   if (!a.found) {
     if (a.candidates.length) {
@@ -46,7 +45,7 @@ function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
         </p>
       )}
       {a.identities.map((i) => (
-        <p key={i.revealed_at + i.text} className="identity"><span className="reveal-mark" aria-hidden="true" />{cap(i.text)}. <Cite cite={i.cite} onPassage={onPassage} /></p>
+        <p key={i.revealed_at + i.text} className="identity"><span className="reveal-mark" aria-hidden="true" />{cap(i.text)}. <Cite cite={i.cite} onPassage={onPassage} fact={cap(i.text)} /></p>
       ))}
 
       {a.relationships.length > 0 && (
@@ -54,7 +53,7 @@ function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
           <h3>Relationships</h3>
           <ul className="rels">
             {a.relationships.map((r, i) => (
-              <li key={i}><Rel r={r} /> <Cite cite={r.cite} onPassage={onPassage} /></li>
+              <li key={i}><Rel r={r} /> <Cite cite={r.cite} onPassage={onPassage} fact={`${r.from} ${r.type} ${r.to}`} /></li>
             ))}
           </ul>
         </section>
@@ -67,6 +66,9 @@ function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
             {(long ? facts.slice(0, FIRST) : facts).map((f, i) => <Fact key={i} f={f} onPassage={onPassage} />)}
             {long && <li className="more"><button className="link" onClick={() => setShowAll(true)}>Show all {facts.length}</button></li>}
             {long && facts.slice(-LATEST).map((f, i) => <Fact key={`l${i}`} f={f} onPassage={onPassage} />)}
+            {showAll && facts.length > FIRST + LATEST && (
+              <li className="more"><button className="link" onClick={() => setShowAll(false)}>Show fewer</button></li>
+            )}
           </ul>
         </section>
       )}
@@ -76,7 +78,7 @@ function Answer({ a, byId, showAll, setShowAll, onSelect, onPassage }) {
           <h3>Believed earlier, later overturned</h3>
           <ul className="facts earlier">
             {a.earlier_relationships.map((r, i) => (
-              <li key={`r${i}`}><s><Rel r={r} /></s> <Cite cite={r.cite} onPassage={onPassage} /> <span className="note">overturned at {place(r.superseded_at).label}</span></li>
+              <li key={`r${i}`}><s><Rel r={r} /></s> <Cite cite={r.cite} onPassage={onPassage} fact={`${r.from} ${r.type} ${r.to}`} /> <span className="note">overturned at {place(r.superseded_at).label}</span></li>
             ))}
             {a.earlier_facts.map((f, i) => <Fact key={`f${i}`} f={f} onPassage={onPassage} struck />)}
           </ul>
@@ -96,7 +98,7 @@ function Fact({ f, onPassage, struck = false }) {
   return (
     <li className={`fact ${f.kind}`}>
       {f.kind === "claim" && <span className="claimant">{f.claimed_by ? `${f.claimed_by} claims` : "A claim"}: </span>}
-      {text} <Cite cite={f.cite} onPassage={onPassage} />
+      {text} <Cite cite={f.cite} onPassage={onPassage} fact={f.text} />
       {struck && <span className="note"> overturned at {place(f.superseded_at).label}</span>}
     </li>
   );

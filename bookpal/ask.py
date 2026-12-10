@@ -245,6 +245,15 @@ def connect_people(g: Graph, bookmark: int, a: Person, b: Person, answer: dict |
         steps = []
         for i in range(1, len(nodes) - 1, 2):
             left, fact, right = people[nodes[i - 1]["id"]], nodes[i], people[nodes[i + 1]["id"]]
+            # Two people next to each other on the chain who have a recorded relationship: show that, not a fact.
+            rel = recorded_link(g, bookmark, left, right)
+            if rel:
+                text = passage_texts(g, bookmark, [rel["passage"]]).get(rel["passage"])
+                steps.append({"from": people[rel["from"]["id"]].name, "to": people[rel["to"]["id"]].name,
+                              "type": rel["type"], "revealed_at": rel["revealed_at"], "cite": cite(g, rel["revealed_at"]),
+                              "quote": best_quote(text["text"], [people[rel["from"]["id"]], people[rel["to"]["id"]]],
+                                                  rel["type"]) if text else ""})
+                continue
             ev = evidence.get(fact["id"])
             steps.append({"from": left.name, "to": right.name, "fact": fact["fact"], "revealed_at": fact["revealed_at"],
                           "cite": cite(g, ev["revealed_at"] if ev else fact["revealed_at"]),
@@ -252,6 +261,16 @@ def connect_people(g: Graph, bookmark: int, a: Person, b: Person, answer: dict |
         answer["via"] = "facts"
         answer["paths"] = [{"chain": [people[n["id"]].name for n in nodes[::2]], "steps": steps}]
     return finish(answer, bookmark)
+
+
+def recorded_link(g: Graph, bookmark: int, left: Person, right: Person) -> dict | None:
+    """The first relationship between two people that is revealed and not overturned at the bookmark, or None."""
+    mine, theirs = set(left.members), set(right.members)
+    for r in g.run("relationships_of", bookmark, ids=left.members):   # in the order they were revealed
+        ends = (r["from"]["id"], r["to"]["id"])
+        if r["superseded_at"] is None and ((ends[0] in mine and ends[1] in theirs) or (ends[1] in mine and ends[0] in theirs)):
+            return r
+    return None
 
 
 def render_connect(a: dict) -> str:
@@ -280,7 +299,7 @@ def render_connect(a: dict) -> str:
     for n, path in enumerate(a["paths"], 1):
         out += ["", f" {n}. " + " → ".join(path["chain"])]
         for s in path["steps"]:
-            link = f"{s['from']} … {s['to']}: {s['fact']}" if a["via"] == "facts" else f"{s['from']} —{s['type']}→ {s['to']}"
+            link = f"{s['from']} … {s['to']}: {s['fact']}" if "fact" in s else f"{s['from']} —{s['type']}→ {s['to']}"
             out.append(f"    {link}")
             if s["quote"]:
                 out.append(f"      › {s['quote']}  ({cite_text(s['cite'])}, ✓ before your bookmark)")

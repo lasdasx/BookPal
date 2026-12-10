@@ -6,9 +6,11 @@ import Library from "./components/Library.jsx";
 import PassageReader from "./components/PassageReader.jsx";
 import WhereAmI from "./components/WhereAmI.jsx";
 import { Chapters, sentenceCase } from "./components/common.jsx";
-import { BOOK } from "./client.js";
+import Explore from "./components/explore/Explore.jsx";
+import { BOOK, api } from "./client.js";
 import { useAsk } from "./useAsk.js";
 
+const MODE_STORE = "bookpal.mode";
 const STORE = `bookpal.${BOOK}.bookmark`;
 
 export default function App() {
@@ -35,8 +37,25 @@ function Reader({ info }) {
   useEffect(() => localStorage.setItem(STORE, String(bookmark)), [bookmark]);
 
   const [request, setRequest] = useState(null);            // a question asked from the map: {text}
+  // Two ways to read the book: "explore" (the graph's own answers, no model) and "ask" (the chat). A public copy
+  // opens on explore, since its chat needs an access code; a reader's choice is remembered.
+  const [mode, setMode] = useState(() => localStorage.getItem(MODE_STORE));
+  const [tab, setTab] = useState("who");                    // the Explore tab
+  const [selected, setSelected] = useState(null);           // {id, name} of the person shown in "Who is this?"
+  const [pair, setPair] = useState([null, null]);           // the two people in "Connections"
   const [reading, setReading] = useState(null);             // the passage open in the reader
+  const [factShown, setFactShown] = useState(null);         // the fact whose diamond opened it: {order, text}
   const [announce, setAnnounce] = useState([]);             // identity reveals just passed
+
+  useEffect(() => {
+    if (mode) return;
+    api(`/api/info?book=${encodeURIComponent(BOOK)}`).then((i) => setMode(i.hosted ? "explore" : "ask"), () => setMode("ask"));
+  }, [mode]);
+  function chooseMode(next) {
+    setMode(next);
+    light([]);
+    localStorage.setItem(MODE_STORE, next);
+  }
 
   const view = useAsk("view", { bookmark });
   const map = view.data?.map;
@@ -60,10 +79,31 @@ function Reader({ info }) {
 
   const people = useMemo(() => (map?.nodes ?? []).slice().sort((a, b) => a.name.localeCompare(b.name)), [map]);
   const [highlight, setHighlight] = useState([]);           // people or paths the chat lights up on the map
+  const [marks, setMarks] = useState(null);                 // the facts and places on the lit connection
+  const [factsOn, setFactsOn] = useState(true);             // a selected person's facts on the map
+  // Light up people or paths; `extra` is what a connection adds (its facts, and places the map has no node for).
+  const light = useCallback((paths, extra = null) => { setHighlight(paths); setMarks(extra); }, []);
 
-  const pick = useCallback((node) => setRequest({ text: `Who is ${node.name}?` }), []);
+  const pick = useCallback((node) => {
+    if (mode !== "explore") return setRequest({ text: `Who is ${node.name}?` });
+    if (tab === "connect") {
+      setPair(([a, b]) => (!a || (a && b) ? [node, null] : a.id === node.id ? [a, b] : [a, node]));
+    } else {
+      setSelected(node);
+      setTab("who");
+    }
+  }, [mode, tab]);
 
-  const openPassage = useCallback((order) => setReading(order), []);
+  // A click on empty map lets go of whoever is picked (the person in "Who is this?", or the pair being connected).
+  const clear = useCallback(() => {
+    if (mode !== "explore") return light([]);
+    if (tab === "connect") setPair([null, null]);
+    else if (tab === "who") setSelected(null);
+  }, [mode, tab, light]);
+
+  // `fact`: the statement this passage is opened to back up (a fact, a relationship), shown above it.
+  const openPassage = useCallback((order, fact = null) => { setFactShown(fact ? { order, text: fact } : null); setReading(order); }, []);
+  const openFact = useCallback((f) => { setFactShown({ order: f.passage, text: f.text }); setReading(f.passage); }, []);
   const readOn = useCallback((order) => { setBookmark(order); setReading(order); }, []);
 
   return (
@@ -94,21 +134,46 @@ function Reader({ info }) {
 
       <main className="workspace">
         <section className="map-area" aria-label="Character map">
-          {map && <CharacterMap data={map} selectedId={null} pair={[null, null]} highlight={highlight} onPick={pick} />}
+          {map && <CharacterMap data={map} selectedId={mode === "explore" && tab === "who" ? selected?.id : null}
+                                pair={mode === "explore" && tab === "connect" ? pair : [null, null]}
+                                highlight={mode === "explore" && tab !== "connect" ? [] : highlight}
+                                marks={mode === "explore" && tab !== "connect" && tab !== "who" ? null : marks?.around && !factsOn ? null : marks} onPick={pick} onClear={clear} onMark={openFact} />}
           <p className="map-caption">
             {map ? <>{map.nodes.length} characters and {map.edges.length} relationships so far.{" "}
-              Click a person to ask who they are. Drag people to move them; double-click one to let it go.
-              {highlight.length > 0 && <> <button className="link" onClick={() => setHighlight([])}>Show everyone</button></>}</>
+              {mode === "explore" ? (tab === "connect" ? "Click two people to connect them." : "Click a person to see what the book has said about them.") : "Click a person to ask who they are."}{" "}
+              Drag people to move them; double-click one to let it go. Scroll to zoom, drag the background to pan.
+              {marks && !marks.around && marks.facts.length > 0 && <> The diamond is a fact that links them: click it to read the passage.</>}
+              {marks?.around && (factsOn
+                ? <> Each diamond is one of the facts listed here, joined to everyone it is about: point at one to read it, click it to open the passage. <button className="link" onClick={() => setFactsOn(false)}>Hide the facts</button></>
+                : <> <button className="link" onClick={() => setFactsOn(true)}>Show their facts on the map</button></>)}
+              {highlight.length > 0 && <> <button className="link" onClick={() => light([])}>Show everyone</button></>}</>
               : "Drawing the map…"}
           </p>
         </section>
 
-        <section className="panel" aria-label="Ask BookPal">
-          <Chat bookmark={bookmark} people={people} request={request} onLight={setHighlight} onPassage={openPassage} />
+        <section className="panel" aria-label="Questions">
+          <nav className="tabs modes" role="tablist" aria-label="How to read">
+            <button role="tab" aria-selected={mode === "explore"} className={mode === "explore" ? "tab on" : "tab"}
+                    onClick={() => chooseMode("explore")}>Explore the graph</button>
+            <button role="tab" aria-selected={mode === "ask"} className={mode === "ask" ? "tab on" : "tab"}
+                    onClick={() => chooseMode("ask")}>Ask BookPal</button>
+          </nav>
+          {mode === "explore" && (
+            <Explore bookmark={bookmark} people={people} tab={tab} onTab={(t) => { setTab(t); light([]); }}
+                     selected={selected} onSelect={setSelected} pair={pair} onPair={setPair} onPath={light}
+                     onPassage={openPassage} />
+          )}
+          {/* The chat stays mounted while Explore is open, so a conversation (or an answer being written) is not lost. */}
+          {mode && (
+            <div className="pane" hidden={mode !== "ask"}>
+              <Chat bookmark={bookmark} people={people} request={request} onLight={light} onPassage={openPassage} />
+            </div>
+          )}
         </section>
       </main>
 
       {reading != null && <PassageReader bookmark={bookmark} lastPassage={lastPassage} order={reading}
+                                         fact={factShown?.order === reading ? factShown.text : null}
                                          onClose={() => setReading(null)} onOpen={setReading} onReadOn={readOn} />}
     </div>
     </Chapters.Provider>

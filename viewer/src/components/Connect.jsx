@@ -9,7 +9,7 @@ export default function ConnectCard({ bookmark, ids, names, onPath, onPassage })
   const [active, setActive] = useState(0);
   const shown = data?.path_ids?.[active] ? active : 0;
   useEffect(() => {
-    if (data?.path_ids?.length) onPath([data.path_ids[shown]]);
+    if (data?.path_ids?.length) onPath([data.path_ids[shown]], data.marks?.[shown]);
   }, [data, shown]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="connect">
@@ -19,7 +19,7 @@ export default function ConnectCard({ bookmark, ids, names, onPath, onPassage })
   );
 }
 
-function Paths({ a, active, onActive, onPassage }) {
+export function Paths({ a, active, onActive, onPassage }) {
   if (a.unresolved.length) return <p className="note">One of these people hasn’t appeared yet at your bookmark.</p>;
   if (a.same_person) {
     const s = a.same_person;
@@ -41,7 +41,7 @@ function Paths({ a, active, onActive, onPassage }) {
           <ol className="steps">
             {path.steps.map((s, i) => (
               <li key={i}>
-                <p className="step">{a.via === "facts" ? <><b>{s.from}</b> and <b>{s.to}</b>: {s.fact}</>
+                <p className="step">{s.fact ? <><b>{s.from}</b> and <b>{s.to}</b>: {s.fact}</>
                   : <><b>{s.from}</b> <span className="rel-type">{s.type}</span> <b>{s.to}</b></>}</p>
                 {s.quote && <blockquote>{unquote(s.quote)}</blockquote>}
                 <Cite cite={s.cite} onPassage={onPassage} verified />

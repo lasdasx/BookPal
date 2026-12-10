@@ -18,7 +18,7 @@ export default function RecapCard({ bookmark, since, onPassage }) {
             {c.items.map((x, i) => (
               <li key={i} className={x.kind}>
                 {LABELS[x.kind] && <span className="kind">{LABELS[x.kind]}: </span>}
-                {x.text} <Cite cite={x.cite} onPassage={onPassage} />
+                {x.text} <Cite cite={x.cite} onPassage={onPassage} fact={x.text} />
               </li>
             ))}
           </ul>
