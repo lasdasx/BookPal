@@ -249,7 +249,8 @@ def cmd_chat(args: argparse.Namespace) -> None:
     try:
         bookmark = g.bookmark(chapter=args.chapter, passage=args.passage)
         show = args.lookups and not args.json
-        reply = agent.run(book, bookmark, args.question, model=args.model,
+        reply = agent.run(book, bookmark, args.question, model=args.model, backend=args.backend,
+                          on_graph=lambda fn: fn(g),
                           on_event=lambda e: show and e["type"] == "tool" and print(f"  · {e['label']}", flush=True),
                           label=lambda name, a: agent.label(g, bookmark, name, a))
         r = agent.finish(g, bookmark, reply)
@@ -263,20 +264,22 @@ def cmd_chat(args: argparse.Namespace) -> None:
 def cmd_serve(args: argparse.Namespace) -> None:
     from bookpal import serve
 
-    serve.run(get_book(args.book) if args.book else None, model=args.model, port=args.port, build=not args.no_build, rebuild=args.rebuild)
+    serve.run(get_book(args.book) if args.book else None, model=args.model, port=args.port, build=not args.no_build,
+              rebuild=args.rebuild, backend=args.backend, public_hosts=args.public_host)
 
 
 def cmd_spoiler(args: argparse.Namespace) -> None:
     from bookpal import spoiler
 
     book = get_book(args.book)
+    tag = spoiler.file_tag(args.model, args.backend)   # names the run's files; claude -p runs keep their old names
     if args.action == "run":
-        spoiler.run(book, args.set, jobs=args.jobs, model=args.model)
-        print(spoiler.report(book, args.set, model=args.model).split("## Leaks")[0])
+        spoiler.run(book, args.set, jobs=args.jobs, model=args.model, backend=args.backend)
+        print(spoiler.report(book, args.set, model=tag).split("## Leaks")[0])
     elif args.action == "review":
-        print(spoiler.render_pending(book, args.set, model=args.model))
+        print(spoiler.render_pending(book, args.set, model=tag))
     else:
-        print(spoiler.report(book, args.set, model=args.model))
+        print(spoiler.report(book, args.set, model=tag))
 
 
 def cmd_mcp(args: argparse.Namespace) -> None:
@@ -398,6 +401,10 @@ def main() -> None:
     where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
     where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
     p.add_argument("--model", default="haiku", help="claude -p model alias or id (default: haiku)")
+    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default=None,
+                   help="claude: claude -p on your Claude plan (default, or BOOKPAL_BACKEND); "
+                        "bedrock: Claude on Amazon Bedrock (AWS credentials); "
+                        "openrouter: Claude on OpenRouter (OPENROUTER_API_KEY)")
     p.add_argument("--lookups", action="store_true", help="print each lookup as it happens")
     p.add_argument("--json", action="store_true", help="print the answer, cards, lookups and usage as JSON")
     p.set_defaults(func=cmd_chat)
@@ -406,6 +413,12 @@ def main() -> None:
                        "added books use claude -p on your Claude plan)")
     p.add_argument("book", nargs="?", help="open this book first (default: the library)")
     p.add_argument("--model", default="haiku", help="claude -p model for the chat (default: haiku)")
+    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default=None,
+                   help="chat backend: claude (claude -p on your plan; default, or BOOKPAL_BACKEND) or bedrock "
+                        "(Claude on Amazon Bedrock, with your AWS credentials), or openrouter (OPENROUTER_API_KEY)")
+    p.add_argument("--public-host", action="append", metavar="HOST",
+                   help="serve a public, read-only copy of the book named, which also answers requests to this "
+                        "host name (repeatable). Needs a proxy in front; BOOKPAL_ACCESS_CODE sets the chat's code")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--rebuild", action="store_true", help="build the viewer even if it looks up to date")
     p.add_argument("--no-build", action="store_true", help="serve viewer/dist as it is")
@@ -418,6 +431,9 @@ def main() -> None:
     p.add_argument("--set", required=True, choices=["tuning", "reported"])
     p.add_argument("--model", default="haiku", help="the model answering for BOTH systems (default haiku; "
                    "sonnet for the final run). The judge is always sonnet")
+    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default="claude",
+                   help="claude: every call through claude -p on your plan (default); bedrock: every call on "
+                        "Amazon Bedrock or OpenRouter, into files and cache entries of its own")
     p.add_argument("--jobs", type=positive_int, default=4, help="model calls at a time (default 4)")
     p.set_defaults(func=cmd_spoiler)
 

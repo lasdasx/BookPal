@@ -18,13 +18,16 @@ thread). Cards: for each lookup, what the viewer should show, as ids the browser
 never carries the text the model typed into a tool, which could name something the reader has not reached.
 """
 
+import asyncio
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
 from bookpal import ask, qa
@@ -37,6 +40,9 @@ PREFIX = f"mcp__{SERVER}__"
 MAX_HISTORY = 6          # earlier turns sent with a question
 MAX_QUESTION = 2000      # characters
 TIMEOUT = 300            # seconds for one answer
+MAX_TURNS = 8            # model turns (lookups and the answer) on Bedrock
+MAX_TOKENS = 1500        # longest single answer turn on Bedrock
+BACKENDS = ("claude", "bedrock", "openrouter")
 MAX_MENTIONED = 12       # people lit up on the map
 WORKDIR = Path(tempfile.gettempdir()) / "bookpal-agent"  # empty: nothing for claude to discover here
 
@@ -55,6 +61,44 @@ def claude_problem() -> str | None:
     except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
         return None  # an older claude without `auth status`: let the first question tell
     return None if status.get("loggedIn") else LOGIN_HINT
+
+
+_EMBED: Future | None = None
+
+
+def embed_future() -> Future:
+    """The search model, loaded once in the background and shared by every Bedrock-backed answer in this process
+    (`claude -p` starts a fresh MCP server, and loads its own, for each answer)."""
+    global _EMBED
+    if _EMBED is None:
+        from bookpal.ingest import embed
+        _EMBED = ThreadPoolExecutor(1).submit(embed.model)
+    return _EMBED
+
+
+def default_backend() -> str:
+    """`claude` (claude -p on the reader's plan) unless BOOKPAL_BACKEND says `bedrock` or `openrouter`."""
+    backend = os.environ.get("BOOKPAL_BACKEND", "claude")
+    if backend not in BACKENDS:
+        raise SystemExit(f"BOOKPAL_BACKEND must be one of {', '.join(BACKENDS)}, not {backend!r}")
+    return backend
+
+
+def backend_problem(backend: str | None = None) -> str | None:
+    """Why the chat cannot run here with this backend, in words for the reader, or None."""
+    backend = backend or default_backend()
+    if backend == "claude":
+        return claude_problem()
+    return provider(backend).problem()
+
+
+def provider(backend: str):
+    """The module that talks to the model for a hosted backend (bedrock or openrouter)."""
+    if backend == "bedrock":
+        from bookpal import bedrock
+        return bedrock
+    from bookpal import openrouter
+    return openrouter
 
 
 def friendly_error(detail: str) -> str:
@@ -153,18 +197,27 @@ def result_text(content) -> str:
 
 
 def run(book: Book, bookmark: int, question: str, history: list[dict] | None = None, model: str = "haiku",
-        on_event=None, label=None, last_chapter: int | None = None, timeout: int = TIMEOUT) -> dict:
+        on_event=None, label=None, last_chapter: int | None = None, timeout: int = TIMEOUT,
+        backend: str | None = None, on_graph=None) -> dict:
     """Ask the agent. `on_event(dict)` hears {"type": "tool", "id", "name", "label"} when a lookup starts and
     {"type": "tool_done", "id", "ok"} when it returns. The model's input never goes in an event (see the
     module notes): `label(name, input)`, if given, makes a safe description of the lookup (`agent.label`).
     With `last_chapter` (the bookmark's chapter), the answer is also streamed as {"type": "text", "text"}
     events, a checked sentence at a time, and {"type": "text_reset"} tells the page to clear them.
-    Returns {text, tools: [{id, name, input, result, ok}], stats}; touches no graph itself."""
+    `backend`: "claude" (claude -p, the default), "bedrock" (Claude on AWS) or "openrouter": the last two use
+    the tool loop below. With claude -p this touches no graph itself; with the others the tools run in this
+    process, through `on_graph(fn)`, which must run `fn(graph)` on the graph's thread (default: open a graph
+    here and run on this thread).
+    Returns {text, tools: [{id, name, input, result, ok}], stats}."""
     question = question.strip()
     if not question:
         raise ValueError("the question is empty")
     if len(question) > MAX_QUESTION:
         raise ValueError(f"the question is longer than {MAX_QUESTION} characters")
+    backend = backend or default_backend()
+    if backend != "claude":
+        return run_tools(provider(backend), book, bookmark, question, history or [], model, on_event, label,
+                         last_chapter, timeout, on_graph)
     emit = on_event or (lambda e: None)
     WORKDIR.mkdir(exist_ok=True)
     t = time.time()
@@ -228,6 +281,111 @@ def run(book: Book, bookmark: int, question: str, history: list[dict] | None = N
         "equivalent_api_usd": final.get("total_cost_usd"),
         "model_ids": list(final.get("modelUsage", {})),
     }}
+
+
+def tool_text(result) -> tuple[str, bool]:
+    """(text, ok) of an MCP CallToolResult."""
+    text = "\n".join(c.text for c in result.content if getattr(c, "text", None))
+    return text, not getattr(result, "is_error", False)
+
+
+def run_tools(llm, book: Book, bookmark: int, question: str, history: list[dict], model: str, on_event, label,
+              last_chapter: int | None, timeout: int, on_graph) -> dict:
+    """The same agent as `run`, with the tool loop here instead of in `claude -p`: the model is Claude behind
+    `llm` (the bedrock or openrouter module: converse_stream, friendly_error, add_usage, stats_from), the tools are the MCP server's own (mcp_server.build_server, called in this process, so their
+    descriptions, gates and refusals are exactly the ones `claude -p` sees), and the prompt is chat_prompt.md
+    plus the server's instructions (which `claude -p` also passes to the model)."""
+    from bookpal.mcp_server import build_server
+
+    emit = on_event or (lambda e: None)
+    if on_graph is None:
+        g0 = Graph(book)
+        on_graph = lambda fn: fn(g0)  # noqa: E731
+    server = on_graph(lambda g: build_server(g, bookmark, embed_model=embed_future()))
+    specs = [{"toolSpec": {"name": t.name, "description": t.description or "", "inputSchema": {"json": t.input_schema}}}
+             for t in asyncio.run(server.list_tools())]
+    system = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8") + "\n\n" + (server.instructions or "")
+    messages = [{"role": "user", "content": [{"text": user_message(question, history)}]}]
+    gate = TextGate(emit, bookmark, last_chapter) if last_chapter is not None else None
+    tools: dict[str, dict] = {}
+    usage: dict = {}
+    t = time.time()
+    text = None
+    for turn in range(1, MAX_TURNS + 1):
+        blocks: dict[int, dict] = {}        # content block index -> {"text"} or {"toolUse": {...}, "raw": ""}
+        stop = None
+        if gate:
+            gate.reset()
+        try:
+            for ev in llm.converse_stream(model, system, messages, specs, MAX_TOKENS):
+                if time.time() - t > timeout:
+                    raise TimeoutError(f"no answer after {timeout} s")
+                if "contentBlockStart" in ev:
+                    start = ev["contentBlockStart"]["start"].get("toolUse")
+                    if start:
+                        blocks[ev["contentBlockStart"]["contentBlockIndex"]] = {
+                            "toolUse": {"toolUseId": start["toolUseId"], "name": start["name"]}, "raw": ""}
+                        if gate:
+                            gate.reset()
+                elif "contentBlockDelta" in ev:
+                    i, delta = ev["contentBlockDelta"]["contentBlockIndex"], ev["contentBlockDelta"]["delta"]
+                    if "text" in delta:
+                        b = blocks.setdefault(i, {"text": ""})
+                        b["text"] += delta["text"]
+                        if gate:
+                            gate.add(delta["text"])
+                    elif "toolUse" in delta and i in blocks:
+                        blocks[i]["raw"] += delta["toolUse"].get("input", "")
+                elif "messageStop" in ev:
+                    stop = ev["messageStop"]["stopReason"]
+                elif "metadata" in ev:
+                    llm.add_usage(usage, ev["metadata"].get("usage", {}))
+        except TimeoutError:
+            raise
+        except RuntimeError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(llm.friendly_error(e)) from e
+
+        content, calls = [], []
+        for i in sorted(blocks):
+            b = blocks[i]
+            if "toolUse" in b:
+                try:
+                    args = json.loads(b["raw"]) if b["raw"].strip() else {}
+                except json.JSONDecodeError:
+                    args = {}
+                tu = {**b["toolUse"], "input": args}
+                content.append({"toolUse": tu})
+                calls.append(tu)
+            elif b["text"]:
+                content.append({"text": b["text"]})
+        if not content:
+            raise RuntimeError("Bedrock returned an empty answer")
+        messages.append({"role": "assistant", "content": content})
+        if stop != "tool_use" or not calls:
+            if stop == "max_tokens":
+                raise RuntimeError("the answer was cut off: it is longer than the limit. Ask a narrower question.")
+            text = "".join(b.get("text", "") for b in content).strip()
+            break
+        results = []
+        for tu in calls:
+            name, args = tu["name"], tu["input"]
+            tools[tu["toolUseId"]] = {"id": tu["toolUseId"], "name": name, "input": args, "result": None, "ok": False}
+            emit({"type": "tool", "id": tu["toolUseId"], "name": name, "label": label(name, args) if label else None})
+            try:
+                out, ok = on_graph(lambda g, name=name, args=args: tool_text(asyncio.run(server.call_tool(name, args))))
+            except Exception as e:  # noqa: BLE001 - a refused or failed tool call goes back to the model, as in MCP
+                out, ok = str(e) or type(e).__name__, False
+            tools[tu["toolUseId"]].update(result=out, ok=ok)
+            emit({"type": "tool_done", "id": tu["toolUseId"], "ok": ok})
+            results.append({"toolResult": {"toolUseId": tu["toolUseId"], "content": [{"text": out}],
+                                           "status": "success" if ok else "error"}})
+        messages.append({"role": "user", "content": results})
+    if not text:
+        raise RuntimeError(f"no answer after {MAX_TURNS} turns of lookups")
+    return {"text": text, "tools": list(tools.values()), "model": model,
+            "stats": llm.stats_from(model, usage, time.time() - t, turn)}
 
 
 def label(g: Graph, bookmark: int, name: str, args: dict) -> str:

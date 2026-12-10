@@ -1,0 +1,19 @@
+[Unit]
+Description=BookPal: the Hound of the Baskervilles demo (Relate, Claude on Bedrock)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bookpal
+WorkingDirectory=/opt/bookpal
+EnvironmentFile=/etc/bookpal.env
+Environment=BOOKPAL_MODEL_CACHE=/opt/bookpal/.model-cache
+ExecStart=/opt/bookpal/.venv/bin/bookpal serve hound --backend ${BOOKPAL_BACKEND} --model ${BOOKPAL_MODEL} --no-build --public-host ${BOOKPAL_HOST}
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

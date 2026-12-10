@@ -340,3 +340,5 @@ a.wordmark:hover { color: var(--heather); }
 .chooser-foot { position: sticky; bottom: 0; background: var(--fog); padding: 12px 0 8px; border-top: 1px solid var(--rule); }
 .chooser-foot p { margin: 0 0 8px; }
 .chooser-actions { display: flex; gap: 18px; align-items: center; }
+.notice input { font: 16px var(--sans); padding: 6px 8px; margin-right: 8px; border: 1px solid var(--rule); border-radius: 4px; width: 12em; }
+.notice form button, form.notice button { font: 15px var(--sans); padding: 6px 12px; }

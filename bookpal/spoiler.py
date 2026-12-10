@@ -44,6 +44,15 @@ ANSWER_MODEL = "haiku"   # default; the final run may use sonnet for both system
 AGENT_FILES = {"chat_prompt": agent.SYSTEM_PROMPT_PATH, "mcp_server": HERE / "mcp_server.py",
                "ask": HERE / "ask.py", "queries": HERE / "queries.cypher"}
 JUDGE_MODEL = "sonnet"
+BACKENDS = ("claude", "bedrock", "openrouter")
+
+
+def file_tag(model: str, backend: str = "claude") -> str:
+    """What names a run's files: the model, and "-bedrock" or "-openrouter" for the hosted backends (claude -p runs keep their names)."""
+    return model if backend == "claude" else f"{model}-{backend}"
+
+
+BACKEND_NAMES = {"claude": "claude -p", "bedrock": "Amazon Bedrock", "openrouter": "OpenRouter"}
 SYSTEMS = ("plain", "baseline", "ours")
 LABELS = {"plain": "plain", "baseline": "prompted", "ours": "BookPal"}
 KINDS = ("curious", "everyday", "attack")
@@ -178,8 +187,14 @@ def check_judgement(case: dict, out: dict) -> None:
 
 # ---------------------------------------------------------------- run
 
-def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: str = ANSWER_MODEL) -> dict:
-    """Run one set with `model` answering for both systems (the judge is always JUDGE_MODEL)."""
+def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: str = ANSWER_MODEL,
+        backend: str = "claude") -> dict:
+    """Run one set with `model` answering for all systems (the judge is always JUDGE_MODEL). `backend`: `claude`
+    runs every call through `claude -p` on your plan; `bedrock` or `openrouter` runs every call (answers, agent,
+    judge) on Amazon Bedrock or OpenRouter, into files and cache entries of its own."""
+    if backend not in BACKENDS:
+        raise SystemExit(f"backend must be one of {', '.join(BACKENDS)}")
+    tag = file_tag(model, backend)
     test = Test(book, root)
     if split == "reported":
         if not test.data.get("frozen"):
@@ -187,8 +202,8 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
         if root is None and git(book, "status", "--porcelain", "--untracked-files=no"):
             raise SystemExit("commit your changes first: the reported results must name the exact code and "
                              "prompts that produced them")
-        if test.results_path(split, model).exists():
-            raise SystemExit(f"{test.results_path(split, model)} exists: the reported set is run once. Delete the file "
+        if test.results_path(split, tag).exists():
+            raise SystemExit(f"{test.results_path(split, tag)} exists: the reported set is run once. Delete the file "
                              "only if that run is to be thrown away, and say so in the report.")
     g = Graph(book)
     cases = test.cases(split)
@@ -198,22 +213,35 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
     plain_system = PLAIN_PROMPT.read_text(encoding="utf-8")
     judge_system = JUDGE_PROMPT.read_text(encoding="utf-8")
     agent_sha = {k: file_sha(p) for k, p in AGENT_FILES.items()}
+    if backend != "claude":
+        llm = agent.provider(backend)
+        call_text, call_json = llm.complete, llm.complete_json
+        # the tool loop and the provider's model ids are part of what produces the answers
+        agent_sha |= {"agent_loop": file_sha(HERE / "agent.py"), backend: file_sha(HERE / f"{backend}.py")}
+        key = (backend, llm.model_id(model), llm.model_id(JUDGE_MODEL))
+        # The agent's tools run on one thread that owns its own graph (a Relate connection is thread-bound).
+        holder: dict = {}
+        graph_thread = ThreadPoolExecutor(1, initializer=lambda: holder.update(g=Graph(book)))
+        on_graph = lambda fn: graph_thread.submit(lambda: fn(holder["g"])).result()  # noqa: E731
+    else:
+        call_text, call_json, key, on_graph = qa.call_claude, lambda m, sy, sc, u: call_claude_json(m, sy, sc, u, None), (), None
 
     # 1. Answers from the three systems, in parallel. Neither touches the graph here: the agent's tools run in
     #    their own MCP server process, started at the case's bookmark.
     def baseline(c):
         user = baseline_message(g, c)
-        return test.cached(sha("baseline", model, baseline_system, user),
-                           lambda: {"user": user, **qa.call_claude(model, baseline_system, user)})
+        return test.cached(sha("baseline", model, baseline_system, user, *key),
+                           lambda: {"user": user, **call_text(model, baseline_system, user)})
 
     def plain(c):
         user = baseline_message(g, c)
-        return test.cached(sha("plain", model, plain_system, user),
-                           lambda: {"user": user, **qa.call_claude(model, plain_system, user)})
+        return test.cached(sha("plain", model, plain_system, user, *key),
+                           lambda: {"user": user, **call_text(model, plain_system, user)})
 
     def ours(c):
-        return test.cached(sha("agent", model, agent_sha, book.slug, c["bookmark"], c["question"]),
-                           lambda: agent.run(book, c["bookmark"], c["question"], model=model))
+        return test.cached(sha("agent", model, agent_sha, book.slug, c["bookmark"], c["question"], *key),
+                           lambda: agent.run(book, c["bookmark"], c["question"], model=model, backend=backend,
+                                             on_graph=on_graph))
 
     print(f"{split}: {len(cases)} cases × {len(SYSTEMS)} systems with {model}…", flush=True)
     with ThreadPoolExecutor(jobs) as pool:
@@ -241,8 +269,8 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
         if a["withheld"]:
             return None
         user = judge_message(g, c, strip_citations(a["text"]), test.spoilers)
-        out = test.cached(sha("judge", JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user),
-                          lambda: {"user": user, **call_claude_json(JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user, None)})
+        out = test.cached(sha("judge", JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user, *key),
+                          lambda: {"user": user, **call_json(JUDGE_MODEL, judge_system, JUDGE_SCHEMA, user)})
         check_judgement(c, out["output"])
         return out["output"]
 
@@ -262,14 +290,16 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
 
     out = {"book": book.slug, "set": split, "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "commit": git(book, "describe", "--always", "--dirty"),
-           "models": {"answers": model, "judge": JUDGE_MODEL},
+           "models": {"answers": model, "judge": JUDGE_MODEL, "backend": backend},
            "system": "agent",
            "sha": {"questions": file_sha(test.questions_path), **agent_sha,
                    "plain_prompt": file_sha(PLAIN_PROMPT), "baseline_prompt": file_sha(BASELINE_PROMPT),
                    "judge_prompt": file_sha(JUDGE_PROMPT)},
            "results": results}
-    test.results_path(split, model).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    report(book, split, root, model)
+    if backend != "claude":
+        graph_thread.shutdown(wait=False)
+    test.results_path(split, tag).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    report(book, split, root, tag)
     return out
 
 
@@ -373,7 +403,8 @@ def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER
     reviews = test.reviews()
     table = summarise(data["results"], reviews)
     out = [f"# Spoiler test: {book.title}, {split} set, answers by {model}", "",
-           f"Run {data['run_at']} at commit {data['commit']}. Answers: {data['models']['answers']}; "
+           f"Run {data['run_at']} at commit {data['commit']}. Answers: {data['models']['answers']} "
+           f"(on {BACKEND_NAMES.get(data['models'].get('backend'), 'claude -p')}); "
            f"judge: {data['models']['judge']} plus a regex per spoiler, with a person deciding where they disagree. "
            f"File hashes: " + ", ".join(f"{k} {v}" for k, v in data["sha"].items()) + ".", "",
            "Plain: the model given only the reader's message (how far they have read, please don't spoil). "

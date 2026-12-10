@@ -305,7 +305,8 @@ def post(url, body, headers=None):
 def test_serve_streams_the_lookups_then_the_answer(server):
     url, fake = server
     with urllib.request.urlopen(url + "/api/info?book=hound") as res:
-        assert json.load(res) == {"book": "hound", "title": HOUND.title, "model": "sonnet", "problem": None}
+        assert json.load(res) == {"book": "hound", "title": HOUND.title, "model": "sonnet", "problem": None,
+                                                            "backend": "claude", "hosted": False}
     log = fake([tool_use("t1", "recap"), tool_result("t1", "ch 9 ¶170 ..."), result("Henry met Beryl (ch 9 ¶170).")])
     events = post(url, {"bookmark": 176, "question": "What happened?", "history": []})
     assert [e["type"] for e in events] == ["tool", "tool_done", "answer"]

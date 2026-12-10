@@ -29,6 +29,12 @@ export default function Library() {
   }
   if (!lib) return <Shell><p className="note">Opening your books…</p></Shell>;
 
+  // A public copy has one book and no library: go straight to it.
+  if (lib.hosted && lib.books[0]) {
+    location.replace(`?book=${encodeURIComponent(lib.books[0].slug)}${location.hash}`);
+    return <Shell><p className="note">Opening {lib.books[0].title}…</p></Shell>;
+  }
+
   if (choosing) {
     return <Shell><Chooser book={choosing} problem={lib.problem} busy={lib.building}
                            onDone={() => { setChoosing(null); refresh(); }} /></Shell>;

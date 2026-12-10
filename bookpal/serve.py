@@ -31,8 +31,11 @@ a book's book.rl itself only to check each answer, on that book's own thread (a 
 its thread).
 """
 
+import collections
+import hmac
 import json
 import mimetypes
+import os
 import re
 import shutil
 import signal
@@ -40,6 +43,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -114,6 +118,50 @@ class Graphs:
                     self.open.pop(s)[0].shutdown(wait=False, cancel_futures=True)
 
 
+class Hosted:
+    """The settings of a public copy of one book (`bookpal serve hound --hosted`): the page may only chat, behind
+    an access code, within limits that cap what the AWS account can be made to spend. Everything is kept in
+    this process's memory (one server process)."""
+
+    def __init__(self, slug: str, hosts, code: str | None = None, per_ip: int = 20, window: int = 3600,
+                 daily: int = 400, concurrent: int = 4):
+        self.slug, self.hosts, self.code = slug, {h.lower() for h in hosts}, code or None
+        self.per_ip, self.window, self.daily = per_ip, window, daily
+        self.slots = threading.BoundedSemaphore(concurrent)
+        self.lock = threading.Lock()
+        self.by_ip: dict[str, collections.deque] = {}
+        self.day, self.today = None, 0
+
+    @classmethod
+    def from_env(cls, slug: str, hosts) -> "Hosted":
+        env = os.environ.get
+        return cls(slug, hosts, code=env("BOOKPAL_ACCESS_CODE"), per_ip=int(env("BOOKPAL_PER_IP", 20)),
+                   daily=int(env("BOOKPAL_DAILY_CAP", 400)), concurrent=int(env("BOOKPAL_CONCURRENT", 4)))
+
+    def code_ok(self, given: str | None) -> bool:
+        return self.code is None or hmac.compare_digest((given or "").encode(), self.code.encode())
+
+    def admit(self, ip: str, now: float | None = None) -> tuple[int, str] | None:
+        """Count one question from `ip`, or (status, why) if it must be refused. Refused questions are not counted."""
+        now = time.time() if now is None else now
+        day = time.strftime("%Y-%m-%d", time.gmtime(now))
+        with self.lock:
+            if self.day != day:
+                self.day, self.today = day, 0
+            if self.today >= self.daily:
+                return 429, "The demo has used up its questions for today. Please come back tomorrow, or run BookPal locally."
+            recent = self.by_ip.setdefault(ip, collections.deque())
+            while recent and recent[0] <= now - self.window:
+                recent.popleft()
+            if len(recent) >= self.per_ip:
+                return 429, f"That is {self.per_ip} questions in the last hour from your address. Please wait a little."
+            recent.append(now)
+            self.today += 1
+            if len(self.by_ip) > 5000:   # forget addresses that have been quiet for a window
+                self.by_ip = {k: v for k, v in self.by_ip.items() if v and v[-1] > now - self.window}
+        return None
+
+
 class Jobs:
     """Builds started from the page: one at a time, each a child process running `bookpal build <slug>`."""
 
@@ -167,9 +215,16 @@ def book_or_none(slug: str | None, root: Path = BOOKS_DIR) -> Book | None:
         return None
 
 
-def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR):
-    """`root`: the books folder (tests use their own)."""
-    find = lambda slug: book_or_none(slug, root)  # noqa: E731
+def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR, backend: str | None = None,
+                 hosted: Hosted | None = None):
+    """`root`: the books folder (tests use their own). `backend`: claude, bedrock or openrouter (default: BOOKPAL_BACKEND).
+    `hosted`: the settings of a public copy (see Hosted); None for the reader's own computer."""
+    backend = backend or agent.default_backend()
+
+    def find(slug):
+        if hosted and slug != hosted.slug:
+            return None   # a public copy shows its one book
+        return book_or_none(slug, root)
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -198,10 +253,16 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
         def local(self) -> bool:
             host = (self.headers.get("Host") or "").lower()
             host = host.rsplit(":", 1)[0] if not host.endswith("]") else host
-            if host not in LOCAL_HOSTS:
+            if host not in LOCAL_HOSTS and not (hosted and host in hosted.hosts):
                 self.send_json(403, {"error": "BookPal answers only requests to localhost."})
                 return False
             return True
+
+        def client_ip(self) -> str:
+            """The visitor's address: behind the proxy, the last X-Forwarded-For entry (the one the proxy added;
+            earlier ones can be made up by the visitor)."""
+            forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+            return forwarded or self.client_address[0]
 
         def read_json(self) -> dict:
             size = int(self.headers.get("Content-Length", 0))
@@ -220,9 +281,10 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
             url = urlsplit(self.path)
             path, query = url.path, parse_qs(url.query)
             if path == "/api/books":
-                return self.send_json(200, {"books": [pipeline.summary(b) for b in all_books(root)],
-                                            "building": jobs.running(), "model": model,
-                                            "problem": agent.claude_problem()})
+                books = [b for b in all_books(root) if not hosted or b.slug == hosted.slug]
+                return self.send_json(200, {"books": [pipeline.summary(b) for b in books],
+                                            "building": jobs.running(), "model": model, "hosted": bool(hosted),
+                                            "problem": agent.backend_problem(backend)})
             if m := re.fullmatch(r"/api/books/([^/]+)", path):
                 book = find(m.group(1))
                 if not book:
@@ -236,8 +298,12 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
                 book = find((query.get("book") or [None])[0])
                 if not book:
                     return self.send_json(404, {"error": "no such book"})
-                return self.send_json(200, {"book": book.slug, "title": book.title, "model": model,
-                                            "problem": agent.claude_problem()})
+                info = {"book": book.slug, "title": book.title, "model": model, "backend": backend,
+                        "problem": agent.backend_problem(backend), "hosted": bool(hosted)}
+                if hosted:
+                    info["needs_code"] = hosted.code is not None
+                    info["code_ok"] = hosted.code_ok(self.headers.get("X-Access-Code"))
+                return self.send_json(200, info)
             if m := re.fullmatch(r"/books/([^/]+)/graph\.json", path):
                 book = find(m.group(1))
                 if not book or not book.built or pipeline.read_status(book)["state"] != "ready":
@@ -259,6 +325,9 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
             try:
                 if path == "/api/chat":
                     return self.chat()
+                if hosted:
+                    return self.send_json(403, {"error": "This is a read-only demo: adding and building books "
+                                                         "works only on your own computer."})
                 if path == "/api/books":
                     return self.upload()
                 if m := re.fullmatch(r"/api/books/([^/]+)/(build|stop|remove)", path):
@@ -319,6 +388,20 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
             self.send_json(200, {"removed": book.slug})
 
         def chat(self):
+            if hosted:
+                if not hosted.code_ok(self.headers.get("X-Access-Code")):
+                    return self.send_json(401, {"error": "The chat needs the access code from the project page."})
+                if refused := hosted.admit(self.client_ip()):
+                    return self.send_json(refused[0], {"error": refused[1]})
+                if not hosted.slots.acquire(blocking=False):
+                    return self.send_json(429, {"error": "The chat is busy answering other readers. Try again in a moment."})
+                try:
+                    return self.answer()
+                finally:
+                    hosted.slots.release()
+            return self.answer()
+
+        def answer(self):
             body = self.read_json()
             book = find(body.get("book"))
             if not book or not book.built:
@@ -346,6 +429,7 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
             on_graph = lambda fn: graphs.run(book, fn)  # noqa: E731
             try:
                 reply = agent.run(book, bookmark, question, history=history, model=model, on_event=send,
+                                  backend=backend, on_graph=on_graph,
                                   label=lambda name, args: on_graph(lambda g: agent.label(g, bookmark, name, args)),
                                   last_chapter=on_graph(lambda g: g.chapter_of(bookmark)))
                 send({"type": "answer", **on_graph(lambda g: agent.finish(g, bookmark, reply))})
@@ -363,17 +447,30 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR)
 
 
 def run(book: Book | None = None, model: str = "haiku", port: int = 8765, build: bool = True,
-        rebuild: bool = False) -> None:
+        rebuild: bool = False, backend: str | None = None, public_hosts: list[str] | None = None) -> None:
+    """`public_hosts`: serve a public copy of `book` (read-only, behind BOOKPAL_ACCESS_CODE, with limits) that
+    answers requests addressed to these host names as well as localhost. Listens on 127.0.0.1 only: put a
+    proxy (Caddy) in front of it."""
+    backend = backend or agent.default_backend()
     if build:
         build_viewer(force=rebuild)
+    hosted = None
+    if public_hosts:
+        if not book:
+            raise SystemExit("a public copy serves one book: name it, e.g. `bookpal serve hound --public-host ...`")
+        hosted = Hosted.from_env(book.slug, public_hosts)
+        if hosted.code is None:
+            print("Warning: BOOKPAL_ACCESS_CODE is not set, so anyone can use the chat (the limits still apply).", flush=True)
     graphs, jobs = Graphs(), Jobs()
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(model, graphs, jobs))
-    problem = agent.claude_problem()
+    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(model, graphs, jobs, backend=backend, hosted=hosted))
+    problem = agent.backend_problem(backend)
     if problem:
         print(f"Note: {problem} The map and the cards work without it.", flush=True)
+    if backend != "claude":
+        agent.embed_future()   # load the search model now, not on the first question
     url = f"http://localhost:{port}" + (f"/?book={book.slug}" if book else "")
     what = f"{book.title}, chat" if book else "the library; chat"
-    print(f"BookPal: {what} with {model}. Open {url}  (Ctrl+C to stop)", flush=True)
+    print(f"BookPal: {what} with {model} on {backend}. Open {url}  (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

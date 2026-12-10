@@ -4,12 +4,26 @@
 /** The book this page shows (?book=<slug>), or null for the library. */
 export const BOOK = new URLSearchParams(location.search).get("book");
 
+// A public copy asks for an access code before the chat answers. It comes from the link (?code=...), is kept
+// in this browser, and goes to the server in a header. (The page's own code never holds it.)
+const CODE_KEY = "bookpal.code";
+const fromLink = new URLSearchParams(location.search).get("code");
+if (fromLink) {
+  localStorage.setItem(CODE_KEY, fromLink);
+  const url = new URL(location.href);
+  url.searchParams.delete("code");
+  history.replaceState(null, "", url);
+}
+export const getCode = () => localStorage.getItem(CODE_KEY) ?? "";
+export const setCode = (code) => localStorage.setItem(CODE_KEY, code.trim());
+export const codeHeader = () => (getCode() ? { "X-Access-Code": getCode() } : {});
+
 /** A JSON request to `bookpal serve`. Every POST carries X-BookPal, which pages from other sites cannot send. */
 export async function api(path, { method = "GET", body, headers = {} } = {}) {
   const json = body !== undefined && !(body instanceof Blob);
   const res = await fetch(path, {
     method,
-    headers: { ...(method === "GET" ? {} : { "X-BookPal": "1" }), ...(json ? { "Content-Type": "application/json" } : {}), ...headers },
+    headers: { ...codeHeader(), ...(method === "GET" ? {} : { "X-BookPal": "1" }), ...(json ? { "Content-Type": "application/json" } : {}), ...headers },
     body: json ? JSON.stringify(body) : body,
   });
   const data = await res.json().catch(() => ({}));

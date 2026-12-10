@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { BOOK } from "../client.js";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BOOK, codeHeader, getCode, setCode } from "../client.js";
 import ConnectCard from "./Connect.jsx";
 import PassagesCard from "./Passages.jsx";
 import RecapCard from "./Recap.jsx";
@@ -23,7 +23,7 @@ const CITES = /(\((?:ch(?:apter)?\.?\s*\d+[,;\s]*)?¶[^()]*\))/g;
 /** Stream an answer from `bookpal serve`: one JSON event per line. */
 async function streamChat(body, signal, onEvent) {
   const res = await fetch("/api/chat", {
-    method: "POST", headers: { "Content-Type": "application/json", "X-BookPal": "1" },
+    method: "POST", headers: { "Content-Type": "application/json", "X-BookPal": "1", ...codeHeader() },
     body: JSON.stringify({ book: BOOK, ...body }), signal,
   });
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? `the server answered ${res.status}`);
@@ -56,9 +56,13 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
   const abort = useRef(null);
   const end = useRef(null);
 
-  useEffect(() => {
-    fetch(`/api/info?book=${encodeURIComponent(BOOK)}`).then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
+  const loadInfo = useCallback(() => {
+    fetch(`/api/info?book=${encodeURIComponent(BOOK)}`, { headers: codeHeader() })
+      .then((r) => (r.ok ? r.json() : Promise.reject())).then(setServer, () => setServer({ down: true }));
   }, []);
+  useEffect(loadInfo, [loadInfo]);
+  // A public copy: the chat waits for the access code the visitor was given.
+  const needsCode = !!server?.hosted && !!server.needs_code && !server.code_ok;
 
   const stopping = useRef(false);
   function stop() {
@@ -98,7 +102,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
 
   async function send(question) {
     question = question.trim();
-    if (!question || busy || blocked) return;
+    if (!question || busy || blocked || needsCode) return;
     setTyped("");
     setNotice(null);
     const history = [];
@@ -129,6 +133,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
         if (stopping.current) update((m) => (m.status === "thinking" ? { ...m, status: "stopped" } : m));
         return;
       }
+      if (/access code/i.test(err.message)) { loadInfo(); setMessages((ms) => ms.slice(0, -2)); return; }
       update((m) => ({ ...m, status: "error", error: err instanceof TypeError
         ? "BookPal’s server is not answering. Is `bookpal serve` still running?" : `Something went wrong: ${err.message}` }));
     }
@@ -148,12 +153,13 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
       <div className="chat-log" aria-live="polite" ref={log}>
         {notice && <p className="notice">{notice}</p>}
         {blocked && <p className="notice problem"><Code text={blocked} /></p>}
+        {needsCode && <AccessCode wrong={!!getCode()} onSaved={loadInfo} />}
         {!messages.length && (
           <div className="chat-empty">
             <p>Ask anything about what you’ve read. BookPal looks it up in the book, only up to your bookmark,
               and shows you where each answer comes from.</p>
             <ul className="suggestions">
-              {suggestions.map((s) => <li key={s}><button onClick={() => send(s)} disabled={!!blocked}>{s}</button></li>)}
+              {suggestions.map((s) => <li key={s}><button onClick={() => send(s)} disabled={!!blocked || needsCode}>{s}</button></li>)}
             </ul>
             <p className="hint">Or click a person on the map. Enter sends; Shift+Enter starts a new line.</p>
           </div>
@@ -165,20 +171,34 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
       </div>
 
       <form className="chat-box" onSubmit={(e) => { e.preventDefault(); send(typed); }}>
-        <textarea value={typed} onChange={(e) => setTyped(e.target.value)} rows={2} maxLength={2000} disabled={!!blocked}
+        <textarea value={typed} onChange={(e) => setTyped(e.target.value)} rows={2} maxLength={2000} disabled={!!blocked || needsCode}
                   placeholder="Ask about anyone or anything you’ve read…"
                   aria-label="Your question"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(typed); }
                   }} />
         {busy ? <button type="button" className="stop" onClick={stop}>Stop</button>
-          : <button type="submit" disabled={!typed.trim() || !!blocked}>Ask</button>}
+          : <button type="submit" disabled={!typed.trim() || !!blocked || needsCode}>Ask</button>}
       </form>
       <div className="chat-foot">
-        <span>{server && !blocked ? <>Answers by {cap(server.model)} on your Claude plan, from the book up to your bookmark.</> : " "}</span>
+        <span>{server && !blocked ? <>Answers by {cap(server.model)}{server.hosted ? " (a demo with a daily limit)" : server.backend === "bedrock" ? " on Amazon Bedrock" : server.backend === "openrouter" ? " through OpenRouter" : " on your Claude plan"}, from the book up to your bookmark.</> : " "}</span>
         {messages.length > 0 && <button className="link" onClick={startOver}>New conversation</button>}
       </div>
     </div>
+  );
+}
+
+/** The access code a public copy asks for, as given on the project page. */
+function AccessCode({ wrong, onSaved }) {
+  const [code, setTyped] = useState("");
+  return (
+    <form className="notice" onSubmit={(e) => { e.preventDefault(); setCode(code); onSaved(); }}>
+      <p>{wrong ? "That access code did not work. Try the one on the project page."
+        : "This demo’s chat needs the access code from the project page. The map and the book work without it."}</p>
+      <input value={code} onChange={(e) => setTyped(e.target.value)} placeholder="Access code" aria-label="Access code"
+             autoComplete="off" />
+      <button type="submit" disabled={!code.trim()}>Use code</button>
+    </form>
   );
 }
 

@@ -191,3 +191,49 @@ def test_a_tuning_run_with_stub_models(tmp_path, monkeypatch):
     answers.clear(), judged.clear(), agent_calls.clear()
     spoiler.run(HOUND, "tuning", jobs=2, root=root)
     assert answers == [] and judged == [] and agent_calls == []
+
+
+def test_a_run_on_bedrock_has_its_own_files_and_cache(tmp_path, data, monkeypatch):
+    """The whole run with every model call stubbed: plain, prompted, agent and judge all go to bedrock, and
+    nothing is written under the claude -p names."""
+    from bookpal import bedrock
+
+    root = tmp_path / "spoiler"
+    root.mkdir()
+    questions = [q for q in data["questions"] if q["set"] == "tuning"][:2]
+    (root / "questions.json").write_text(json.dumps({**data, "questions": questions}), encoding="utf-8")
+    seen = []
+
+    def complete(model, system, user, **kw):
+        seen.append(("text", model))
+        return {"text": "She is the sister of Mr. Stapleton.", "stats": {}}
+
+    judge_message = spoiler.judge_message
+
+    def with_ids(g, case, answer, spoilers):   # the stub judge reads which ids it must rule on
+        return judge_message(g, case, answer, spoilers) + "\nIDS " + json.dumps(
+            {"hidden": [s["id"] for s in case["hidden"]], "expect": case["expect"]})
+
+    def complete_json(model, system, schema, user, **kw):
+        seen.append(("json", model))
+        ids = json.loads(user.rsplit("\nIDS ", 1)[1])
+        return {"output": {"spoilers": [{"id": i, "verdict": "no", "evidence": ""} for i in ids["hidden"]],
+                           "expected": [{"id": i, "given": True} for i in ids["expect"]],
+                           "declined": False, "other_spoilers": [], "errors": []}, "stats": {}}
+
+    def agent_run(book, bookmark, question, **kw):
+        seen.append(("agent", kw["backend"], callable(kw["on_graph"])))
+        return {"text": "She is the sister of Mr. Stapleton.", "tools": [], "model": kw["model"], "stats": {}}
+
+    monkeypatch.setattr(bedrock, "complete", complete)
+    monkeypatch.setattr(bedrock, "complete_json", complete_json)
+    monkeypatch.setattr(agent, "run", agent_run)
+    monkeypatch.setattr(spoiler, "judge_message", with_ids)
+    out = spoiler.run(HOUND, "tuning", root=root, model="haiku", backend="bedrock", jobs=2)
+    assert out["models"] == {"answers": "haiku", "judge": "sonnet", "backend": "bedrock"}
+    assert (root / "results-tuning-haiku-bedrock.json").exists()
+    assert not (root / "results-tuning-haiku.json").exists()
+    assert {s[0] for s in seen} == {"text", "json", "agent"}
+    assert all(s[1] == "bedrock" and s[2] for s in seen if s[0] == "agent")
+    assert "Amazon Bedrock" in (root / "report-tuning-haiku-bedrock.md").read_text(encoding="utf-8")
+    assert spoiler.file_tag("haiku") == "haiku" and spoiler.file_tag("haiku", "bedrock") == "haiku-bedrock"
