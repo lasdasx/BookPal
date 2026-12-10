@@ -283,7 +283,8 @@ export function shownFacts(facts, showAll) {
           ...facts.filter((f) => f.earlier)];
 }
 
-/** What the map draws for a selected person: every fact about them as a mark. `facts`: {id, text, passage, kind,
+/** What the map draws for a selected person: every fact about them as a mark, and the places and things they are
+ * linked to (`entities`, `links`). `facts`: {id, text, passage, kind,
  * earlier, about}, where `about` is the other people (and places) the fact is also about, so the map can put it
  * between them; `earlier` marks a fact the book has since overturned. `around` is the person's id. All of it is
  * what `whoIs` already shows: facts revealed by the bookmark, and overturned only once the bookmark has passed it. */
@@ -292,7 +293,20 @@ export function whoFacts(g, bookmark, answer) {
   const people = g.people(bookmark);
   const person = people.get(answer.person.id);
   const rows = g.run("facts_about", bookmark, { ids: person.members });
-  if (!rows.length) return null;
+  // The places and things they are linked to by a relationship still in force: the map makes each one a node beside
+  // them. (For a place, the characters linked to it are already on the map: only the links are added.)
+  const entities = [], links = [], seenLinks = new Set();
+  for (const r of g.run("relationships_of", bookmark, { ids: person.members })) {
+    if (r.superseded_at != null) continue;
+    const a = people.get(r.from.id), b = people.get(r.to.id);
+    const other = a.id === person.id ? b : a;
+    if (other.id === person.id || (other.type === "character" && person.type === "character")) continue;
+    if (seenLinks.has(`${other.id}|${r.type}`)) continue;
+    seenLinks.add(`${other.id}|${r.type}`);
+    if (other.type !== "character" && !entities.some((e) => e.id === other.id)) entities.push({ id: other.id, name: other.name, type: other.type });
+    links.push({ a: a.id, b: b.id, type: r.type });
+  }
+  if (!rows.length && !entities.length) return null;
   const about = new Map();
   for (const r of g.run("fact_entities", bookmark, { ids: rows.map((f) => f.id) })) {
     if (!about.has(r.fact)) about.set(r.fact, new Set());
@@ -302,7 +316,7 @@ export function whoFacts(g, bookmark, answer) {
     id: f.id, text: f.text, kind: f.kind, passage: f.revealed_at, earlier: f.superseded_at != null,
     about: [...(about.get(f.id) ?? [])].filter((id) => id !== person.id),
   }));
-  return { around: person.id, entities: [], links: [], facts };
+  return { around: person.id, self: { id: person.id, name: person.name, type: person.type }, entities, links, facts };
 }
 
 // ---------------------------------------------------------------- recap

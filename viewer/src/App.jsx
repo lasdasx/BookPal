@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BookmarkStrip from "./components/BookmarkStrip.jsx";
-import CharacterMap from "./components/CharacterMap.jsx";
+import CharacterMap, { Shape } from "./components/CharacterMap.jsx";
 import Chat from "./components/Chat.jsx";
 import Library from "./components/Library.jsx";
 import PassageReader from "./components/PassageReader.jsx";
@@ -137,26 +137,33 @@ function Reader({ info }) {
           {map && <CharacterMap data={map} selectedId={mode === "explore" && tab === "who" ? selected?.id : null}
                                 pair={mode === "explore" && tab === "connect" ? pair : [null, null]}
                                 highlight={mode === "explore" && tab !== "connect" ? [] : highlight}
-                                marks={mode === "explore" && tab !== "connect" && tab !== "who" ? null : marks?.around && !factsOn ? null : marks} onPick={pick} onClear={clear} onMark={openFact} />}
+                                marks={mode === "explore" && tab !== "connect" && tab !== "who" ? null : marks?.around && !factsOn ? (marks.entities.length ? { ...marks, facts: [] } : null) : marks} onPick={pick} onClear={clear} onMark={openFact} />}
           <p className="map-caption">
             {map ? <>{map.nodes.length} characters and {map.edges.length} relationships so far.{" "}
-              {mode === "explore" ? (tab === "connect" ? "Click two people to connect them." : "Click a person to see what the book has said about them.") : "Click a person to ask who they are."}{" "}
-              Drag people to move them; double-click one to let it go. Scroll to zoom, drag the background to pan.
-              {marks && !marks.around && marks.facts.length > 0 && <> The diamond is a fact that links them: click it to read the passage.</>}
+              {mode === "explore" && tab === "connect" ? "Click two nodes to connect them." : "Click a node to learn about it."}{" "}
+              Drag to move, scroll to zoom.
               {marks?.around && (factsOn
-                ? <> Each diamond is one of the facts listed here, joined to everyone it is about: point at one to read it, click it to open the passage. <button className="link" onClick={() => setFactsOn(false)}>Hide the facts</button></>
+                ? <> <button className="link" onClick={() => setFactsOn(false)}>Hide the facts</button></>
                 : <> <button className="link" onClick={() => setFactsOn(true)}>Show their facts on the map</button></>)}
               {highlight.length > 0 && <> <button className="link" onClick={() => light([])}>Show everyone</button></>}</>
               : "Drawing the map…"}
+          </p>
+          <p className="map-legend" aria-label="What the shapes on the map mean">
+            {[["character", "person"], ["place", "place"], ["item", "thing"], ["organisation", "organisation"], ["animal", "animal"]].map(([t, text]) => (
+              <span key={t} className={`t-${t}`}>
+                <svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><Shape type={t} r={5.5} /></svg>{text}
+              </span>
+            ))}
+            <span><svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><rect className="gem" x="-4" y="-4" width="8" height="8" transform="rotate(45)" /></svg>fact</span>
           </p>
         </section>
 
         <section className="panel" aria-label="Questions">
           <nav className="tabs modes" role="tablist" aria-label="How to read">
-            <button role="tab" aria-selected={mode === "explore"} className={mode === "explore" ? "tab on" : "tab"}
-                    onClick={() => chooseMode("explore")}>Explore the graph</button>
             <button role="tab" aria-selected={mode === "ask"} className={mode === "ask" ? "tab on" : "tab"}
                     onClick={() => chooseMode("ask")}>Ask BookPal</button>
+            <button role="tab" aria-selected={mode === "explore"} className={mode === "explore" ? "tab on" : "tab"}
+                    onClick={() => chooseMode("explore")}>Explore the graph</button>
           </nav>
           {mode === "explore" && (
             <Explore bookmark={bookmark} people={people} tab={tab} onTab={(t) => { setTab(t); light([]); }}

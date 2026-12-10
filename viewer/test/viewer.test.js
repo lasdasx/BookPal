@@ -143,6 +143,24 @@ test("a person's facts on the map: every fact the answer shows, between the peop
   assert.equal(ask.shownFacts(m15.facts, true).length, m15.facts.length);
   assert.deepEqual(cut.filter((f) => !f.earlier).map((f) => f.text),
                    [...a15.facts.slice(0, ask.FACTS_FIRST), ...a15.facts.slice(-ask.FACTS_LATEST)].map((f) => f.text));
+  // The places and things a person is linked to, for the map: none a character, none overturned or not yet met.
+  const [, mort] = who("Dr. James Mortimer", 1);
+  assert.ok(mort.entities.some((e) => e.name === "Grimpen"), "Mortimer practises at Grimpen");
+  assert.ok(mort.links.some((l) => l.type === "practises at" && l.a === mort.around && mort.entities.some((e) => e.id === l.b && e.name === "Grimpen")));
+  assert.equal(mort.self.id, mort.around);
+  for (const c of g.chapters) {
+    const b = c.last_passage, people = g.people(b);
+    for (const p of new Set([...people.values()].filter((x) => x.type === "character").map((x) => x.name))) {
+      const m = ask.whoFacts(g, b, ask.whoIs(g, b, p));
+      for (const e of m?.entities ?? []) assert.ok(people.has(e.id) && e.type !== "character", `${p} at ${b}: ${e.name}`);
+      for (const l of m?.links ?? []) assert.ok([l.a, l.b].includes(m.around) && people.has(l.a) && people.has(l.b), `${p} at ${b}: link`);
+    }
+  }
+  assert.ok(!who("Miss Stapleton", 15)[1].links.some((l) => l.type === "sister of"), "an overturned link is not a place");
+  // Picking a place on the map: the characters linked to it come as links, not as places.
+  const hall = ask.whoFacts(g, at(15), ask.whoIs(g, at(15), "Grimpen"));
+  assert.equal(hall.entities.length, 0);
+  assert.ok(hall.links.length > 0 && hall.self.name === "Grimpen");
   const [a9, m9] = who("Miss Stapleton", 9);
   assert.equal(m9.facts.length, a9.facts.length);
   assert.equal(m9.facts.filter((f) => f.earlier).length, 0);                     // nothing is overturned yet

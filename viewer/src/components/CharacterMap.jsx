@@ -24,7 +24,20 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
   const panned = useRef(false);   // the click that ends a pan is not a click on the background
   const [placed, setPlaced] = useState(() => new Map());   // fact marks the reader dragged: key -> {x, y}; they stay put
 
+  // A selected person's places and things are nodes of the layout for as long as they are selected, so they move,
+  // drag and pin like everyone else. Their links to the person are drawn (and named) like any relationship.
+  const pocketKey = marks?.around ? `${marks.around}:${marks.entities.map((e) => e.id).join(",")}` : "";
+  const full = useMemo(() => {
+    if (!pocketKey) return data;
+    const have = new Set(data.nodes.map((n) => n.id));
+    const extra = [marks.self, ...marks.entities].filter((e) => e && !have.has(e.id) && have.add(e.id))
+      .map((e) => ({ id: e.id, name: e.name, type: e.type, revealed_at: 0, members: [e.id] }));
+    const edges = marks.links.filter((l) => have.has(l.a) && have.has(l.b)).map((l) => ({ from: l.a, to: l.b, type: l.type }));
+    return { ...data, nodes: [...data.nodes, ...extra], edges: [...data.edges, ...edges] };
+  }, [data, pocketKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
+    const data = full;
     const prev = nodesRef.current;
     const prevByMember = new Map();
     for (const n of prev.values()) for (const m of n.members) prevByMember.set(m, n);
@@ -84,7 +97,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
       timer = setTimeout(() => { setGhosts([]); setMerged(new Set()); }, 2600);
     }
     return () => { sim.stop(); clearTimeout(timer); };
-  }, [data]);
+  }, [full]);
 
   const nodes = [...nodesRef.current.values()].filter((n) => Number.isFinite(n.x));
   // The view holds still during a drag, so the person stays under the pointer.
@@ -239,7 +252,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
       </g>
       <g className="nodes">
         {nodes.map((n) => {
-          const cls = ["node"];
+          const cls = ["node", `t-${n.type}`];
           if (n.id === selectedId || pair.some((p) => p?.id === n.id)) cls.push("chosen");
           if (dimmed && !lit.ids.has(n.id)) cls.push("dim");
           if (lit.ids.has(n.id)) cls.push("lit");
@@ -260,7 +273,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
                onPointerEnter={() => setHover(n.id)} onPointerLeave={() => setHover(null)}>
               <circle r={rad(n) + 9 * u} className="hit" />
               {merged.has(n.id) && <circle r={rad(n) + 6 * u} className="pulse" />}
-              <circle r={rad(n)} className="dot" />
+              <Shape type={n.type} r={rad(n)} />
               <text y={rad(n) + 15 * u} className="name">{n.name}</text>
             </g>
           );
@@ -438,6 +451,16 @@ function Overlay({ overlay, u = 1, onMark, placed, toMap, onDragging, onPlace, o
       ))}
     </g>
   );
+}
+
+/** People are dots; places, things, organisations and animals each have their own outline. */
+export function Shape({ type, r }) {
+  const hex = (k) => [0, 1, 2, 3, 4, 5].map((i) => `${(k * Math.cos((Math.PI / 3) * i)).toFixed(1)},${(k * Math.sin((Math.PI / 3) * i)).toFixed(1)}`).join(" ");
+  if (type === "place") return <rect className="dot" x={-r * 0.9} y={-r * 0.9} width={r * 1.8} height={r * 1.8} />;
+  if (type === "item") return <polygon className="dot" points={`0,${-r * 1.25} ${r * 1.1},${r * 0.85} ${-r * 1.1},${r * 0.85}`} />;
+  if (type === "organisation") return <polygon className="dot" points={hex(r * 1.2)} />;
+  if (type === "animal") return <><circle className="dot" r={r} /><circle className="ring" r={r + 3} /></>;
+  return <circle className="dot" r={r} />;
 }
 
 function radius(n) {
