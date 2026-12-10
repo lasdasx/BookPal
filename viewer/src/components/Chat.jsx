@@ -181,7 +181,7 @@ export default function Chat({ bookmark, people, request, onLight, onPassage }) 
           : <button type="submit" disabled={!typed.trim() || !!blocked || needsCode}>Ask</button>}
       </form>
       <div className="chat-foot">
-        <span>{server && !blocked ? <>Answers by {cap(server.model)}{server.hosted ? " (a demo with a daily limit)" : server.backend === "bedrock" ? " on Amazon Bedrock" : server.backend === "openrouter" ? " through OpenRouter" : " on your Claude plan"}, from the book up to your bookmark.</> : " "}</span>
+        <span>{server && !blocked ? <>Answers by {cap(server.model)}{server.hosted ? " (a demo with a daily limit)" : server.backend === "openrouter" ? " through OpenRouter" : " on your Claude plan"}, from the book up to your bookmark.</> : " "}</span>
         {messages.length > 0 && <button className="link" onClick={startOver}>New conversation</button>}
       </div>
     </div>

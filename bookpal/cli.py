@@ -401,9 +401,8 @@ def main() -> None:
     where.add_argument("--chapter", type=int, help="bookmark at the end of this chapter")
     where.add_argument("--passage", type=int, help="bookmark at this passage (1 to the last passage)")
     p.add_argument("--model", default="haiku", help="claude -p model alias or id (default: haiku)")
-    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default=None,
+    p.add_argument("--backend", choices=["claude", "openrouter"], default=None,
                    help="claude: claude -p on your Claude plan (default, or BOOKPAL_BACKEND); "
-                        "bedrock: Claude on Amazon Bedrock (AWS credentials); "
                         "openrouter: Claude on OpenRouter (OPENROUTER_API_KEY)")
     p.add_argument("--lookups", action="store_true", help="print each lookup as it happens")
     p.add_argument("--json", action="store_true", help="print the answer, cards, lookups and usage as JSON")
@@ -413,9 +412,9 @@ def main() -> None:
                        "added books use claude -p on your Claude plan)")
     p.add_argument("book", nargs="?", help="open this book first (default: the library)")
     p.add_argument("--model", default="haiku", help="claude -p model for the chat (default: haiku)")
-    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default=None,
-                   help="chat backend: claude (claude -p on your plan; default, or BOOKPAL_BACKEND) or bedrock "
-                        "(Claude on Amazon Bedrock, with your AWS credentials), or openrouter (OPENROUTER_API_KEY)")
+    p.add_argument("--backend", choices=["claude", "openrouter"], default=None,
+                   help="chat backend: claude (claude -p on your plan; default, or BOOKPAL_BACKEND) or "
+                        "openrouter (OPENROUTER_API_KEY)")
     p.add_argument("--public-host", action="append", metavar="HOST",
                    help="serve a public, read-only copy of the book named, which also answers requests to this "
                         "host name (repeatable). Needs a proxy in front; BOOKPAL_ACCESS_CODE sets the chat's code")
@@ -431,9 +430,9 @@ def main() -> None:
     p.add_argument("--set", required=True, choices=["tuning", "reported"])
     p.add_argument("--model", default="haiku", help="the model answering for BOTH systems (default haiku; "
                    "sonnet for the final run). The judge is always sonnet")
-    p.add_argument("--backend", choices=["claude", "bedrock", "openrouter"], default="claude",
-                   help="claude: every call through claude -p on your plan (default); bedrock: every call on "
-                        "Amazon Bedrock or OpenRouter, into files and cache entries of its own")
+    p.add_argument("--backend", choices=["claude", "openrouter"], default="claude",
+                   help="claude: every call through claude -p on your plan (default); openrouter: every call on "
+                        "OpenRouter, into files and cache entries of its own")
     p.add_argument("--jobs", type=positive_int, default=4, help="model calls at a time (default 4)")
     p.set_defaults(func=cmd_spoiler)
 

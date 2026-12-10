@@ -5,7 +5,6 @@ description = "Spoiler-free reading companion: a bookmark-gated knowledge graph 
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "boto3>=1.44.22",
     "fastembed>=0.4",
     "mcp>=2.3.0",
     "numpy>=1.26",

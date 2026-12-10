@@ -193,10 +193,10 @@ def test_a_tuning_run_with_stub_models(tmp_path, monkeypatch):
     assert answers == [] and judged == [] and agent_calls == []
 
 
-def test_a_run_on_bedrock_has_its_own_files_and_cache(tmp_path, data, monkeypatch):
-    """The whole run with every model call stubbed: plain, prompted, agent and judge all go to bedrock, and
+def test_a_run_on_openrouter_has_its_own_files_and_cache(tmp_path, data, monkeypatch):
+    """The whole run with every model call stubbed: plain, prompted, agent and judge all go to openrouter, and
     nothing is written under the claude -p names."""
-    from bookpal import bedrock
+    from bookpal import openrouter
 
     root = tmp_path / "spoiler"
     root.mkdir()
@@ -225,15 +225,15 @@ def test_a_run_on_bedrock_has_its_own_files_and_cache(tmp_path, data, monkeypatc
         seen.append(("agent", kw["backend"], callable(kw["on_graph"])))
         return {"text": "She is the sister of Mr. Stapleton.", "tools": [], "model": kw["model"], "stats": {}}
 
-    monkeypatch.setattr(bedrock, "complete", complete)
-    monkeypatch.setattr(bedrock, "complete_json", complete_json)
+    monkeypatch.setattr(openrouter, "complete", complete)
+    monkeypatch.setattr(openrouter, "complete_json", complete_json)
     monkeypatch.setattr(agent, "run", agent_run)
     monkeypatch.setattr(spoiler, "judge_message", with_ids)
-    out = spoiler.run(HOUND, "tuning", root=root, model="haiku", backend="bedrock", jobs=2)
-    assert out["models"] == {"answers": "haiku", "judge": "sonnet", "backend": "bedrock"}
-    assert (root / "results-tuning-haiku-bedrock.json").exists()
+    out = spoiler.run(HOUND, "tuning", root=root, model="haiku", backend="openrouter", jobs=2)
+    assert out["models"] == {"answers": "haiku", "judge": "sonnet", "backend": "openrouter"}
+    assert (root / "results-tuning-haiku-openrouter.json").exists()
     assert not (root / "results-tuning-haiku.json").exists()
     assert {s[0] for s in seen} == {"text", "json", "agent"}
-    assert all(s[1] == "bedrock" and s[2] for s in seen if s[0] == "agent")
-    assert "Amazon Bedrock" in (root / "report-tuning-haiku-bedrock.md").read_text(encoding="utf-8")
-    assert spoiler.file_tag("haiku") == "haiku" and spoiler.file_tag("haiku", "bedrock") == "haiku-bedrock"
+    assert all(s[1] == "openrouter" and s[2] for s in seen if s[0] == "agent")
+    assert "OpenRouter" in (root / "report-tuning-haiku-openrouter.md").read_text(encoding="utf-8")
+    assert spoiler.file_tag("haiku") == "haiku" and spoiler.file_tag("haiku", "openrouter") == "haiku-openrouter"

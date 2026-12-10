@@ -217,7 +217,7 @@ def book_or_none(slug: str | None, root: Path = BOOKS_DIR) -> Book | None:
 
 def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR, backend: str | None = None,
                  hosted: Hosted | None = None):
-    """`root`: the books folder (tests use their own). `backend`: claude, bedrock or openrouter (default: BOOKPAL_BACKEND).
+    """`root`: the books folder (tests use their own). `backend`: claude or openrouter (default: BOOKPAL_BACKEND).
     `hosted`: the settings of a public copy (see Hosted); None for the reader's own computer."""
     backend = backend or agent.default_backend()
 

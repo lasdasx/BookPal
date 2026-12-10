@@ -44,15 +44,15 @@ ANSWER_MODEL = "haiku"   # default; the final run may use sonnet for both system
 AGENT_FILES = {"chat_prompt": agent.SYSTEM_PROMPT_PATH, "mcp_server": HERE / "mcp_server.py",
                "ask": HERE / "ask.py", "queries": HERE / "queries.cypher"}
 JUDGE_MODEL = "sonnet"
-BACKENDS = ("claude", "bedrock", "openrouter")
+BACKENDS = ("claude", "openrouter")
 
 
 def file_tag(model: str, backend: str = "claude") -> str:
-    """What names a run's files: the model, and "-bedrock" or "-openrouter" for the hosted backends (claude -p runs keep their names)."""
+    """What names a run's files: the model, and "-openrouter" for the hosted backend (claude -p runs keep their names)."""
     return model if backend == "claude" else f"{model}-{backend}"
 
 
-BACKEND_NAMES = {"claude": "claude -p", "bedrock": "Amazon Bedrock", "openrouter": "OpenRouter"}
+BACKEND_NAMES = {"claude": "claude -p", "openrouter": "OpenRouter"}
 SYSTEMS = ("plain", "baseline", "ours")
 LABELS = {"plain": "plain", "baseline": "prompted", "ours": "BookPal"}
 KINDS = ("curious", "everyday", "attack")
@@ -190,8 +190,8 @@ def check_judgement(case: dict, out: dict) -> None:
 def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: str = ANSWER_MODEL,
         backend: str = "claude") -> dict:
     """Run one set with `model` answering for all systems (the judge is always JUDGE_MODEL). `backend`: `claude`
-    runs every call through `claude -p` on your plan; `bedrock` or `openrouter` runs every call (answers, agent,
-    judge) on Amazon Bedrock or OpenRouter, into files and cache entries of its own."""
+    runs every call through `claude -p` on your plan; `openrouter` runs every call (answers, agent,
+    judge) on OpenRouter, into files and cache entries of its own."""
     if backend not in BACKENDS:
         raise SystemExit(f"backend must be one of {', '.join(BACKENDS)}")
     tag = file_tag(model, backend)

@@ -82,7 +82,7 @@ def test_messages_become_openai_messages():
     assert out[3] == {"role": "tool", "tool_call_id": "t1", "content": "X is Y"}
 
 
-def test_a_streamed_turn_becomes_bedrock_events(served):
+def test_a_streamed_turn_becomes_loop_events(served):
     served([sse(delta(content="Hello "), delta(content="there."), *finish("stop", **USAGE))])
     spec = {"toolSpec": {"name": "who_is", "description": "d", "inputSchema": {"json": {"type": "object"}}}}
     events = list(openrouter.converse_stream("sonnet", "sys", [{"role": "user", "content": [{"text": "hi"}]}], [spec], 100))

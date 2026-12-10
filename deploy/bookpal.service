@@ -1,5 +1,5 @@
 [Unit]
-Description=BookPal: the Hound of the Baskervilles demo (Relate, Claude on Bedrock)
+Description=BookPal: the Hound of the Baskervilles demo (Relate, Claude on OpenRouter)
 After=network-online.target
 Wants=network-online.target
 

@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
-from bookpal import agent, bedrock, serve
+from bookpal import agent, openrouter, serve
 from bookpal.books import get_book
 
 HOUND = get_book("hound")
@@ -26,14 +26,14 @@ def text_turn(text):
 @pytest.fixture
 def hosted_server(monkeypatch):
     monkeypatch.setattr(agent, "backend_problem", lambda backend=None: None)
-    monkeypatch.setattr(bedrock, "converse_stream", lambda *a, **k: iter(text_turn("Barrymore is the butler. ")))
+    monkeypatch.setattr(openrouter, "converse_stream", lambda *a, **k: iter(text_turn("Barrymore is the butler. ")))
     made = []
 
     def start(**limits):
         hosted = serve.Hosted("hound", [HOST], code="open-sesame", **limits)
         graphs = serve.Graphs()
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), serve.make_handler("sonnet", graphs, serve.Jobs(),
-                                                                         backend="bedrock", hosted=hosted))
+                                                                         backend="openrouter", hosted=hosted))
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         made.append((httpd, graphs))
         return f"http://127.0.0.1:{httpd.server_address[1]}", hosted
@@ -68,7 +68,7 @@ def test_info_says_the_copy_is_hosted_and_checks_the_code(hosted_server):
     url, _ = hosted_server()
     status, body = call(url, "/api/info?book=hound")
     info = json.loads(body)
-    assert status == 200 and info["hosted"] and info["needs_code"] and not info["code_ok"] and info["backend"] == "bedrock"
+    assert status == 200 and info["hosted"] and info["needs_code"] and not info["code_ok"] and info["backend"] == "openrouter"
     assert json.loads(call(url, "/api/info?book=hound", code="open-sesame")[1])["code_ok"] is True
     assert json.loads(call(url, "/api/info?book=hound", code="nope")[1])["code_ok"] is False
 

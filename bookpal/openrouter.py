@@ -1,14 +1,14 @@
-"""Claude on OpenRouter: a third model backend, beside `claude -p` and Amazon Bedrock.
+"""Claude on OpenRouter: the hosted model backend, beside `claude -p`.
 
 OpenRouter is one HTTPS endpoint (OpenAI-style chat completions) with one API key, and a spending limit you set on
-the key. It has the same three calls as bookpal/bedrock.py and returns the same shapes, so everything above this
-module (the agent's tool loop, the spoiler test) works with either:
+the key. It has the same three calls as `claude -p` has in qa.py and extract.py and returns the same shapes, so everything
+above this module (the agent's tool loop, the spoiler test) works with either:
 
   complete(model, system, user)               a plain answer              (like qa.call_claude)
   complete_json(model, system, schema, user)  an answer in a JSON schema  (like extract.call_claude)
   converse_stream(...)                        the streaming call the agent's tool loop uses
 
-The tool loop speaks Bedrock's message and event format; `converse_stream` here turns it into OpenRouter's
+The tool loop speaks a Converse-style message and event format; `converse_stream` here turns it into OpenRouter's
 request and OpenRouter's streamed chunks back into those events. The key comes from OPENROUTER_API_KEY.
 """
 
@@ -72,7 +72,7 @@ def add_usage(total: dict, usage: dict) -> None:
 
 
 def to_usage(u: dict) -> dict:
-    """OpenRouter's usage block as Bedrock-style usage (what add_usage sums)."""
+    """OpenRouter's usage block as Converse-style usage (what add_usage sums)."""
     details = u.get("prompt_tokens_details") or {}
     read, write = details.get("cached_tokens") or 0, details.get("cache_write_tokens") or 0
     out = {"inputTokens": max(0, (u.get("prompt_tokens") or 0) - read - write), "outputTokens": u.get("completion_tokens") or 0,
@@ -149,7 +149,7 @@ def complete_json(model: str, system: str, schema: dict, user: str, max_tokens: 
 
 
 def to_openai_messages(system: str, messages: list[dict]) -> list[dict]:
-    """The loop's Bedrock-style messages as OpenAI-style ones."""
+    """The loop's Converse-style messages as OpenAI-style ones."""
     out = [system_message(system)]
     for m in messages:
         if m["role"] == "assistant":
@@ -173,8 +173,8 @@ def to_openai_messages(system: str, messages: list[dict]) -> list[dict]:
 
 
 def converse_stream(model: str, system: str, messages: list[dict], tools: list[dict], max_tokens: int):
-    """One streaming turn of the tool loop, as Bedrock-style events (messageStart, contentBlockStart/Delta,
-    messageStop, metadata). `tools` are Bedrock toolSpec dicts; text is content block 0, tool call n is block n+1."""
+    """One streaming turn of the tool loop, as Converse-style events (messageStart, contentBlockStart/Delta,
+    messageStop, metadata). `tools` are toolSpec dicts; text is content block 0, tool call n is block n+1."""
     body = {"model": model_id(model), "messages": to_openai_messages(system, messages), "max_tokens": max_tokens,
             "stream": True, "usage": {"include": True},
             "tools": [{"type": "function", "function": {"name": t["toolSpec"]["name"],

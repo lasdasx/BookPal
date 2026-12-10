@@ -40,9 +40,9 @@ PREFIX = f"mcp__{SERVER}__"
 MAX_HISTORY = 6          # earlier turns sent with a question
 MAX_QUESTION = 2000      # characters
 TIMEOUT = 300            # seconds for one answer
-MAX_TURNS = 8            # model turns (lookups and the answer) on Bedrock
-MAX_TOKENS = 1500        # longest single answer turn on Bedrock
-BACKENDS = ("claude", "bedrock", "openrouter")
+MAX_TURNS = 8            # model turns (lookups and the answer) on a hosted backend
+MAX_TOKENS = 1500        # longest single answer turn on a hosted backend
+BACKENDS = ("claude", "openrouter")
 MAX_MENTIONED = 12       # people lit up on the map
 WORKDIR = Path(tempfile.gettempdir()) / "bookpal-agent"  # empty: nothing for claude to discover here
 
@@ -67,7 +67,7 @@ _EMBED: Future | None = None
 
 
 def embed_future() -> Future:
-    """The search model, loaded once in the background and shared by every Bedrock-backed answer in this process
+    """The search model, loaded once in the background and shared by every hosted answer in this process
     (`claude -p` starts a fresh MCP server, and loads its own, for each answer)."""
     global _EMBED
     if _EMBED is None:
@@ -77,7 +77,7 @@ def embed_future() -> Future:
 
 
 def default_backend() -> str:
-    """`claude` (claude -p on the reader's plan) unless BOOKPAL_BACKEND says `bedrock` or `openrouter`."""
+    """`claude` (claude -p on the reader's plan) unless BOOKPAL_BACKEND says `openrouter`."""
     backend = os.environ.get("BOOKPAL_BACKEND", "claude")
     if backend not in BACKENDS:
         raise SystemExit(f"BOOKPAL_BACKEND must be one of {', '.join(BACKENDS)}, not {backend!r}")
@@ -93,10 +93,7 @@ def backend_problem(backend: str | None = None) -> str | None:
 
 
 def provider(backend: str):
-    """The module that talks to the model for a hosted backend (bedrock or openrouter)."""
-    if backend == "bedrock":
-        from bookpal import bedrock
-        return bedrock
+    """The module that talks to the model for a hosted backend (openrouter)."""
     from bookpal import openrouter
     return openrouter
 
@@ -204,8 +201,8 @@ def run(book: Book, bookmark: int, question: str, history: list[dict] | None = N
     module notes): `label(name, input)`, if given, makes a safe description of the lookup (`agent.label`).
     With `last_chapter` (the bookmark's chapter), the answer is also streamed as {"type": "text", "text"}
     events, a checked sentence at a time, and {"type": "text_reset"} tells the page to clear them.
-    `backend`: "claude" (claude -p, the default), "bedrock" (Claude on AWS) or "openrouter": the last two use
-    the tool loop below. With claude -p this touches no graph itself; with the others the tools run in this
+    `backend`: "claude" (claude -p, the default), "openrouter" (Claude on OpenRouter): that one uses
+    the tool loop below. With claude -p this touches no graph itself; with openrouter the tools run in this
     process, through `on_graph(fn)`, which must run `fn(graph)` on the graph's thread (default: open a graph
     here and run on this thread).
     Returns {text, tools: [{id, name, input, result, ok}], stats}."""
@@ -292,7 +289,7 @@ def tool_text(result) -> tuple[str, bool]:
 def run_tools(llm, book: Book, bookmark: int, question: str, history: list[dict], model: str, on_event, label,
               last_chapter: int | None, timeout: int, on_graph) -> dict:
     """The same agent as `run`, with the tool loop here instead of in `claude -p`: the model is Claude behind
-    `llm` (the bedrock or openrouter module: converse_stream, friendly_error, add_usage, stats_from), the tools are the MCP server's own (mcp_server.build_server, called in this process, so their
+    `llm` (the openrouter module: converse_stream, friendly_error, add_usage, stats_from), the tools are the MCP server's own (mcp_server.build_server, called in this process, so their
     descriptions, gates and refusals are exactly the ones `claude -p` sees), and the prompt is chat_prompt.md
     plus the server's instructions (which `claude -p` also passes to the model)."""
     from bookpal.mcp_server import build_server
@@ -361,7 +358,7 @@ def run_tools(llm, book: Book, bookmark: int, question: str, history: list[dict]
             elif b["text"]:
                 content.append({"text": b["text"]})
         if not content:
-            raise RuntimeError("Bedrock returned an empty answer")
+            raise RuntimeError("the model returned an empty answer")
         messages.append({"role": "assistant", "content": content})
         if stop != "tool_use" or not calls:
             if stop == "max_tokens":
