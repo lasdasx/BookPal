@@ -25,14 +25,10 @@ export default function WhereAmI({ bookmark, onBookmark, onPassage }) {
         {end ? <>You’ve finished chapter {here.chapter}, <em>{here.title}</em>.</>
           : <>You’re in chapter {here.chapter}, <em>{here.title}</em>, and have read {here.k} of its {here.of} passages.</>}
         {" "}Everything below comes from the book up to here.
+        {text && <>{" "}You’ve read up to: <button className="last-words" onClick={() => onPassage(bookmark)}
+                                              title="Open this passage">{closingWords(text, splitSentences(text.replace(/\s+/g, " ")))}</button></>}
+        {!finding && <> <button className="link" onClick={() => setFinding(true)}>Not where you are?</button></>}
       </p>
-      {text && (
-        <p className="read-to">
-          You’ve read up to: <button className="last-words" onClick={() => onPassage(bookmark)}
-                                     title="Open this passage">{closingWords(text, splitSentences(text.replace(/\s+/g, " ")))}</button>
-          {!finding && <> <button className="link" onClick={() => setFinding(true)}>Not where you are?</button></>}
-        </p>
-      )}
       {finding && <FindPlace onFound={(r) => { setResult(r); setFinding(false); onBookmark(r.set); }} onClose={() => { setFinding(false); setResult(null); }} />}
       {result && <Found r={result} place={place} />}
     </div>

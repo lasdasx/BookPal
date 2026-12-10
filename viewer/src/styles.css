@@ -69,13 +69,9 @@ button, input, select { font: inherit; color: inherit; }
 }
 .reveal-mark { margin-right: 10px; vertical-align: 1px; flex: none; }
 
-.where-box { min-height: 112px; }   /* fixed room, so the map and chat below don't resize as the bookmark moves */
-.where { margin: 8px 0 0; font: 18px/25px var(--serif); max-width: 90ch; height: 50px; overflow: hidden; }
+.where-box { min-height: 70px; }   /* fixed room, so the map and chat below don't resize as the bookmark moves */
+.where { margin: 8px 0 0; font: 18px/25px var(--serif); max-width: 90ch; }
 .where em { font-style: italic; }
-.read-to {
-  margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--moss); max-width: 90ch; height: 44px; overflow: hidden;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-}
 .last-words {
   border: 0; background: none; padding: 0; cursor: pointer; color: var(--peat); text-align: left;
   font: italic 17px/22px var(--serif);
