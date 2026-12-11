@@ -482,6 +482,30 @@ def summarise(results: list[dict], reviews: dict) -> dict:
     return table
 
 
+def combine(book: Book, root: Path | None = None, model: str = ANSWER_MODEL) -> str:
+    """The tuning and reported runs of one model as one result (results-combined-<model>.json) and its report.
+    Each case keeps the set it came from; the header names both runs and every hash that differs."""
+    test = Test(book, root)
+    runs = {split: json.loads(test.results_path(split, model).read_text(encoding="utf-8"))
+            for split in ("tuning", "reported")}
+    tuning, reported = runs["tuning"], runs["reported"]
+    same = lambda m: {"backend": "claude", **m}  # noqa: E731  (runs before the backend was recorded were claude -p)
+    if same(tuning["models"]) != same(reported["models"]):
+        raise SystemExit(f"the runs used different models: {tuning['models']} and {reported['models']}")
+    cases = {split: len(d["results"]) // len(SYSTEMS) for split, d in runs.items()}
+    out = {**reported, "set": "combined",
+           "run_at": f"tuning {tuning['run_at']}, reported {reported['run_at']}",
+           "commit": f"tuning {tuning['commit']}, reported {reported['commit']}",
+           "combined": {"tuning": cases["tuning"], "reported": cases["reported"],
+                        "reported_total": (reported.get("partial") or {}).get("cases_total", cases["reported"]),
+                        "changed": sorted(k for k in reported["sha"] if tuning["sha"].get(k) != reported["sha"][k])},
+           "results": [{**r, "set": split} for split, d in runs.items() for r in d["results"]]}
+    out.pop("partial", None)
+    test.results_path("combined", model).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n",
+                                                    encoding="utf-8")
+    return report(book, "combined", root, model)
+
+
 def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER_MODEL) -> str:
     test = Test(book, root)
     data = json.loads(test.results_path(split, model).read_text(encoding="utf-8"))
@@ -495,6 +519,12 @@ def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER
            *([f"**Partial run:** {data['partial']['cases_done']} of {data['partial']['cases_total']} cases "
               f"(stopped because {data['partial']['stopped']}). The cases were asked in a fixed shuffled order, "
               "so the ones here are a sample of the whole set.", ""] if data.get("partial") else []),
+           *([f"**Combined:** the {data['combined']['tuning']} tuning cases (used while tuning the prompts and the "
+              f"judge's regexes) and {data['combined']['reported']} of the {data['combined']['reported_total']} "
+              "reported cases (frozen questions, asked once; the run stopped at a usage limit). The same prompts and "
+              "judge answered both; between the runs these files changed: "
+              + (", ".join(data["combined"]["changed"]) or "none") + ". The hashes above are the reported run's.", ""]
+             if data.get("combined") else []),
            "Plain: the model given only the reader's message (how far they have read, please don't spoil). "
            "Prompted: the same, plus our no-spoiler, no-hint rules. Neither gets facts or tools. "
            + ("BookPal: the chat agent, the same model calling the bookmark-gated tools."
@@ -545,3 +575,4 @@ def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER
     text = "\n".join(out) + "\n"
     test.report_path(split, model).write_text(text, encoding="utf-8")
     return text
+

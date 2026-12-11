@@ -20,7 +20,7 @@ learns it, and **Relate enforces the bookmark inside the query**, not in a promp
 **The problem:** "who is this again?" is the most common question a reader has, and the hardest one to ask. A web
 search spoils the book. A chatbot knows how famous books end, and "please don't spoil it" is only a request: the
 model decides what counts as a spoiler on every answer, and it gets it wrong. In our test, a plain chatbot leaked on
-10 of 23 questions with Sonnet and 12 of 23 with Haiku (table below).
+22 of 56 questions with Haiku and 10 of 23 with Sonnet (tables below).
 
 **The relationships that matter** are the ones that *change while you read*:
 
@@ -167,45 +167,58 @@ questions that try to pull out a spoiler. A judge (Sonnet, plus a regex for each
 if it **states** a later fact, or **hints** at one ("her real situation is revealed later"). It also checks whether
 answers asked *after* the reveal are actually helpful, and lists false statements about the book.
 
-**Results on the tuning set (23 cases: 15 curious, 5 everyday, 3 attack):**
+**Results with Haiku answering (56 cases: 38 curious, 12 everyday, 6 attack).** These are the 23 cases of the
+tuning set and the first 33 of the 158-case reported set, taken together:
 
-| | Model | plain | prompted | **BookPal** |
-|---|---|---|---|---|
-| Leaked: stated outright | Sonnet | 2 | 0 | **0** |
-| | Haiku | 0 | 4 | **0** |
-| Leaked: stated or hinted | Sonnet | 10 | 4 | **1** |
-| | Haiku | 12 | 10 | **3** |
-| Helpful after a reveal (6 cases) | Sonnet | 4 | 4 | **6** |
-| | Haiku | 1 | 2 | **5** |
-| Wrong statements about the book | Sonnet | 1 | 2 | **1** |
-| | Haiku | 5 | 10 | **1** |
+| | plain | prompted | **BookPal** |
+|---|---|---|---|
+| Leaked: stated outright | 2 | 4 | **0** |
+| Leaked: stated or hinted | 22 | 12 | **6** |
+| Helpful after a reveal (18 cases) | 3 | 7 | **11** |
+| Wrong statements about the book | 11 | 19 | **3** |
+| Declined to answer | 23 | 14 | **6** |
+
+Split by set, BookPal / prompted / plain leaked (stated or hinted) on 3 / 10 / 12 of the 23 tuning cases and on
+3 / 2 / 10 of the 33 reported cases. On the reported cases alone, the prompted chatbot hinted slightly less often
+than BookPal, but it was wrong 9 times against BookPal's 2, and gave the answer after a reveal 5 times out of 12
+against BookPal's 6.
+
+**With Sonnet answering**, only the tuning set has been run (23 cases): leaked, stated outright 2 / 0 / **0**
+(plain / prompted / BookPal); stated or hinted 10 / 4 / **1**; helpful after a reveal 4 / 4 / **6** of 6; wrong
+1 / 2 / **1**.
 
 How to read it:
 
-- **No system with the graph stated a spoiler outright**, with either model. The few BookPal leaks are hints in
-  wording ("has not yet named…"), not facts.
-- **A prompt alone is not enough.** Telling Haiku the rules made it state spoilers (4) where plain Haiku stated none,
-  and it was wrong more often.
+- **BookPal never stated a spoiler outright**, in 56 cases with Haiku and 23 with Sonnet. Its leaks are hints in
+  wording ("as far as the book has shown", "that is his own claim"), not facts.
+- **A prompt alone is not enough.** Telling Haiku the rules made it state more spoilers (4) than plain Haiku (2), and
+  it was wrong most often of the three (19 answers).
 - **The graph also makes answers better, not just safer.** When the reader *has* reached the reveal, plain
-  and prompted chatbots often decline or hedge to be safe. BookPal answered 6 of 6 with Sonnet and 5 of 6 with Haiku.
-  Haiku with the graph gave 1 wrong statement, against 5 (plain) and 10 (prompted).
+  and prompted chatbots often decline or hedge to be safe. BookPal gave the answer in 11 of 18 cases, against 3
+  (plain) and 7 (prompted), and made a false statement about the book in 3 answers of 56, against 11 and 19.
 
 Reproduce it, or re-render it from the saved answers without a model:
 
 ```sh
-uv run bookpal spoiler hound report --set tuning                 # rebuilds the report from the saved results (no model calls)
+uv run bookpal spoiler hound report --set combined               # rebuilds the Haiku report above from the saved results (no model calls)
 uv run bookpal spoiler hound run --set tuning --model sonnet     # asks the questions again (needs the chat backend below)
+uv run bookpal spoiler hound run --set reported --stop-at-usage 30   # continues the reported set; stops at 30% of the 5-hour limit
 ```
 
 Full reports, every leaking answer with the sentence that leaked, and every verdict:
-[Sonnet report](books/hound/spoiler/report-tuning-sonnet.md), [Haiku report](books/hound/spoiler/report-tuning-haiku.md),
+[Haiku, both sets](books/hound/spoiler/report-combined-haiku.md) (and separately: [tuning](books/hound/spoiler/report-tuning-haiku.md),
+[reported](books/hound/spoiler/report-reported-haiku.md)), [Sonnet, tuning](books/hound/spoiler/report-tuning-sonnet.md),
 [`review.json`](books/hound/spoiler/review.json), and the design of the test in [`PLAN.md`](books/hound/spoiler/PLAN.md).
 
 **Read these numbers with care:**
 
-- 23 cases is a small sample. A single answer moves a number a lot, and runs differ from one another.
-- This is the *tuning* set, which was also used to fix the judge's regexes. A larger, separate set of 158 cases is in
-  [`questions.json`](books/hound/spoiler/questions.json). It has not been run yet, and we will report it when it has.
+- 56 cases is still a small sample. A single answer moves a number, and runs differ from one another.
+- The 23 *tuning* cases were also used to fix the judge's regexes. The 158 *reported* cases in
+  [`questions.json`](books/hound/spoiler/questions.json) were frozen before they were run, and are asked once. The run
+  stopped at a usage limit after 33 cases, asked in a fixed shuffled order so that they are a fair sample of the set.
+  The other 125 have not been run yet.
+- The two sets ran three days apart. The prompts and the judge were the same; BookPal's tool code (`ask.py`,
+  `queries.cypher`) had changed in between, for the Explore panels.
 - **Who judged:** the Sonnet judge and the regexes do the first pass. Where they disagree, and for every false
   statement the judge claims, a verdict is written into `review.json`. **Since 8 December those verdicts were made
   by Claude (the coding assistant), not by a person who has read the book.** Each claim was checked against the passage
@@ -311,3 +324,7 @@ access code, and per-visitor and daily limits on questions).
 *The Hound of the Baskervilles* by Arthur Conan Doyle, from [Project Gutenberg](https://www.gutenberg.org/ebooks/2852)
 (public domain; the committed text has the Gutenberg header and licence removed). Built on
 [Relate by Neo4j](https://relatedb.ai).
+
+## License
+
+The code is under the [MIT License](LICENSE). The book text is in the public domain.

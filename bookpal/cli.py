@@ -273,12 +273,16 @@ def cmd_spoiler(args: argparse.Namespace) -> None:
 
     book = get_book(args.book)
     tag = spoiler.file_tag(args.model, args.backend)   # names the run's files; claude -p runs keep their old names
+    if args.set == "combined" and args.action != "report":
+        raise SystemExit("--set combined only makes a report: it joins the tuning and reported runs")
     if args.action == "run":
         spoiler.run(book, args.set, jobs=args.jobs, model=args.model, backend=args.backend,
                     stop_at_usage=args.stop_at_usage)
         print(spoiler.report(book, args.set, model=tag).split("## Leaks")[0])
     elif args.action == "review":
         print(spoiler.render_pending(book, args.set, model=tag))
+    elif args.set == "combined":
+        print(spoiler.combine(book, model=tag))
     else:
         print(spoiler.report(book, args.set, model=tag))
 
@@ -428,7 +432,7 @@ def main() -> None:
                        "(uses your Claude plan: Haiku answers, Sonnet judge)")
     p.add_argument("book", help="the book's folder name under books/, e.g. hound")
     p.add_argument("action", choices=["run", "review", "report"])
-    p.add_argument("--set", required=True, choices=["tuning", "reported"])
+    p.add_argument("--set", required=True, choices=["tuning", "reported", "combined"])
     p.add_argument("--model", default="haiku", help="the model answering for BOTH systems (default haiku; "
                    "sonnet for the final run). The judge is always sonnet")
     p.add_argument("--backend", choices=["claude", "openrouter"], default="claude",
