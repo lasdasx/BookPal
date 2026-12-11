@@ -11,6 +11,8 @@ learns it, and **Relate enforces the bookmark inside the query**, not in a promp
 
 **Live demo: https://bookpal.lasdasx.com**  (**Explore the graph** is open to everyone: who-is, connections, recap and search, answered by Relate in your browser. The chat, **Ask BookPal**, asks for an access code that is given in the Devpost submission.)
 
+**Demo video (1:51): https://www.youtube.com/watch?v=2O2w-982L10**
+
 | Chapter 9: how are Stapleton and Sir Henry connected? | Chapter 15: a new path, through Rodger Baskerville |
 |---|---|
 | ![Connections at chapter 9](docs/connect-ch9.png) | ![Connections at chapter 15](docs/connect-ch15.png) |
