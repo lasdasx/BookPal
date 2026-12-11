@@ -1,8 +1,18 @@
 # Caddy gets and renews the HTTPS certificate by itself. Replace the host with your own.
 bookpal.example.org {
 	encode zstd gzip
-	# `-1` sends each answer sentence as soon as it is written
-	reverse_proxy 127.0.0.1:8765 {
-		flush_interval -1
+	request_body {
+		max_size 1MB
+	}
+	# Only the paths BookPal serves reach it; scanners' probes (/.env, /wp-admin, ...) stop here.
+	@app path / /index.html /assets/* /api/* /books/*/graph.json
+	handle @app {
+		# `-1` sends each answer sentence as soon as it is written
+		reverse_proxy 127.0.0.1:8765 {
+			flush_interval -1
+		}
+	}
+	handle {
+		respond 404
 	}
 }

@@ -310,8 +310,12 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR,
                 if not book or not book.built or pipeline.read_status(book)["state"] != "ready":
                     return self.send_json(404, {"error": "this book is not built yet"})
                 return self.send_file(book.dir / "graph.json")
-            file = (DIST / path.lstrip("/")).resolve()
-            if not file.is_relative_to(DIST.resolve()) or not file.is_file():
+            try:
+                file = (DIST / path.lstrip("/")).resolve()
+                found = file.is_relative_to(DIST.resolve()) and file.is_file()
+            except (OSError, ValueError):  # a name too long, or a NUL byte: a scanner, not a page
+                found = False
+            if not found:
                 file = DIST / "index.html"
             self.send_file(file, cache="/assets/" in path)
 
