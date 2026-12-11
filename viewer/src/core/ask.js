@@ -384,6 +384,29 @@ export function characterMap(g, bookmark) {
 
 // ---------------------------------------------------------------- viewer-only
 
+/** The places, things, organisations and animals the reader has met that are linked to someone on the map by a
+ * relationship in force at the bookmark: the map adds the kinds the reader turns on. `entities`: {id, name, type,
+ * revealed_at, members}; `links`: {from, to, type}, each between one of them and a person (or another of them). */
+export function mapExtras(g, bookmark) {
+  const people = g.people(bookmark);
+  const others = [...new Set(people.values())].filter((p) => p.type !== "character");
+  if (!others.length) return { entities: [], links: [] };
+  const entities = new Map(), links = [], seen = new Set();
+  for (const r of g.run("relationships_of", bookmark, { ids: others.flatMap((p) => p.members) })) {
+    if (r.superseded_at != null) continue;
+    const a = people.get(r.from.id), b = people.get(r.to.id);
+    if (!a || !b || a.id === b.id) continue;
+    const key = `${a.id}\u0000${b.id}\u0000${r.type}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    for (const p of [a, b]) {
+      if (p.type !== "character" && !entities.has(p.id)) entities.set(p.id, { ...personBrief(p), members: p.members });
+    }
+    links.push({ from: a.id, to: b.id, type: r.type });
+  }
+  return { entities: [...entities.values()].sort((x, y) => x.revealed_at - y.revealed_at), links };
+}
+
 /** The identity reveals the reader has reached, worded with the names known at the bookmark. */
 export function reveals(g, bookmark) {
   const names = castNames(g, bookmark);

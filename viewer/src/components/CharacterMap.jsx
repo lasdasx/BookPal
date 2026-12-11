@@ -6,7 +6,7 @@ const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce
 /** Everyone the reader has met, and the relationships in force at the bookmark. Positions carry over from one
  * bookmark to the next. When two people turn out to be one, the one who disappears glides into the other.
  * A person dragged somewhere stays there (d3's fx/fy) until double-clicked. */
-export default function CharacterMap({ data, selectedId, pair, highlight, marks = null, onPick, onClear = () => {}, onMark = () => {} }) {
+export default function CharacterMap({ data, selectedId, pair, highlight, marks = null, onPick, onClear = () => {}, onMark = () => {}, children = null }) {
   const nodesRef = useRef(new Map());   // person id -> the simulation's node object (keeps x, y between bookmarks)
   const [links, setLinks] = useState([]);
   const [ghosts, setGhosts] = useState([]);
@@ -140,7 +140,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
              y: vb[1] + (e.clientY - rect.top - (rect.height - vb[3] * s) / 2) / s };
   };
   /** Zoom by `factor`, keeping the point at `e` (or the middle of the map) where it is on screen. */
-  const zoomBy = (factor, e = null) => setZoom((z) => {
+  const zoomBy = (factor, e = null) => { cancelAnimationFrame(glide.current.frame); setZoom((z) => {
     const k = Math.min(8, Math.max(0.4, z.k * factor));
     if (k === z.k) return z;
     const rect = svg.current.getBoundingClientRect();
@@ -151,7 +151,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
     const vx = p.x - (at.clientX - rect.left - (rect.width - w * s) / 2) / s;
     const vy = p.y - (at.clientY - rect.top - (rect.height - h * s) / 2) / s;
     return { k, x: vx - fx - (fw - w) / 2, y: vy - fy - (fh - h) / 2 };
-  });
+  }); };
   useEffect(() => {   // the wheel zooms; it must not also scroll the page
     const el = svg.current;
     const wheel = (e) => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), e); };
@@ -209,6 +209,80 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
     return { ids, steps };
   }, [onPath, overlay?.around, links, marks]); // eslint-disable-line react-hooks/exhaustive-deps
   const dimmed = lit.ids.size > 0;
+  // With a person's facts on the map, their relationship names would sit on top of the diamonds: the panel lists
+  // them, so the map names a relationship only for the node under the pointer.
+  const factsShown = !!overlay?.around && overlay.facts.length > 0;
+
+  // Selecting a person glides the map to them, the people and places they are linked to and their facts, once the
+  // layout has made room for them; letting go glides back to everyone, unless the reader has zoomed since.
+  const latest = useRef(null);
+  latest.current = { nodes, overlay, lit, fit: [fx, fy, fw, fh], zoom };
+  const glide = useRef({ frame: 0, auto: null });
+  const glideTo = (target) => {
+    cancelAnimationFrame(glide.current.frame);
+    const from = latest.current.zoom, t0 = performance.now(), ms = reducedMotion() ? 0 : 450;
+    const step = (now) => {
+      const t = ms ? Math.min(1, (now - t0) / ms) : 1, e = t * t * (3 - 2 * t);
+      const z = { k: from.k * Math.pow(target.k / from.k, e), x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e };
+      setZoom(z);
+      if (t < 1) glide.current.frame = requestAnimationFrame(step);
+      else glide.current.auto = target;
+    };
+    glide.current.frame = requestAnimationFrame(step);
+  };
+  const around = overlay?.around ?? null;
+  // Run the layout again: animated, or (with reduced motion) at once.
+  const settle = (sim, alpha) => {
+    if (!reducedMotion()) return sim.alpha(alpha).restart();
+    sim.alpha(alpha).stop();
+    sim.tick(200);
+    setFrame((f) => f + 1);
+  };
+  // While someone is selected, what they are linked to gathers round them (out to FOCUS map units) and everyone else
+  // stands back (beyond CLEAR), so the view can come in close on them alone; letting go lets the map spread out again. A node the reader pinned stays put.
+  useEffect(() => {
+    const sim = simRef.current;
+    if (!sim) return;
+    if (!around) {
+      if (sim.force("focus")) { sim.force("focus", null); settle(sim, 0.3); }
+      return;
+    }
+    sim.force("focus", (alpha) => {
+      const me = nodesRef.current.get(around), ids = latest.current.lit.ids;
+      if (!me) return;
+      for (const n of nodesRef.current.values()) {
+        if (n === me) continue;
+        const dx = n.x - me.x, dy = n.y - me.y, d = Math.hypot(dx, dy) || 1;
+        if (ids.has(n.id)) {
+          if (d > FOCUS) { const f = ((d - FOCUS) / d) * alpha * 0.35; n.vx -= dx * f; n.vy -= dy * f; }
+        } else if (d < CLEAR) { const f = ((CLEAR - d) / d) * alpha * 0.35; n.vx += dx * f; n.vy += dy * f; }
+      }
+    });
+    settle(sim, 0.6);
+  }, [around, full]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const { auto } = glide.current;
+    if (!around) {
+      const z = latest.current.zoom;
+      if (auto && z.k === auto.k && z.x === auto.x && z.y === auto.y) glideTo({ k: 1, x: 0, y: 0 });
+      glide.current.auto = null;
+      return;
+    }
+    const timer = setTimeout(() => {
+      const { nodes, overlay, lit, fit: [fx, fy, fw, fh] } = latest.current;
+      // Centred on the person, close enough to read: their facts and the nearer three quarters of what they are
+      // linked to fill the view, and the lines to the farthest few run off its edge.
+      const me = nodes.find((n) => n.id === around);
+      if (!me) return;
+      const pts = [...nodes.filter((n) => lit.ids.has(n.id) && n !== me), ...(overlay?.facts ?? [])];
+      const dist = pts.map((p) => Math.hypot(p.x - me.x, p.y - me.y)).sort((a, b) => a - b);
+      const reach = Math.max(140, dist.length ? dist[Math.floor((dist.length - 1) * 0.75)] : 0) + 50;
+      const k = Math.min(4, Math.max(1.6, Math.min(fw, fh) / (2 * reach)));
+      glideTo({ k, x: me.x - (fx + fw / 2), y: me.y - (fy + fh / 2) });
+    }, reducedMotion() ? 0 : 1100);
+    return () => clearTimeout(timer);
+  }, [around]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => cancelAnimationFrame(glide.current.frame), []);
 
   return (
     <div className="map-box">
@@ -226,6 +300,7 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
            if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 4) panned.current = true;
            const dx = (e.clientX - d.x) / d.s, dy = (e.clientY - d.y) / d.s;
            d.x = e.clientX; d.y = e.clientY;
+           cancelAnimationFrame(glide.current.frame);
            setZoom((z) => ({ ...z, x: z.x - dx, y: z.y - dy }));
          }}
          onPointerUp={(e) => { if (panning.current?.id === e.pointerId) panning.current = null; }}
@@ -236,7 +311,8 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
         {links.map((l) => {
           const key = [l.source.id, l.target.id].sort().join("|");
           const isLit = lit.steps.has(key);
-          const showLabel = isLit || focus.has(l.source.id) || focus.has(l.target.id);
+          const showLabel = factsShown ? hover != null && (l.source.id === hover || l.target.id === hover)
+            : isLit || focus.has(l.source.id) || focus.has(l.target.id);
           if (!Number.isFinite(l.source.x) || !Number.isFinite(l.target.x)) return null;
           return (
             <g key={key} className={isLit ? "link lit" : dimmed ? "link dim" : "link"}>
@@ -287,10 +363,11 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
         {ghosts.map((g) => <Ghost key={g.key} ghost={g} target={nodesRef.current.get(g.into)} />)}
       </g>
     </svg>
+    {children}
     <div className="zoom" role="group" aria-label="Zoom the map">
       <button type="button" onClick={() => zoomBy(1.4)} aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" onClick={() => zoomBy(1 / 1.4)} aria-label="Zoom out" title="Zoom out">−</button>
-      <button type="button" onClick={() => setZoom({ k: 1, x: 0, y: 0 })} disabled={!zoomed} aria-label="Fit everyone on screen"
+      <button type="button" onClick={() => { cancelAnimationFrame(glide.current.frame); setZoom({ k: 1, x: 0, y: 0 }); }} disabled={!zoomed} aria-label="Fit everyone on screen"
               title="Fit everyone on screen">⤢</button>
     </div>
     </div>
@@ -298,6 +375,8 @@ export default function CharacterMap({ data, selectedId, pair, highlight, marks 
 }
 
 const SHORT = 30;
+const FOCUS = 170;   // how close a selected person's links gather round them, in map units
+const CLEAR = 320;   // how far everyone else stands back from them
 const short = (text, n = SHORT) => (text.length <= n ? text : text.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
 /** Where the extras of a connection go. The map has a node only for each character, so a place on the path is

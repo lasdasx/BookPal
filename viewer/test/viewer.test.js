@@ -192,3 +192,21 @@ test("the name suggestions list only people met by the bookmark, by every name t
   assert.ok(late.names.includes("Beryl Garcia") || late.names.length >= 1);
   assert.ok(!(ask.nameIndex(g, 30).flatMap((p) => p.names).includes("Beryl Garcia")), "an alias revealed later is not offered early");
 });
+
+test("the places and things the map can add: met by the bookmark, each linked to someone on the map", () => {
+  for (const c of g.chapters) {
+    const b = c.last_passage;
+    const map = ask.characterMap(g, b), extras = ask.mapExtras(g, b);
+    const people = g.people(b), onMap = new Set([...map.nodes, ...extras.entities].map((n) => n.id));
+    for (const e of extras.entities) {
+      assert.notEqual(e.type, "character", `${e.name} at ${b}`);
+      assert.ok(e.revealed_at <= b, `${e.name} at ${b}: not yet met`);
+      assert.ok(extras.links.some((l) => l.from === e.id || l.to === e.id), `${e.name} at ${b}: linked to no one`);
+    }
+    for (const l of extras.links) {
+      assert.ok(onMap.has(l.from) && onMap.has(l.to), `${l.from} -${l.type}- ${l.to} at ${b}: an end not on the map`);
+      assert.ok(people.has(l.from) && people.has(l.to));
+    }
+  }
+  assert.ok(ask.mapExtras(g, g.lastPassage).entities.length > 0);
+});

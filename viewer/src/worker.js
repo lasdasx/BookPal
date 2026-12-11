@@ -60,7 +60,7 @@ function withPathIds(answer, bookmark) {
 
 const methods = {
   open: ({ slug }) => (ready ??= open(slug)),
-  view: ({ bookmark }) => ({ map: ask.characterMap(g, bookmark), reveals: ask.reveals(g, bookmark).reveals }),
+  view: ({ bookmark }) => ({ map: ask.characterMap(g, bookmark), extras: ask.mapExtras(g, bookmark), reveals: ask.reveals(g, bookmark).reveals }),
   names: ({ bookmark }) => ask.nameIndex(g, bookmark),
   whoIs: ({ bookmark, name, id }) => {
     const answer = ask.whoIs(g, bookmark, name, { id });

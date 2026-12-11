@@ -108,12 +108,30 @@ button, input, select { font: inherit; color: inherit; }
 .zoom button:hover:not(:disabled) { background: var(--fog); }
 .zoom button:disabled { color: var(--rule); cursor: default; }
 .map-caption { margin: 6px 0 0; color: var(--moss); font-size: 15px; }
-.map-legend { margin: 3px 0 0; display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--moss); font-size: 13px; line-height: 1.2; }
-.map-legend span { display: inline-flex; align-items: center; gap: 4px; }
-.map-legend svg { overflow: visible; }
-.map-legend .dot { fill: var(--dot, var(--peat)); }
-.map-legend .ring { fill: none; stroke: var(--dot, var(--peat)); stroke-width: 1.5; }
-.map-legend .gem { fill: var(--gorse); stroke: var(--peat); stroke-width: 1.2; }
+/* What the map shows, over its top-left corner: people always, the other kinds and a person's facts as switches.
+   Off, a switch's shape is an outline; on, it is filled as on the map. */
+.show {
+  position: absolute; left: 8px; top: 8px; right: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  font-size: 13px; line-height: 1.2; color: var(--moss); pointer-events: none;
+}
+.show > * { pointer-events: auto; }
+.show-label { font-weight: 600; color: var(--peat); margin-right: 2px; }
+.show svg { overflow: visible; }
+.show .dot { fill: var(--dot, var(--peat)); }
+.show .ring { fill: none; stroke: var(--dot, var(--peat)); stroke-width: 1.5; }
+.show .gem { fill: var(--gorse); stroke: var(--peat); stroke-width: 1.2; }
+.show .kind {
+  display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit; background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 3px 9px; cursor: pointer;
+}
+.show .kind.fixed { cursor: default; color: var(--peat); }
+.show button.kind[aria-pressed="false"] { opacity: 0.7; }
+.show button.kind[aria-pressed="false"] .dot, .show button.kind[aria-pressed="false"] .gem { fill: none; stroke: var(--dot, var(--peat)); }
+.show button.kind[aria-pressed="true"] { color: var(--peat); border-color: var(--peat); background: var(--fog); }
+.show button.kind:hover:not(:disabled) { border-color: var(--peat); }
+.show button.kind:disabled { cursor: default; opacity: 0.45; }
+.show button.kind:focus-visible { outline: 2px solid var(--peat); outline-offset: 1px; }
+.show .count { font-size: 11px; opacity: 0.7; }
 
 /* Line widths are in screen pixels, so zooming does not thicken or thin them. */
 .link line, .extras line, .mlink line, .node .dot, .mark .gem, .mark.place rect { vector-effect: non-scaling-stroke; }

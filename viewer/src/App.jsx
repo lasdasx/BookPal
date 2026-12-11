@@ -12,6 +12,8 @@ import { useAsk } from "./useAsk.js";
 
 const MODE_STORE = "bookpal.mode";
 const STORE = `bookpal.${BOOK}.bookmark`;
+const SHOWN_STORE = "bookpal.shown";   // the kinds besides people the reader has put on the map
+const KINDS = [["place", "places"], ["item", "things"], ["organisation", "organisations"], ["animal", "animals"]];
 
 export default function App() {
   return BOOK ? <Book /> : <Library />;
@@ -59,6 +61,23 @@ function Reader({ info }) {
 
   const view = useAsk("view", { bookmark });
   const map = view.data?.map;
+  const extras = view.data?.extras;
+  // Every kind is on at first; the reader turns off the ones they do not want.
+  const [shown, setShown] = useState(() => new Set(JSON.parse(localStorage.getItem(SHOWN_STORE) ?? "null") ?? KINDS.map(([t]) => t)));
+  useEffect(() => localStorage.setItem(SHOWN_STORE, JSON.stringify([...shown])), [shown]);
+  const toggleKind = (t) => setShown((s) => { const n = new Set(s); n.has(t) ? n.delete(t) : n.add(t); return n; });
+  // The map with the kinds the reader turned on: those of them linked to someone, and their links.
+  const drawn = useMemo(() => {
+    if (!map || !extras || !shown.size) return map;
+    const add = extras.entities.filter((e) => shown.has(e.type));
+    const ids = new Set([...map.nodes, ...add].map((n) => n.id));
+    return { ...map, nodes: [...map.nodes, ...add], edges: [...map.edges, ...extras.links.filter((l) => ids.has(l.from) && ids.has(l.to))] };
+  }, [map, extras, shown]);
+  const counts = useMemo(() => {
+    const c = {};
+    for (const e of extras?.entities ?? []) c[e.type] = (c[e.type] ?? 0) + 1;
+    return c;
+  }, [extras]);
   const reveals = view.data?.reveals ?? [];
 
   // Announce identity reveals the bookmark has just moved past (forwards only).
@@ -134,27 +153,38 @@ function Reader({ info }) {
 
       <main className="workspace">
         <section className="map-area" aria-label="Character map">
-          {map && <CharacterMap data={map} selectedId={mode === "explore" && tab === "who" ? selected?.id : null}
+          {drawn && <CharacterMap data={drawn} selectedId={mode === "explore" && tab === "who" ? selected?.id : null}
                                 pair={mode === "explore" && tab === "connect" ? pair : [null, null]}
                                 highlight={mode === "explore" && tab !== "connect" ? [] : highlight}
-                                marks={mode === "explore" && tab !== "connect" && tab !== "who" ? null : marks?.around && !factsOn ? (marks.entities.length ? { ...marks, facts: [] } : null) : marks} onPick={pick} onClear={clear} onMark={openFact} />}
+                                marks={mode === "explore" && tab !== "connect" && tab !== "who" ? null : marks?.around && !factsOn ? (marks.entities.length ? { ...marks, facts: [] } : null) : marks} onPick={pick} onClear={clear} onMark={openFact}>
+            {/* What the map shows: people always; the other kinds, and a selected person's facts, as switches. */}
+            <div className="show" role="group" aria-label="What the map shows">
+              <span className="show-label">Show</span>
+              <span className="kind fixed t-character" title="People are always on the map">
+                <svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><Shape type="character" r={5.5} /></svg>people
+              </span>
+              {KINDS.map(([t, text]) => (
+                <button key={t} type="button" className={`kind t-${t}`} aria-pressed={shown.has(t)} disabled={!counts[t]}
+                        title={!counts[t] ? `No ${text} linked to anyone yet` : shown.has(t) ? `Hide the ${text}` : `Show the ${text} linked to people`}
+                        onClick={() => toggleKind(t)}>
+                  <svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><Shape type={t} r={5.5} /></svg>{text}
+                  {counts[t] > 0 && <span className="count">{counts[t]}</span>}
+                </button>
+              ))}
+              <button type="button" className="kind fact" aria-pressed={factsOn} disabled={!marks?.around}
+                      title={!marks?.around ? "Pick a person to see their facts" : factsOn ? "Hide their facts" : "Show their facts on the map"}
+                      onClick={() => setFactsOn((on) => !on)}>
+                <svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><rect className="gem" x="-4" y="-4" width="8" height="8" transform="rotate(45)" /></svg>facts
+                {marks?.around && marks.facts.length > 0 && <span className="count">{marks.facts.length}</span>}
+              </button>
+            </div>
+          </CharacterMap>}
           <p className="map-caption">
-            {map ? <>{map.nodes.length} characters and {map.edges.length} relationships so far.{" "}
+            {map ? <>{map.nodes.length} characters{drawn.nodes.length > map.nodes.length && <>, {drawn.nodes.length - map.nodes.length} places and things,</>} and {drawn.edges.length} relationships so far.{" "}
               {mode === "explore" && tab === "connect" ? "Click two nodes to connect them." : "Click a node to learn about it."}{" "}
               Drag to move, scroll to zoom.
-              {marks?.around && (factsOn
-                ? <> <button className="link" onClick={() => setFactsOn(false)}>Hide the facts</button></>
-                : <> <button className="link" onClick={() => setFactsOn(true)}>Show their facts on the map</button></>)}
               {highlight.length > 0 && <> <button className="link" onClick={() => light([])}>Show everyone</button></>}</>
               : "Drawing the map…"}
-          </p>
-          <p className="map-legend" aria-label="What the shapes on the map mean">
-            {[["character", "person"], ["place", "place"], ["item", "thing"], ["organisation", "organisation"], ["animal", "animal"]].map(([t, text]) => (
-              <span key={t} className={`t-${t}`}>
-                <svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><Shape type={t} r={5.5} /></svg>{text}
-              </span>
-            ))}
-            <span><svg viewBox="-9 -9 18 18" width="12" height="12" aria-hidden="true"><rect className="gem" x="-4" y="-4" width="8" height="8" transform="rotate(45)" /></svg>fact</span>
           </p>
         </section>
 
