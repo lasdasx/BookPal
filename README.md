@@ -11,6 +11,13 @@ learns it, and **Relate enforces the bookmark inside the query**, not in a promp
 
 **Live demo: https://bookpal.lasdasx.com**  (**Explore the graph** is open to everyone: who-is, connections, recap and search, answered by Relate in your browser. The chat, **Ask BookPal**, asks for an access code that is given in the Devpost submission.)
 
+| Chapter 9: how are Stapleton and Sir Henry connected? | Chapter 15: a new path, through Rodger Baskerville |
+|---|---|
+| ![Connections at chapter 9](docs/connect-ch9.png) | ![Connections at chapter 15](docs/connect-ch15.png) |
+
+*The same question at two bookmarks. Relate checks every hop against the bookmark, so the "son of" link revealed in
+chapter 15 cannot appear at chapter 9. Each step quotes the passage it comes from.*
+
 ---
 
 ## Use case
