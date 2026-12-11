@@ -288,14 +288,15 @@ def added(tmp_path, monkeypatch):
     root = tmp_path / "books"
     root.mkdir()
     book = pipeline.choose(pipeline.add(make_epub(tmp_path / "n.epub", novel_files(), nav=NOVEL_TOC), root=root))
-    monkeypatch.setattr(pipeline, "preflight", lambda calls=True: None)
+    monkeypatch.setattr(pipeline, "preflight", lambda calls=True, backend=None: None)
     return book
 
 
 def test_a_build_runs_every_stage_and_records_where_it_is(added, monkeypatch):
     seen = []
 
-    def stage(book, name, calls, step):
+    def stage(book, name, calls, step, backend):
+        assert backend == "claude"
         seen.append((name, pipeline.read_status(book)["state"]))
         if name == "extract":
             step(2, 3)
@@ -309,7 +310,7 @@ def test_a_build_runs_every_stage_and_records_where_it_is(added, monkeypatch):
 
 
 def test_a_failed_build_says_why_and_resumes(added, monkeypatch):
-    def stage(book, name, calls, step):
+    def stage(book, name, calls, step, backend):
         if name == "verify":
             raise RuntimeError("claude -p failed (1): Claude AI usage limit reached")
 
@@ -336,6 +337,23 @@ def test_a_build_whose_process_died_is_stopped(added):
         pipeline.build(added, log=lambda *_: None)
 
 
+def test_a_build_can_run_on_openrouter(added, monkeypatch):
+    seen = set()
+    monkeypatch.setattr(pipeline, "run_stage", lambda book, name, calls, step, backend: seen.add(backend))
+    pipeline.build(added, log=lambda *_: None, backend="openrouter")
+    assert seen == {"openrouter"}
+
+
+def test_a_build_on_openrouter_needs_a_key(monkeypatch, tmp_path):
+    from bookpal.graph import load
+
+    monkeypatch.setattr(load, "RELATE_BIN", Path(__file__))   # any file that exists
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    assert "OPENROUTER_API_KEY" in pipeline.preflight(backend="openrouter")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    assert pipeline.preflight(backend="openrouter") is None
+
+
 def test_preflight_needs_the_relate_binary(monkeypatch, tmp_path):
     from bookpal.graph import load
 
@@ -351,7 +369,7 @@ def library(tmp_path, monkeypatch):
     root.mkdir()
     started = []
     jobs = serve.Jobs(root)
-    monkeypatch.setattr(jobs, "start", lambda book: (started.append(book.slug),
+    monkeypatch.setattr(jobs, "start", lambda book, backend="claude": (started.append(book.slug),
                                                      pipeline.write_status(book, state="building", stage="split",
                                                                            pid=os.getpid())))
     monkeypatch.setattr(serve.agent, "claude_problem", lambda: None)

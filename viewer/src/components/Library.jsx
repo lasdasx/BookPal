@@ -5,10 +5,12 @@ import { api } from "../client.js";
 const MINUTES_PER_1000_WORDS = 0.55;
 const minutes = (words) => Math.max(1, Math.round((words / 1000) * MINUTES_PER_1000_WORDS));
 const n = (x) => x.toLocaleString("en");
+// What a build runs on: the reader's Claude plan (claude -p), or their OpenRouter key.
+const runsOn = (backend) => (backend === "openrouter" ? "your OpenRouter key (paid per token)" : "your Claude plan");
 
 /** The reader's books: open one, add one from an EPUB or text file, and follow a book being built. */
 export default function Library() {
-  const [lib, setLib] = useState(null);        // {books, building, model, problem}
+  const [lib, setLib] = useState(null);        // {books, building, model, backend, problem}
   const [error, setError] = useState(null);
   const [choosing, setChoosing] = useState(null);  // a book whose sections the reader is confirming
 
@@ -30,7 +32,7 @@ export default function Library() {
   if (!lib) return <Shell><p className="note">Opening your books…</p></Shell>;
 
   if (choosing) {
-    return <Shell><Chooser book={choosing} problem={lib.problem} busy={lib.building}
+    return <Shell><Chooser book={choosing} problem={lib.problem} busy={lib.building} backend={lib.backend}
                            onDone={() => { setChoosing(null); refresh(); }} /></Shell>;
   }
 
@@ -38,13 +40,13 @@ export default function Library() {
     <Shell>
       {lib.problem && <p className="notice problem">{lib.problem} Building a book needs it; books already built open without it.</p>}
       <ul className="books">
-        {lib.books.map((b) => <BookRow key={b.slug} b={b} busy={lib.building} onChange={refresh}
+        {lib.books.map((b) => <BookRow key={b.slug} b={b} busy={lib.building} backend={lib.backend} onChange={refresh}
                                        onChoose={() => api(`/api/books/${b.slug}`).then(setChoosing, alert)} />)}
       </ul>
       {lib.hosted
         ? <p className="note">This public demo has one book. To add your own EPUB, run BookPal on your computer
             (<code>uv run bookpal serve</code>, see the README).</p>
-        : <AddBook onAdded={setChoosing} />}
+        : <AddBook backend={lib.backend} onAdded={setChoosing} />}
     </Shell>
   );
 }
@@ -61,7 +63,7 @@ function Shell({ children }) {
   );
 }
 
-function BookRow({ b, busy, onChange, onChoose }) {
+function BookRow({ b, busy, backend, onChange, onChoose }) {
   const [working, setWorking] = useState(false);
   const act = (path, body) => {
     setWorking(true);
@@ -69,7 +71,7 @@ function BookRow({ b, busy, onChange, onChoose }) {
       .catch((e) => alert(e.message)).finally(() => { setWorking(false); onChange(); });
   };
   const remove = () => {
-    if (confirm(`Remove ${b.title} from your books? Everything BookPal made from it is deleted; building it again would use your Claude plan again.`)) act("remove");
+    if (confirm(`Remove ${b.title} from your books? Everything BookPal made from it is deleted; building it again would use ${runsOn(backend)} again.`)) act("remove");
   };
 
   let status, actions;
@@ -124,7 +126,7 @@ function Progress({ b }) {
   );
 }
 
-function AddBook({ onAdded }) {
+function AddBook({ backend, onAdded }) {
   const [reading, setReading] = useState(null);
   const [error, setError] = useState(null);
   const input = useRef(null);
@@ -148,7 +150,7 @@ function AddBook({ onAdded }) {
     <section className="add-book" aria-label="Add a book">
       <h2>Add a book</h2>
       <p>A DRM-free EPUB, or a plain-text file: from Project Gutenberg, Standard Ebooks, or your own. BookPal reads it
-        chapter by chapter with your Claude plan (Haiku), which takes about half an hour for a short novel. The book
+        chapter by chapter with Haiku on {runsOn(backend)}, which takes about half an hour for a short novel. The book
         and everything made from it stay on this computer.</p>
       <label className="file-pick">
         <input ref={input} type="file" accept=".epub,.txt,application/epub+zip,text/plain" disabled={!!reading}
@@ -161,7 +163,7 @@ function AddBook({ onAdded }) {
 }
 
 /** The sections found in the file: the reader confirms which are the story before anything is spent. */
-function Chooser({ book, problem, busy, onDone }) {
+function Chooser({ book, problem, busy, backend, onDone }) {
   const [story, setStory] = useState(() => new Set(book.sections.filter((s) => s.story).map((s) => s.index)));
   const [title, setTitle] = useState(book.title);
   const [author, setAuthor] = useState(book.author);
@@ -210,8 +212,8 @@ function Chooser({ book, problem, busy, onDone }) {
         ))}
       </ol>
       <div className="chooser-foot">
-        <p>{chosen.length} chapters, {n(words)} words. With Haiku this takes about {minutes(words)} minutes on your
-          Claude plan; you can stop and resume it.</p>
+        <p>{chosen.length} chapters, {n(words)} words. With Haiku this takes about {minutes(words)} minutes
+          on {runsOn(backend)}; you can stop and resume it.</p>
         {problem && <p className="notice problem">{problem}</p>}
         {busy && <p className="notice">Another book is being built. One book is built at a time.</p>}
         {error && <p className="notice problem">{error}</p>}

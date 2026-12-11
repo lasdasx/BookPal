@@ -177,14 +177,15 @@ class Jobs:
                     del self.procs[slug]
             return next(iter(self.procs), None)
 
-    def start(self, book: Book) -> None:
+    def start(self, book: Book, backend: str = "claude") -> None:
+        """Build `book` in a child process, with the same model backend as the chat (claude or openrouter)."""
         busy = self.running()
         if busy:
             raise ValueError("Another book is being built. One book is built at a time: wait for it, or stop it.")
-        if problem := pipeline.preflight():
+        if problem := pipeline.preflight(backend=backend):
             raise ValueError(problem)
         log = open(book.dir / "build.log", "a", encoding="utf-8")  # noqa: SIM115 - the child owns it
-        proc = subprocess.Popen([sys.executable, "-m", "bookpal.cli", "build", book.slug], cwd=REPO_ROOT,
+        proc = subprocess.Popen([sys.executable, "-m", "bookpal.cli", "build", book.slug, "--backend", backend], cwd=REPO_ROOT,
                                 stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         log.close()
         with self.lock:
@@ -283,7 +284,7 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR,
             if path == "/api/books":
                 books = [b for b in all_books(root) if not hosted or b.slug == hosted.slug]
                 return self.send_json(200, {"books": [pipeline.summary(b) for b in books],
-                                            "building": jobs.running(), "model": model, "hosted": bool(hosted),
+                                            "building": jobs.running(), "model": model, "backend": backend, "hosted": bool(hosted),
                                             "problem": agent.backend_problem(backend)})
             if m := re.fullmatch(r"/api/books/([^/]+)", path):
                 book = find(m.group(1))
@@ -375,7 +376,7 @@ def make_handler(model: str, graphs: Graphs, jobs: Jobs, root: Path = BOOKS_DIR,
                 raise ValueError("this book has no text to build from")
             if pipeline.read_status(book).get("state") == "building":
                 raise ValueError("this book is already being built")
-            jobs.start(book)
+            jobs.start(book, backend)
             self.send_json(200, pipeline.summary(book))
 
         def stop(self, book: Book):

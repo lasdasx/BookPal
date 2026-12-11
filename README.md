@@ -239,9 +239,9 @@ wrong, the chat is wrong in the same place, and shows the passage it relied on s
 
 - [`uv`](https://docs.astral.sh/uv/) (it installs Python 3.11 or later and the dependencies, including `relate-db` from PyPI)
 - Node.js 20 or later, once, to build the browser viewer
-- For the **chat only**, one of:
-  - [Claude Code](https://claude.com/claude-code), signed in (`claude auth login`). The chat runs `claude -p` on your own plan. This is the default.
-  - or an OpenRouter key: `export OPENROUTER_API_KEY=...` and `export BOOKPAL_BACKEND=openrouter` (the model is Claude on OpenRouter).
+- For the **chat and for adding books** (Explore and the terminal `ask` commands need neither), one of:
+  - [Claude Code](https://claude.com/claude-code), signed in (`claude auth login`). BookPal runs `claude -p` on your own plan. This is the default.
+  - or an OpenRouter key: `export OPENROUTER_API_KEY=...` and `export BOOKPAL_BACKEND=openrouter` (the model is Claude on OpenRouter, paid per token).
 
 ```sh
 git clone https://github.com/lasdasx/BookPal.git
@@ -267,13 +267,15 @@ Other commands:
 ```sh
 uv run bookpal chat hound "who is Barrymore?" --chapter 9     # the agent, in the terminal
 uv run bookpal add mybook.epub                                # your own book (DRM-free EPUB or .txt): confirm the chapters, then it builds
+uv run bookpal add mybook.epub --backend openrouter           # the same, built with Claude on OpenRouter
 uv run bookpal books                                          # the books there are, and where each build is
 uv run pytest                                                 # Python tests
 (cd viewer && npm install && npm test)                        # the browser code, checked against the Python answers
 ```
 
 Adding your own book calls the model for every chapter (Haiku by default, once to extract and once to verify), and
-`bookpal add` prints an estimate of the time before it starts. A book you add is *not* reviewed by us: its graph will have errors like the Hound's.
+`bookpal add` prints an estimate of the time before it starts. On OpenRouter you pay per token: with Haiku, a
+25,000-word book came to about $0.16 at API prices, and Sonnet (`--model sonnet`) costs about 15 times as much. A book you add is *not* reviewed by us: its graph will have errors like the Hound's.
 
 ## Where the data lives
 

@@ -1,4 +1,5 @@
-"""Stage 4: extract the knowledge graph chapter by chapter with `claude -p` (uses the Claude subscription).
+"""Stage 4: extract the knowledge graph chapter by chapter with `claude -p` (uses the Claude subscription), or with
+Claude on OpenRouter (an API key, paid per token).
 
 For chapter N the model sees only chapter N's passages and the registry built from chapters 1..N-1.
 The output schema lists only chapter N's passage ids, so every citation lands inside the chapter.
@@ -198,11 +199,32 @@ def call_claude(model: str, system: str, schema: dict, user: str, effort: str | 
     }
 
 
+# A chapter's answer runs to about 12,000 tokens (Hound, Haiku); give it room, and time to write it.
+OPENROUTER_MAX_TOKENS = 32000
+OPENROUTER_TIMEOUT = 900
+
+
+def call_model(backend: str, model: str, system: str, schema: dict, user: str, effort: str | None) -> dict:
+    """{output, stats} from `claude -p` on the reader's plan, or from Claude on OpenRouter (which has no effort
+    setting, so `effort` is not sent there)."""
+    if backend == "openrouter":
+        from bookpal import openrouter
+        return openrouter.complete_json(model, system, schema, user, max_tokens=OPENROUTER_MAX_TOKENS,
+                                        timeout=OPENROUTER_TIMEOUT)
+    return call_claude(model, system, schema, user, effort)
+
+
+def cost_note(stats: dict) -> str:
+    """' (~$0.006)': the API price of the call (what claude -p reports, or what OpenRouter charged), or ''."""
+    usd = stats.get("equivalent_api_usd")
+    return "" if usd is None else f" (~${usd:.3f})"
+
+
 def run(book: Book, model: str, chapters: list[int], effort: str | None = None, force: bool = False,
-        progress=None, calls: bool = True) -> dict:
+        progress=None, calls: bool = True, backend: str = "claude") -> dict:
     """Extract `chapters` (every chapter before the last one asked for needs an up-to-date result, since it feeds
     the registry). progress(chapter, last) is called before each chapter; calls=False raises instead of calling
-    the model."""
+    the model. `backend`: claude (claude -p) or openrouter. A saved chapter is reused whichever backend made it."""
     data = json.loads(book.passages_path.read_text(encoding="utf-8"))
     order = {p["id"]: p["order"] for p in data["passages"]}
     system = PROMPT_PATH.read_text(encoding="utf-8")
@@ -235,12 +257,12 @@ def run(book: Book, model: str, chapters: list[int], effort: str | None = None, 
             print(f"ch {ch['n']:>2}: calling {model} ({len(passages)} passages, prompt ~{len(user) // 4:,} tokens)…",
                   flush=True)
             result = {"chapter": ch["n"], "model": model, "effort": effort, "input_sha256": key,
-                      **call_claude(model, system, schema, user, effort)}
+                      **call_model(backend, model, system, schema, user, effort)}
             path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             s = result["stats"]
             o = result["output"]
-            print(f"       {s['seconds']}s, in {s['input_tokens'] + s['cache_creation_input_tokens'] + s['cache_read_input_tokens']:,}"
-                  f" / out {s['output_tokens']:,} tokens (~${s['equivalent_api_usd']:.3f} API-equivalent); "
+            tokens_in = s["input_tokens"] + s.get("cache_creation_input_tokens", 0) + s.get("cache_read_input_tokens", 0)
+            print(f"       {s['seconds']}s, in {tokens_in:,} / out {s['output_tokens']:,} tokens{cost_note(s)}; "
                   f"{len(o['new_entities'])} entities, {len(o['relationships'])} relationships, {len(o['facts'])} facts")
         reg = merge(reg, result["output"], ch["n"], order)
 

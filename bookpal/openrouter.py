@@ -35,7 +35,7 @@ def model_id(model: str) -> str:
 def problem() -> str | None:
     """Why OpenRouter cannot be used here, in words for the reader, or None if a key is set."""
     if not os.environ.get("OPENROUTER_API_KEY"):
-        return "The chat needs an OpenRouter API key: set OPENROUTER_API_KEY (https://openrouter.ai/keys)."
+        return "BookPal on OpenRouter needs an API key: set OPENROUTER_API_KEY (https://openrouter.ai/keys)."
     return None
 
 
@@ -123,18 +123,32 @@ def complete(model: str, system: str, user: str, max_tokens: int = 4000) -> dict
     return {"text": text.strip(), "stats": stats_from(model, usage, time.time() - t)}
 
 
-def complete_json(model: str, system: str, schema: dict, user: str, max_tokens: int = 4000) -> dict:
-    """An answer in `schema`: {output, stats}, like extract.call_claude, through one forced tool call."""
+ANSWER_WITH_TOOL = "\n\nGive your whole answer by calling the `answer` tool once, and write nothing else."
+
+
+def complete_json(model: str, system: str, schema: dict, user: str, max_tokens: int = 4000,
+                  timeout: int = 120) -> dict:
+    """An answer in `schema`: {output, stats}, like extract.call_claude, through one tool call. The call is forced
+    where the model allows it; the newest Claude models refuse a forced tool choice (HTTP 400), so then it is asked
+    again with the choice left to the model and the prompt telling it to use the tool."""
     t = time.time()
     tool = {"type": "function", "function": {"name": "answer", "description": "Give your answer in this form.",
                                              "parameters": schema}}
-    try:
-        with request({"model": model_id(model), "messages": [system_message(system), {"role": "user", "content": user}],
-                      "tools": [tool], "tool_choice": {"type": "function", "function": {"name": "answer"}},
-                      "max_tokens": max_tokens}) as res:
-            data = json.load(res)
-    except Exception as e:  # noqa: BLE001
-        raise RuntimeError(friendly_error(e)) from e
+    forced = {"type": "function", "function": {"name": "answer"}}
+    data = None
+    for choice in (forced, "auto"):
+        prompt = system if choice is forced else system + ANSWER_WITH_TOOL
+        try:
+            with request({"model": model_id(model), "messages": [system_message(prompt), {"role": "user", "content": user}],
+                          "tools": [tool], "tool_choice": choice, "max_tokens": max_tokens}, timeout=timeout) as res:
+                data = json.load(res)
+            break
+        except urllib.error.HTTPError as e:
+            if choice is forced and e.code == 400:
+                continue
+            raise RuntimeError(friendly_error(e)) from e
+        except Exception as e:  # noqa: BLE001
+            raise RuntimeError(friendly_error(e)) from e
     calls = ((data.get("choices") or [{}])[0].get("message") or {}).get("tool_calls") or []
     for c in calls:
         try:

@@ -175,9 +175,9 @@ def estimate_minutes(words: int) -> int:
 
 # ---------------------------------------------------------------- build
 
-def preflight(calls: bool = True) -> str | None:
+def preflight(calls: bool = True, backend: str | None = None) -> str | None:
     """Why a build cannot run here, or None. Checked before any work, so nothing is spent on a build that
-    cannot finish."""
+    cannot finish. `backend`: claude (claude -p) or openrouter (default: BOOKPAL_BACKEND)."""
     from bookpal import agent
     from bookpal.graph.load import RELATE_BIN
 
@@ -185,17 +185,21 @@ def preflight(calls: bool = True) -> str | None:
         return (f"{RELATE_BIN} is missing: the last stage needs the relate v1.5.0 binary there "
                 "(see spikes/RESULTS.md).")
     if calls:
-        return agent.claude_problem()
+        return agent.backend_problem(backend)
     return None
 
 
-def build(book: Book, calls: bool = True, log=print) -> None:
+def build(book: Book, calls: bool = True, log=print, backend: str | None = None) -> None:
     """Run every stage that is not done yet. `calls=False` refuses to call the model: every chapter must already
-    have a saved result (a check that a rebuild costs nothing)."""
+    have a saved result (a check that a rebuild costs nothing). `backend`: claude (claude -p on the reader's plan)
+    or openrouter (default: BOOKPAL_BACKEND)."""
+    from bookpal import agent
+
+    backend = backend or agent.default_backend()
     if not book.source_path.exists():
         raise SystemExit(f"books/{book.slug}/source.txt is missing: choose the book's sections first "
                          f"(`bookpal add` does this)")
-    if problem := preflight(calls):
+    if problem := preflight(calls, backend):
         write_status(book, state="failed", error=problem)
         raise SystemExit(problem)
     status = read_status(book)
@@ -214,7 +218,7 @@ def build(book: Book, calls: bool = True, log=print) -> None:
         for stage in STAGES:
             at(stage)
             log(f"== {STAGE_LABELS[stage]} ({stage})")
-            run_stage(book, stage, calls, lambda step, steps, s=stage: at(s, step, steps))
+            run_stage(book, stage, calls, lambda step, steps, s=stage: at(s, step, steps), backend)
     except BaseException as e:  # noqa: BLE001 - recorded for the library page, then raised again
         message = "Stopped." if isinstance(e, KeyboardInterrupt) else friendly(e)
         write_status(book, state="failed", stage=stage, error=message)
@@ -227,12 +231,12 @@ def friendly(e: BaseException) -> str:
     from bookpal import agent
 
     text = str(e) or type(e).__name__
-    if "claude -p failed" in text or "no structured output" in text:
+    if "claude -p failed" in text or "no structured output:" in text:   # claude -p's own errors (OpenRouter's are already in words)
         return agent.friendly_error(text)
     return text[:500]
 
 
-def run_stage(book: Book, stage: str, calls: bool, step) -> None:
+def run_stage(book: Book, stage: str, calls: bool, step, backend: str = "claude") -> None:
     from bookpal.extract import extract, verify
     from bookpal.graph import load
     from bookpal.ingest import embed, split
@@ -247,9 +251,9 @@ def run_stage(book: Book, stage: str, calls: bool, step) -> None:
             embed.run(book)
     elif stage == "extract":
         n = len(json.loads(book.passages_path.read_text(encoding="utf-8"))["chapters"])
-        extract.run(book, book.extract_model, list(range(1, n + 1)), progress=step, calls=calls)
+        extract.run(book, book.extract_model, list(range(1, n + 1)), progress=step, calls=calls, backend=backend)
     elif stage == "verify":
-        verify.run(book, book.run_name, model=book.verify_model, progress=step, calls=calls)
+        verify.run(book, book.run_name, model=book.verify_model, progress=step, calls=calls, backend=backend)
     elif stage == "load":
         load.run(book, book.run_name)
 

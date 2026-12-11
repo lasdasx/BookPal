@@ -52,8 +52,11 @@ def served(monkeypatch):
         it = iter(responses)
 
         def fake(body, stream=False, timeout=120):
-            sent.append(body)
-            return next(it)
+            sent.append({**body, "_timeout": timeout})
+            reply = next(it)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
         monkeypatch.setattr(openrouter, "request", fake)
         return sent
     return install
@@ -112,6 +115,41 @@ def test_complete_and_complete_json(served):
     assert openrouter.complete_json("sonnet", "sys", schema, "user")["output"] == {"ok": True}
     assert sent[1]["tool_choice"] == {"type": "function", "function": {"name": "answer"}}
     assert sent[1]["tools"][0]["function"]["parameters"] == schema
+
+
+def http_error(code, message=""):
+    return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(json.dumps({"error": {"message": message}}).encode()))
+
+
+def answer(args):
+    return Response(json.dumps({"choices": [{"message": {"tool_calls": [{"function": {"arguments": args}}]}}],
+                                "usage": USAGE}).encode())
+
+
+def test_a_model_that_refuses_a_forced_tool_is_asked_again_without_forcing(served):
+    sent = served([http_error(400, "tool_choice: type tool is not supported for this model"), answer('{"ok": true}')])
+    out = openrouter.complete_json("sonnet", "sys", {"type": "object"}, "user")
+    assert out["output"] == {"ok": True}
+    assert sent[0]["tool_choice"] == {"type": "function", "function": {"name": "answer"}}
+    assert sent[1]["tool_choice"] == "auto"
+    assert "`answer` tool" in sent[1]["messages"][0]["content"][0]["text"]
+
+
+def test_other_failures_are_not_retried_without_forcing(served):
+    sent = served([http_error(402)])
+    with pytest.raises(RuntimeError, match="credit"):
+        openrouter.complete_json("sonnet", "sys", {"type": "object"}, "user")
+    assert len(sent) == 1
+
+
+def test_extraction_can_run_on_openrouter(served):
+    from bookpal.extract import extract
+
+    sent = served([answer('{"facts": []}')])
+    out = extract.call_model("openrouter", "haiku", "sys", {"type": "object"}, "chapter", effort="low")
+    assert out["output"] == {"facts": []} and extract.cost_note(out["stats"]) == " (~$0.000)"
+    assert sent[0]["model"] == "anthropic/claude-haiku-5.5"
+    assert sent[0]["max_tokens"] == extract.OPENROUTER_MAX_TOKENS and sent[0]["_timeout"] == extract.OPENROUTER_TIMEOUT
 
 
 def test_errors_are_put_in_words():

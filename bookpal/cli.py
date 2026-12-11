@@ -58,12 +58,19 @@ def cmd_add(args: argparse.Namespace) -> None:
         raise SystemExit(f"{e}. Fix it with `bookpal choose {book.slug} --sections …`.") from None
     chosen = [r for r in pipeline.section_rows(book) if r["story"]]
     words = sum(r["words"] for r in chosen)
+    where = "on OpenRouter (paid per token)" if backend_of(args) == "openrouter" else "on your Claude plan"
     print(f"\n{len(chosen)} chapters, {words:,} words. Building with {book.extract_model}: about "
-          f"{pipeline.estimate_minutes(words)} minutes on your Claude plan.")
+          f"{pipeline.estimate_minutes(words)} minutes {where}.")
     if args.no_build:
         print(f"Start it with `bookpal build {book.slug}`.")
         return
-    build(book, calls=True)
+    build(book, calls=True, backend=backend_of(args))
+
+
+def backend_of(args: argparse.Namespace) -> str:
+    from bookpal import agent
+
+    return args.backend or agent.default_backend()
 
 
 def print_sections(rows: list[dict]) -> None:
@@ -72,11 +79,11 @@ def print_sections(rows: list[dict]) -> None:
         print(f"  {r['index']:>3} {'✓' if r['story'] else ' '} {r['words']:>7,} words  {r['title'][:60]}{why}")
 
 
-def build(book, calls: bool) -> None:
+def build(book, calls: bool, backend: str | None = None) -> None:
     from bookpal import pipeline
 
     try:
-        pipeline.build(book, calls=calls)
+        pipeline.build(book, calls=calls, backend=backend)
     except KeyboardInterrupt:
         raise SystemExit(f"\nStopped. `bookpal build {book.slug}` picks up where it left off.") from None
     except RuntimeError as e:
@@ -103,7 +110,7 @@ def cmd_build(args: argparse.Namespace) -> None:
     book = get_book(args.book)
     if book.sections_path.exists() and not book.source_path.exists():
         pipeline.choose(book)
-    build(book, calls=not args.no_calls)
+    build(book, calls=not args.no_calls, backend=backend_of(args))
 
 
 def cmd_books(args: argparse.Namespace) -> None:
@@ -293,12 +300,16 @@ def cmd_mcp(args: argparse.Namespace) -> None:
     mcp_server.run(get_book(args.book), chapter=args.chapter, passage=args.passage)
 
 
+BUILD_BACKEND_HELP = ("claude: build with claude -p on your Claude plan (default, or BOOKPAL_BACKEND); "
+                      "openrouter: build with Claude on OpenRouter, paid per token (OPENROUTER_API_KEY)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bookpal")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("add", help="add your own book (a DRM-free EPUB or .txt) and build it with Haiku "
-                       "(uses your Claude plan)")
+                       "(on your Claude plan, or on OpenRouter with --backend openrouter)")
     p.add_argument("file")
     p.add_argument("--title", help="the book's title (default: from the file)")
     p.add_argument("--author", help="the author (default: from the file)")
@@ -307,6 +318,7 @@ def main() -> None:
     p.add_argument("--yes", action="store_true", help="use the sections marked ✓ without asking")
     p.add_argument("--model", default="haiku", help="model for extraction and checking (default: haiku)")
     p.add_argument("--no-build", action="store_true", help="only import; build later with `bookpal build`")
+    p.add_argument("--backend", choices=["claude", "openrouter"], default=None, help=BUILD_BACKEND_HELP)
     p.set_defaults(func=cmd_add)
 
     p = sub.add_parser("choose", help="show an added book's sections, or change which are the story")
@@ -318,6 +330,7 @@ def main() -> None:
     p.add_argument("book")
     p.add_argument("--no-calls", action="store_true", help="never call the model: fail if any chapter has no "
                    "saved result (checks that a rebuild costs nothing)")
+    p.add_argument("--backend", choices=["claude", "openrouter"], default=None, help=BUILD_BACKEND_HELP)
     p.set_defaults(func=cmd_build)
 
     p = sub.add_parser("books", help="list the books and where each one's build is")

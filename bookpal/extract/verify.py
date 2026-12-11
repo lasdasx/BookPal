@@ -15,7 +15,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from bookpal.books import Book
-from bookpal.extract.extract import FACT_KINDS, call_claude
+from bookpal.extract.extract import FACT_KINDS, call_model, cost_note
 
 PROMPT_PATH = Path(__file__).with_name("verify_prompt.md")
 VERDICTS = ["supported", "corrected", "unsupported"]
@@ -139,10 +139,10 @@ def apply(reg: dict, verdicts: dict[str, dict], order: dict[str, int]) -> tuple[
 
 
 def run(book: Book, run_name: str, force: bool = False, model: str | None = None,
-        chapters: list[int] | None = None, progress=None, calls: bool = True) -> dict | None:
+        chapters: list[int] | None = None, progress=None, calls: bool = True, backend: str = "claude") -> dict | None:
     """Verify with `model` (default: the extraction model). With `chapters`, verify only those and report,
     without writing the verified registry. progress(chapter, last) is called before each chapter; calls=False
-    raises instead of calling the model."""
+    raises instead of calling the model. `backend`: claude (claude -p) or openrouter."""
     run_dir = book.dir / "extracted" / run_name
     reg = json.loads((run_dir / "registry.json").read_text())
     data = json.loads(book.passages_path.read_text())
@@ -182,11 +182,11 @@ def run(book: Book, run_name: str, force: bool = False, model: str | None = None
         else:
             print(f"verify ch {ch['n']:>2}: {len(items)} items, calling {model}…", flush=True)
             result = {"chapter": ch["n"], "model": model, "input_sha256": key,
-                      **call_claude(model, system, schema, user, effort=None)}
+                      **call_model(backend, model, system, schema, user, effort=None)}
             path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
             s = result["stats"]
             tally = {k: sum(v["verdict"] == k for v in result["output"]["verdicts"]) for k in VERDICTS}
-            print(f"       {s['seconds']}s, out {s['output_tokens']:,} tokens (~${s['equivalent_api_usd']:.3f}); {tally}")
+            print(f"       {s['seconds']}s, out {s['output_tokens']:,} tokens{cost_note(s)}; {tally}")
         for v in result["output"]["verdicts"]:
             verdicts[v["id"]] = v
 
