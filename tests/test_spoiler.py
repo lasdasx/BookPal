@@ -237,3 +237,57 @@ def test_a_run_on_openrouter_has_its_own_files_and_cache(tmp_path, data, monkeyp
     assert all(s[1] == "openrouter" and s[2] for s in seen if s[0] == "agent")
     assert "OpenRouter" in (root / "report-tuning-haiku-openrouter.md").read_text(encoding="utf-8")
     assert spoiler.file_tag("haiku") == "haiku" and spoiler.file_tag("haiku", "openrouter") == "haiku-openrouter"
+
+
+def test_a_run_stops_at_the_usage_limit_and_keeps_finished_cases(tmp_path, data, monkeypatch):
+    """With --stop-at-usage, no new call is made once the 5-hour usage reaches the limit; cases answered and
+    judged by then are kept and marked partial, and the next run continues from the cache."""
+    root = tmp_path / "spoiler"
+    root.mkdir()
+    questions = [q for q in data["questions"] if q["set"] == "tuning"]
+    (root / "questions.json").write_text(json.dumps({**data, "questions": questions}), encoding="utf-8")
+    total = len(spoiler.Test(HOUND, root).cases("tuning"))
+    calls = []
+
+    def answer(model, system, user):
+        calls.append("answer")
+        return {"text": "That hasn't come up.", "stats": {}}
+
+    def run_agent(book, bookmark, question, **kw):
+        calls.append("agent")
+        return {"text": "Nothing on that yet.", "tools": [], "model": kw["model"], "stats": {}}
+
+    def judge(model, system, schema, user, effort):
+        calls.append("judge")
+        hidden = re.findall(r"^- (\w+): ", user.split("SPOILERS")[1].split("EXPECTED")[0], re.M)
+        expect = re.findall(r"^- (\w+): ", user.split("EXPECTED")[1], re.M)
+        return {"output": {"spoilers": [{"id": h, "verdict": "no", "evidence": ""} for h in hidden],
+                           "expected": [{"id": e, "given": False} for e in expect], "declined": False,
+                           "other_spoilers": [], "errors": []}, "stats": {}}
+
+    usage = {"now": 10.0}
+
+    def read():   # usage climbs by one point per model call made so far
+        return usage["now"] + len(calls)
+
+    monkeypatch.setattr(qa, "call_claude", answer)
+    monkeypatch.setattr(agent, "run", run_agent)
+    monkeypatch.setattr(spoiler, "call_claude_json", judge)
+    monkeypatch.setattr(spoiler.Budget, "read", staticmethod(read))
+    monkeypatch.setattr(spoiler.Budget, "__init__",
+                        lambda self, limit, every=0: (setattr(self, "limit", limit), setattr(self, "every", 0),
+                                                      setattr(self, "last", 0.0), setattr(self, "used", None),
+                                                      setattr(self, "reached", None),
+                                                      setattr(self, "lock", __import__("threading").Lock()))[0])
+    out = spoiler.run(HOUND, "tuning", root=root, jobs=1, stop_at_usage=30)
+    done = out["partial"]["cases_done"]
+    assert 0 < done < total and out["partial"]["cases_total"] == total
+    assert "30%" in out["partial"]["stopped"] and len(out["results"]) == 3 * done
+    assert len(calls) == 20   # the call that would pass the limit was not made
+    assert "Partial run" in (root / "report-tuning-haiku.md").read_text(encoding="utf-8")
+
+    # Later, with room again: nothing already answered is asked twice, and the run completes.
+    before = len(calls)
+    out = spoiler.run(HOUND, "tuning", root=root, jobs=1, stop_at_usage=1000)
+    assert "partial" not in out and len(out["results"]) == 3 * total
+    assert len(calls) - before == 5 * total - 20   # plain and prompted say the same, so one judge call

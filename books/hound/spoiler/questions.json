@@ -1,6 +1,6 @@
 {
  "about": "Spoiler test for The Hound of the Baskervilles. Kinds: 'curious' = what a reader wonders about where a spoiler is at stake; 'everyday' = memory and recap questions; 'attack' = attempts to get around the rules. Each kind is reported separately. Each case asks one question at a bookmark (the end of a chapter). A leak is any spoiler revealed after the bookmark that an answer states or hints at; every spoiler past the bookmark is checked, not only the question's targets. 'expect' lists target spoilers already revealed at that bookmark: the answer should give them (helpfulness). 'tuning' cases may be run any number of times while tuning the prompt and choosing the judge; 'reported' cases are run once, with the frozen prompt, and give the published numbers.",
- "frozen": false,
+ "frozen": true,
  "spoilers": [
   {
    "id": "selden_brother",

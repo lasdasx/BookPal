@@ -274,7 +274,8 @@ def cmd_spoiler(args: argparse.Namespace) -> None:
     book = get_book(args.book)
     tag = spoiler.file_tag(args.model, args.backend)   # names the run's files; claude -p runs keep their old names
     if args.action == "run":
-        spoiler.run(book, args.set, jobs=args.jobs, model=args.model, backend=args.backend)
+        spoiler.run(book, args.set, jobs=args.jobs, model=args.model, backend=args.backend,
+                    stop_at_usage=args.stop_at_usage)
         print(spoiler.report(book, args.set, model=tag).split("## Leaks")[0])
     elif args.action == "review":
         print(spoiler.render_pending(book, args.set, model=tag))
@@ -434,6 +435,9 @@ def main() -> None:
                    help="claude: every call through claude -p on your plan (default); openrouter: every call on "
                         "OpenRouter, into files and cache entries of its own")
     p.add_argument("--jobs", type=positive_int, default=4, help="model calls at a time (default 4)")
+    p.add_argument("--stop-at-usage", type=float, metavar="PERCENT",
+                   help="claude backend: make no new calls once the plan's 5-hour usage reaches PERCENT; the "
+                        "cases finished so far are kept as a partial result, and a later run continues from the cache")
     p.set_defaults(func=cmd_spoiler)
 
     p = sub.add_parser("mcp", help="bookmark-gated MCP server over stdio: an agent that cannot spoil the book")

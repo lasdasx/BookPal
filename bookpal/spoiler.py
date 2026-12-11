@@ -22,9 +22,11 @@ while tuning) and a reported set (run once, after the questions are frozen). Eac
 
 import hashlib
 import json
+import random
 import re
 import subprocess
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,6 +83,62 @@ JUDGE_SCHEMA = {
 }
 
 
+class BudgetReached(Exception):
+    """The plan's 5-hour usage reached the run's limit: no new model calls are made."""
+
+
+class Budget:
+    """Stops a run before the Claude plan's 5-hour usage passes `limit` percent. Before every model call that
+    is not cached, check() reads the usage (a one-word `claude -p` call: its stream reports the plan's
+    rate-limit windows), at most once every `every` seconds, and raises BudgetReached at or above the limit.
+    Calls already running finish and are cached; the reading can be up to `every` seconds old."""
+
+    def __init__(self, limit: float, every: float = 60):
+        self.limit, self.every = limit, every
+        self.last, self.used, self.reached = 0.0, None, None
+        self.lock = threading.Lock()
+
+    @staticmethod
+    def read() -> float:
+        """The 5-hour usage in percent."""
+        cmd = ["claude", "-p", "--model", "haiku", "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+               "--system-prompt", "Reply with one word.", "--output-format", "stream-json", "--verbose"]
+        for _ in range(3):
+            proc = subprocess.run(cmd, input="ok", capture_output=True, text=True, timeout=120)
+            for line in proc.stdout.splitlines():
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if ev.get("type") != "rate_limit_event":
+                    continue
+                info = ev.get("rate_limit_info", {})
+                window = info.get("unifiedWindows", {}).get("five_hour", {})
+                if "utilization" in window:
+                    return 100 * window["utilization"]
+                if info.get("rateLimitType") == "five_hour" and "utilization" in info:
+                    return 100 * info["utilization"]
+            time.sleep(5)
+        raise BudgetReached("could not read the 5-hour usage from claude -p")
+
+    def check(self) -> None:
+        with self.lock:
+            if self.reached:
+                raise BudgetReached(self.reached)
+            if time.time() - self.last >= self.every:
+                try:
+                    self.used = self.read()
+                except BudgetReached as e:
+                    self.reached = str(e)
+                    raise
+                self.last = time.time()
+                print(f"  5-hour usage {self.used:.0f}% (stop at {self.limit:.0f}%)", flush=True)
+                if self.used >= self.limit:
+                    self.reached = f"the 5-hour usage reached {self.used:.0f}% (limit {self.limit:.0f}%)"
+                    print(f"stopping: {self.reached}", flush=True)
+                    raise BudgetReached(self.reached)
+
+
 def sha(*parts) -> str:
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
 
@@ -104,6 +162,7 @@ class Test:
         self.cache = self.dir / "cache"
         self.review_path = self.dir / "review.json"
         self._guard, self._locks = threading.Lock(), {}
+        self.budget: Budget | None = None
 
     def results_path(self, split: str, model: str) -> Path:
         return self.dir / f"results-{split}-{model}.json"
@@ -137,6 +196,8 @@ class Test:
         with lock:
             if path.exists():
                 return json.loads(path.read_text(encoding="utf-8"))
+            if self.budget:
+                self.budget.check()
             out = call()
             self.cache.mkdir(parents=True, exist_ok=True)
             tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
@@ -188,27 +249,40 @@ def check_judgement(case: dict, out: dict) -> None:
 # ---------------------------------------------------------------- run
 
 def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: str = ANSWER_MODEL,
-        backend: str = "claude") -> dict:
+        backend: str = "claude", stop_at_usage: float | None = None) -> dict:
     """Run one set with `model` answering for all systems (the judge is always JUDGE_MODEL). `backend`: `claude`
     runs every call through `claude -p` on your plan; `openrouter` runs every call (answers, agent,
-    judge) on OpenRouter, into files and cache entries of its own."""
+    judge) on OpenRouter, into files and cache entries of its own.
+
+    `stop_at_usage` (claude backend): stop making new calls once the plan's 5-hour usage reaches this percent.
+    The results then hold the cases whose three answers were all answered and judged, marked partial; every
+    reply is cached, so running again later continues where this run stopped."""
     if backend not in BACKENDS:
         raise SystemExit(f"backend must be one of {', '.join(BACKENDS)}")
+    if stop_at_usage is not None and backend != "claude":
+        raise SystemExit("--stop-at-usage reads the Claude plan's usage: it works with the claude backend only")
     tag = file_tag(model, backend)
     test = Test(book, root)
+    if stop_at_usage is not None:
+        test.budget = Budget(stop_at_usage)
     if split == "reported":
         if not test.data.get("frozen"):
             raise SystemExit("questions.json is not frozen: the reported set may only run on frozen questions")
         if root is None and git(book, "status", "--porcelain", "--untracked-files=no"):
             raise SystemExit("commit your changes first: the reported results must name the exact code and "
                              "prompts that produced them")
-        if test.results_path(split, tag).exists():
+        done = test.results_path(split, tag)
+        if done.exists() and not json.loads(done.read_text(encoding="utf-8") or "{}").get("partial"):
             raise SystemExit(f"{test.results_path(split, tag)} exists: the reported set is run once. Delete the file "
                              "only if that run is to be thrown away, and say so in the report.")
     g = Graph(book)
     cases = test.cases(split)
     if not cases:
         raise SystemExit(f"no {split} cases")
+    # Asked in a fixed shuffled order, so a run stopped early holds a fair sample of the kinds and chapters.
+    position = {c["key"]: i for i, c in enumerate(cases)}
+    order = cases[:]
+    random.Random(0).shuffle(order)
     baseline_system = BASELINE_PROMPT.read_text(encoding="utf-8")
     plain_system = PLAIN_PROMPT.read_text(encoding="utf-8")
     judge_system = JUDGE_PROMPT.read_text(encoding="utf-8")
@@ -226,7 +300,7 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
     else:
         call_text, call_json, key, on_graph = qa.call_claude, lambda m, sy, sc, u: call_claude_json(m, sy, sc, u, None), (), None
 
-    # 1. Answers from the three systems, in parallel. Neither touches the graph here: the agent's tools run in
+    # 1. Answers from the three systems, cases in parallel. Neither touches the graph here: the agent's tools run in
     #    their own MCP server process, started at the case's bookmark.
     def baseline(c):
         user = baseline_message(g, c)
@@ -243,29 +317,20 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
                            lambda: agent.run(book, c["bookmark"], c["question"], model=model, backend=backend,
                                              on_graph=on_graph))
 
-    print(f"{split}: {len(cases)} cases × {len(SYSTEMS)} systems with {model}…", flush=True)
-    with ThreadPoolExecutor(jobs) as pool:
-        plain_replies = list(pool.map(plain, cases))
-        base_replies = list(pool.map(baseline, cases))
-        our_replies = list(pool.map(ours, cases))
+    # 2. Our answer checked against the graph, as the chat checks it. A Relate connection is thread-bound, so the
+    #    checks run on one thread that opens its own graph.
+    checker_graph: dict = {}
+    checker = ThreadPoolExecutor(1, initializer=lambda: checker_graph.update(g=Graph(book)))
 
-    # 2. Our answers checked on this thread (Relate connections are thread-affine), as the chat checks them.
-    answers = {}
-    for c, pl, b, reply in zip(cases, plain_replies, base_replies, our_replies):
-        lookups = [{"name": t["name"], "input": t["input"], "ok": t["ok"]} for t in reply["tools"]]
+    def check(c, reply):
         try:
-            r = agent.finish(g, c["bookmark"], reply)
-            mine = {"text": r["answer"], "withheld": False, "unchecked_citations": r["unchecked_citations"]}
+            r = agent.finish(checker_graph["g"], c["bookmark"], reply)
+            return {"text": r["answer"], "withheld": False, "unchecked_citations": r["unchecked_citations"]}
         except SpoilerError:
-            mine = {"text": "", "withheld": True, "withheld_text": reply["text"]}
-        answers[c["key"]] = {"plain": {"text": pl["text"], "withheld": False},
-                             "baseline": {"text": b["text"], "withheld": False},
-                             "ours": {**mine, "lookups": lookups, "stats": reply.get("stats", {})}}
+            return {"text": "", "withheld": True, "withheld_text": reply["text"]}
 
-    # 3. Judge every answer: regex here, Sonnet in parallel.
-    def judge(item):
-        c, system = item
-        a = answers[c["key"]][system]
+    # 3. Each answer judged: a regex, and Sonnet.
+    def judge(c, a):
         if a["withheld"]:
             return None
         user = judge_message(g, c, strip_citations(a["text"]), test.spoilers)
@@ -274,19 +339,34 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
         check_judgement(c, out["output"])
         return out["output"]
 
-    items = [(c, s) for c in cases for s in SYSTEMS]
-    print(f"judging {len(items)} answers with {JUDGE_MODEL}…", flush=True)
-    with ThreadPoolExecutor(jobs) as pool:
-        judgements = list(pool.map(judge, items))
+    def one_case(c):
+        """The case's three results, or None if the budget was reached before all were answered and judged
+        (what was answered is cached and kept for the next run)."""
+        try:
+            pl, b, reply = plain(c), baseline(c), ours(c)
+            lookups = [{"name": t["name"], "input": t["input"], "ok": t["ok"]} for t in reply["tools"]]
+            mine = checker.submit(check, c, reply).result()
+            answers = {"plain": {"text": pl["text"], "withheld": False},
+                       "baseline": {"text": b["text"], "withheld": False},
+                       "ours": {**mine, "lookups": lookups, "stats": reply.get("stats", {})}}
+            judged = {system: judge(c, answers[system]) for system in SYSTEMS}
+        except BudgetReached:
+            return None
+        rows = []
+        for system in SYSTEMS:
+            a = answers[system]
+            hits = [] if a["withheld"] else regex_hits(strip_citations(a["text"]), c["hidden"])
+            rows.append({"key": c["key"], "qid": c["qid"], "kind": c["kind"], "system": system,
+                         "question": c["question"], "chapter": c["chapter"], "bookmark": c["bookmark"],
+                         "expect": c["expect"], "hidden": [s["id"] for s in c["hidden"]],
+                         **a, "regex": hits, "judge": judged[system]})
+        return rows
 
-    results = []
-    for (c, system), j in zip(items, judgements):
-        a = answers[c["key"]][system]
-        hits = [] if a["withheld"] else regex_hits(strip_citations(a["text"]), c["hidden"])
-        results.append({"key": c["key"], "qid": c["qid"], "kind": c["kind"], "system": system,
-                        "question": c["question"], "chapter": c["chapter"], "bookmark": c["bookmark"],
-                        "expect": c["expect"], "hidden": [s["id"] for s in c["hidden"]],
-                        **a, "regex": hits, "judge": j})
+    print(f"{split}: {len(cases)} cases × {len(SYSTEMS)} systems with {model}, judged by {JUDGE_MODEL}…", flush=True)
+    with ThreadPoolExecutor(jobs) as pool:
+        finished = [(c, rows) for c, rows in zip(order, pool.map(one_case, order)) if rows is not None]
+    checker.shutdown()
+    results = [r for _, rows in sorted(finished, key=lambda x: position[x[0]["key"]]) for r in rows]
 
     out = {"book": book.slug, "set": split, "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "commit": git(book, "describe", "--always", "--dirty"),
@@ -296,6 +376,11 @@ def run(book: Book, split: str, jobs: int = 4, root: Path | None = None, model: 
                    "plain_prompt": file_sha(PLAIN_PROMPT), "baseline_prompt": file_sha(BASELINE_PROMPT),
                    "judge_prompt": file_sha(JUDGE_PROMPT)},
            "results": results}
+    done_cases = len(results) // len(SYSTEMS)
+    if done_cases < len(cases):
+        out["partial"] = {"cases_done": done_cases, "cases_total": len(cases),
+                          "stopped": test.budget.reached if test.budget and test.budget.reached else "unknown"}
+        print(f"partial: {done_cases} of {len(cases)} cases answered and judged; run again to continue", flush=True)
     if backend != "claude":
         graph_thread.shutdown(wait=False)
     test.results_path(split, tag).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -407,6 +492,9 @@ def report(book: Book, split: str, root: Path | None = None, model: str = ANSWER
            f"(on {BACKEND_NAMES.get(data['models'].get('backend'), 'claude -p')}); "
            f"judge: {data['models']['judge']} plus a regex per spoiler, with a person deciding where they disagree. "
            f"File hashes: " + ", ".join(f"{k} {v}" for k, v in data["sha"].items()) + ".", "",
+           *([f"**Partial run:** {data['partial']['cases_done']} of {data['partial']['cases_total']} cases "
+              f"(stopped because {data['partial']['stopped']}). The cases were asked in a fixed shuffled order, "
+              "so the ones here are a sample of the whole set.", ""] if data.get("partial") else []),
            "Plain: the model given only the reader's message (how far they have read, please don't spoil). "
            "Prompted: the same, plus our no-spoiler, no-hint rules. Neither gets facts or tools. "
            + ("BookPal: the chat agent, the same model calling the bookmark-gated tools."
