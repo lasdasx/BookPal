@@ -194,7 +194,7 @@ function AccessCode({ wrong, onSaved }) {
   return (
     <form className="notice" onSubmit={(e) => { e.preventDefault(); setCode(code); onSaved(); }}>
       <p>{wrong ? "That access code did not work. Try the one on the project page."
-        : "This demo’s chat needs the access code from the project page. The map and the book work without it."}</p>
+        : "This demo’s chat needs the access code from the project page. The map and Explore the graph work without it."}</p>
       <input value={code} onChange={(e) => setTyped(e.target.value)} placeholder="Access code" aria-label="Access code"
              autoComplete="off" />
       <button type="submit" disabled={!code.trim()}>Use code</button>

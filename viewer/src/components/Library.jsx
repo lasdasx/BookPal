@@ -29,12 +29,6 @@ export default function Library() {
   }
   if (!lib) return <Shell><p className="note">Opening your books…</p></Shell>;
 
-  // A public copy has one book and no library: go straight to it.
-  if (lib.hosted && lib.books[0]) {
-    location.replace(`?book=${encodeURIComponent(lib.books[0].slug)}${location.hash}`);
-    return <Shell><p className="note">Opening {lib.books[0].title}…</p></Shell>;
-  }
-
   if (choosing) {
     return <Shell><Chooser book={choosing} problem={lib.problem} busy={lib.building}
                            onDone={() => { setChoosing(null); refresh(); }} /></Shell>;
@@ -47,7 +41,10 @@ export default function Library() {
         {lib.books.map((b) => <BookRow key={b.slug} b={b} busy={lib.building} onChange={refresh}
                                        onChoose={() => api(`/api/books/${b.slug}`).then(setChoosing, alert)} />)}
       </ul>
-      <AddBook onAdded={setChoosing} />
+      {lib.hosted
+        ? <p className="note">This public demo has one book. To add your own EPUB, run BookPal on your computer
+            (<code>uv run bookpal serve</code>, see the README).</p>
+        : <AddBook onAdded={setChoosing} />}
     </Shell>
   );
 }
